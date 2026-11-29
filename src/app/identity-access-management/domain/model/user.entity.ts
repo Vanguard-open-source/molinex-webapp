@@ -8,7 +8,12 @@ export class User implements BaseEntity<number> {
     readonly fullName: string,
     readonly roles: readonly Role[],
     readonly status: 'ACTIVE' | 'INACTIVE' | 'LOCKED' = 'ACTIVE',
+    readonly millId: number | null = null,
   ) {}
+
+  get role(): Role | null {
+    return this.roles[0] ?? null;
+  }
 
   get displayName(): string {
     return this.fullName || this.email;
