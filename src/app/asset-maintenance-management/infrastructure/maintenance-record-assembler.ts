@@ -30,11 +30,7 @@ export class MaintenanceRecordAssembler implements BaseAssembler<
       ),
       anomalyId: resource.anomalyId,
       correctiveDetails:
-        resource.type === 'CORRECTIVE' &&
-        resource.failure !== null &&
-        resource.cause !== null &&
-        resource.actionTaken !== null &&
-        resource.downtimeMinutes !== null
+        resource.type === 'CORRECTIVE' && resource.failure !== null && resource.actionTaken !== null
           ? new CorrectiveMaintenanceDetails({
               failure: resource.failure,
               cause: resource.cause,

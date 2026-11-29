@@ -1,4 +1,4 @@
-const MAXIMUM_DESCRIPTION_LENGTH = 500;
+const MAXIMUM_DESCRIPTION_LENGTH = 2000;
 
 export class MaintenanceDescription {
   readonly #value: string;
@@ -6,7 +6,7 @@ export class MaintenanceDescription {
   constructor(value: string) {
     const normalizedValue = value.trim();
     if (!normalizedValue || normalizedValue.length > MAXIMUM_DESCRIPTION_LENGTH) {
-      throw new Error('Maintenance description must contain between 1 and 500 characters.');
+      throw new Error('Maintenance description must contain between 1 and 2000 characters.');
     }
     this.#value = normalizedValue;
   }
