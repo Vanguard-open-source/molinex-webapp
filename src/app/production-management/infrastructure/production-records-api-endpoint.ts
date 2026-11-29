@@ -41,4 +41,16 @@ export class ProductionRecordsApiEndpoint extends BaseApiEndpoint<
       );
   }
 
+  /** The recording date is set when the process is created and cannot be edited. */
+  override update(entity: ProductionRecord, id: number): Observable<ProductionRecord> {
+    const {
+      id: _id,
+      recordedAt: _recordedAt,
+      ...body
+    } = this.assembler.toResourceFromEntity(entity);
+    return this.http.put<ProductionRecordResource>(`${this.endpointUrl}/${id}`, body).pipe(
+      map((updated) => this.assembler.toEntityFromResource(updated)),
+      catchError(this.handleError('Failed to update entity')),
+    );
+  }
 }
