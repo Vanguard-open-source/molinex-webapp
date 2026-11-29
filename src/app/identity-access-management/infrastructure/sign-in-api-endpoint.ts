@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { map } from 'rxjs';
+import { catchError, map, throwError } from 'rxjs';
+import { toApiError } from '../../shared/infrastructure/api-error';
 import { environment } from '../../../environments/environment';
 import { SignInCommand } from '../domain/model/sign-in.command';
 import { AuthenticatedSession } from '../domain/model/authenticated-session';
@@ -23,6 +24,7 @@ export class SignInApiEndpoint {
             throw new Error('Creation was not confirmed.');
           return this.#assembler.toSession(response.body);
         }),
+        catchError((error: unknown) => throwError(() => toApiError(error, 'Failed to sign in'))),
       );
   }
 }
