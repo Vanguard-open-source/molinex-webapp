@@ -2,7 +2,7 @@
 
 All notable changes to Molinex are documented in this file.
 
-## [Unreleased]
+## [3.0.0] - 2026-11-29
 
 ### Added
 
@@ -13,6 +13,8 @@ All notable changes to Molinex are documented in this file.
 
 - Development builds now consume the local backend on port 8080.
 - Production builds now consume the verified Molinex backend in Azure.
+- Unauthenticated visits to the application root now begin in the public plan catalog.
+- Purchase recovery remains available through a secondary disclosure instead of the primary form.
 
 ### Removed
 
