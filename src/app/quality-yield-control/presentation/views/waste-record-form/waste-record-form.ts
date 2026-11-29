@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -33,6 +33,7 @@ const MILLISECONDS_PER_MINUTE = 60_000;
 })
 export class WasteRecordForm extends BaseForm {
   protected readonly store = inject(QualityControlStore);
+  protected readonly submitted = signal(false);
   protected readonly units: MeasurementUnit[] = ['KILOGRAM', 'METRIC_TON'];
   readonly #formBuilder = inject(FormBuilder);
   readonly #router = inject(Router);
@@ -70,7 +71,7 @@ export class WasteRecordForm extends BaseForm {
   }
 
   protected submit(): void {
-    if (this.store.loading()) return;
+    if (this.submitted() || this.store.loading()) return;
     const productionRecord = this.selectedProductionRecord();
     if (this.form.invalid || !productionRecord || productionRecord.processedWeightValue <= 0) {
       this.form.markAllAsTouched();
@@ -100,7 +101,10 @@ export class WasteRecordForm extends BaseForm {
         ),
         recordedAt: new Date(value.recordedAt),
       }),
-      () => this.navigateToWasteOverview(),
+      () => {
+        this.submitted.set(true);
+        this.navigateToWasteOverview();
+      },
     );
   }
 
