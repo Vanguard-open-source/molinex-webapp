@@ -2,6 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
 import { ReportingStore } from '../../../application/reporting.store';
 import { ReportCategory } from '../../../domain/model/report';
 import { ReportHeader } from '../../components/report-header/report-header';
@@ -10,7 +11,7 @@ import { dimensionLabels, metricKey, unitSymbol } from '../../utils/report-label
 /** Production or maintenance report, according to the route data. */
 @Component({
   selector: 'app-detail-report',
-  imports: [DecimalPipe, ReportHeader, TranslatePipe],
+  imports: [AsyncState, DecimalPipe, ReportHeader, TranslatePipe],
   styleUrl: '../report-view.css',
   templateUrl: './detail-report.html',
 })

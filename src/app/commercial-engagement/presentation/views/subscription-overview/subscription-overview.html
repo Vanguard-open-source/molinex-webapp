@@ -1,0 +1,26 @@
+<section>
+  <h1>{{ 'commercial-live.subscription' | translate }}</h1>
+  <app-async-state [loading]="subscription.isLoading()" [error]="subscription.error()" (retry)="subscription.reload()" />
+  @if (!subscription.isLoading() && subscription.hasValue()) {
+    @if (subscription.value(); as current) {
+      <h2>{{ 'commercial-live.plans.' + current.planCode | translate }}</h2>
+      <p>{{ 'commercial-live.status.' + current.status | translate }}</p>
+      @if (current.periodEnd) {
+        <p>
+          {{ 'commercial-live.period-end' | translate }}
+          {{ current.periodEnd | localDate: 'date' }}
+        </p>
+      }
+      <h3>{{ 'commercial-live.benefits' | translate }}</h3>
+      <ul>
+        @for (feature of current.features; track feature.code) {
+          @if (feature.included) {
+            <li>{{ feature.label }}</li>
+          }
+        }
+      </ul>
+    } @else {
+      <app-async-state [empty]="true" emptyKey="commercial-live.no-subscription" />
+    }
+  }
+</section>

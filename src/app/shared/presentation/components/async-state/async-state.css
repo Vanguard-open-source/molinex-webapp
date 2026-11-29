@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.state {
+  align-items: center;
+  color: var(--molinex-text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--molinex-space-s) var(--molinex-space-m);
+  margin: var(--molinex-space-m) 0;
+}
+
+.state--error {
+  background: var(--molinex-critical-background);
+  border: 1px solid var(--molinex-critical);
+  border-radius: 0.5rem;
+  color: var(--molinex-critical);
+  padding: var(--molinex-space-m);
+}
+
+.state--error p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.state__title {
+  font-weight: 600;
+}

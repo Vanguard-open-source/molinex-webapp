@@ -48,7 +48,7 @@
 
     @if (marks().length > 0) {
       <text class="trend-chart__axis" [attr.x]="margin.left" [attr.y]="height - 8">
-        {{ marks()[0].recordedAt | date: 'mediumDate' }}
+        {{ marks()[0].recordedAt | localDate: 'date' }}
       </text>
     }
     @if (marks().length > 1) {
@@ -57,7 +57,7 @@
         [attr.x]="width() - margin.right"
         [attr.y]="height - 8"
       >
-        {{ marks()[marks().length - 1].recordedAt | date: 'mediumDate' }}
+        {{ marks()[marks().length - 1].recordedAt | localDate: 'date' }}
       </text>
     }
   </svg>
@@ -71,7 +71,7 @@
       role="status"
     >
       <strong>{{ mark.value | number: '1.0-4' }} {{ unit() }}</strong>
-      <span>{{ mark.recordedAt | date: 'medium' }}</span>
+      <span>{{ mark.recordedAt | localDate }}</span>
     </div>
   }
 </div>
