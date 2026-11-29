@@ -573,6 +573,8 @@
     "full-name": "Nombre completo",
     "role": "Rol",
     "working": "Espera un momento…",
+    "preparing-mill": "Preparando tu molino…",
+    "preparing-mill-description": "Estamos confirmando tu acceso y cargando las herramientas incluidas en tu plan.",
     "users-title": "Usuarios y permisos",
     "create-user": "Crear usuario",
     "create-description": "Crea una cuenta con un rol. El directorio y la edición de usuarios aún no están disponibles.",
