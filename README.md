@@ -83,8 +83,7 @@ The product documentation, user stories, wireflows, mockups, C4 diagrams, and Do
 [Molinex Project Report](https://github.com/Vanguard-open-source/molinex-report)
 
 For the integrated local and production API configuration, see
-[Frontend API Setup](docs/frontend-api-setup.md). Before preparing a release, complete the
-[Release Acceptance Checklist](docs/release-acceptance.md).
+[Frontend API Setup](docs/frontend-api-setup.md).
 
 ## Development Workflow
 
