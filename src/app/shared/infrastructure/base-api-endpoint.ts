@@ -40,8 +40,12 @@ export abstract class BaseApiEndpoint<
     );
   }
 
+  protected toRequestBody(entity: TEntity): object {
+    return this.assembler.toResourceFromEntity(entity);
+  }
+
   create(entity: TEntity): Observable<TEntity> {
-    const resource = this.assembler.toResourceFromEntity(entity);
+    const resource = this.toRequestBody(entity);
     return this.http.post<TResource>(this.endpointUrl, resource).pipe(
       map((created) => this.assembler.toEntityFromResource(created)),
       catchError(this.handleError('Failed to create entity')),
@@ -49,7 +53,7 @@ export abstract class BaseApiEndpoint<
   }
 
   update(entity: TEntity, id: TEntity['id']): Observable<TEntity> {
-    const resource = this.assembler.toResourceFromEntity(entity);
+    const resource = this.toRequestBody(entity);
     return this.http.put<TResource>(`${this.endpointUrl}/${id}`, resource).pipe(
       map((updated) => this.assembler.toEntityFromResource(updated)),
       catchError(this.handleError('Failed to update entity')),

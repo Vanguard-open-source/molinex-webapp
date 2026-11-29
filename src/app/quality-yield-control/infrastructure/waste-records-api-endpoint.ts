@@ -18,4 +18,14 @@ export class WasteRecordsApiEndpoint extends BaseApiEndpoint<
       new WasteRecordAssembler(),
     );
   }
+
+  /** The server calculates the percentage; it is only read. */
+  protected override toRequestBody(entity: WasteRecord): object {
+    const {
+      id: _id,
+      percentage: _percentage,
+      ...body
+    } = this.assembler.toResourceFromEntity(entity);
+    return body;
+  }
 }
