@@ -32,6 +32,27 @@ describe('OperationalIntelligenceStore', () => {
 
   afterEach(() => backend.verify());
 
+  it('orders readings by their server timestamp while preserving units and measurements', () => {
+    store.loadReadings(7);
+    const earlier = {
+      id: 1,
+      machineId: 7,
+      variableName: 'temperature',
+      value: 0,
+      unitSymbol: 'C',
+      recordedAt: '2026-11-20T10:00:00Z',
+    };
+    const later = { ...earlier, id: 2, value: -0.25, recordedAt: '2026-11-20T11:00:00Z' };
+    backend
+      .expectOne((request) => request.url === apiUrl('/operational-readings'))
+      .flush([earlier, later]);
+    expect(store.readings().map((item) => item.id)).toEqual([2, 1]);
+    expect(store.readings().map((item) => [item.value, item.unitSymbol])).toEqual([
+      [-0.25, 'C'],
+      [0, 'C'],
+    ]);
+  });
+
   it('keeps working when machines cannot be read', () => {
     store.loadMachines();
     backend.expectOne(apiUrl('/machines')).flush({}, { status: 403, statusText: 'Forbidden' });

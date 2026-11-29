@@ -1,0 +1,89 @@
+<section class="view" aria-labelledby="alerts-title">
+  <header class="page-header">
+    <span class="eyebrow">{{ 'intelligence.eyebrow' | translate }}</span>
+    <h1 id="alerts-title">{{ 'intelligence.alerts.title' | translate }}</h1>
+    <p>{{ 'intelligence.alerts.description' | translate }}</p>
+  </header>
+
+  <div class="toolbar">
+    <app-machine-filter [selected]="machineId()" (selectedChange)="filterByMachine($event)" />
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ 'intelligence.status' | translate }}</mat-label>
+      <mat-select [value]="status()" (valueChange)="filterByStatus($event)">
+        <mat-option [value]="null">{{ 'intelligence.all-statuses' | translate }}</mat-option>
+        @for (option of statuses; track option) {
+          <mat-option [value]="option">{{ 'alert-status.' + option | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <app-async-state [error]="store.failed('acknowledge-alert', 'close-alert')" [retryable]="false" />
+
+  <div class="panel">
+    @if (store.failed('load-alerts', 'load-alert-context'); as failure) {
+      <app-async-state [error]="failure" (retry)="load()" />
+    } @else if (store.loading() && !store.alerts().length) {
+      <app-async-state [loading]="true" />
+    } @else if (!store.alerts().length) {
+      <app-async-state [empty]="true" emptyKey="intelligence.alerts.empty" />
+    } @else {
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'intelligence.generated-at' | translate }}</th>
+              <th scope="col">{{ 'intelligence.priority' | translate }}</th>
+              <th scope="col">{{ 'intelligence.anomaly' | translate }}</th>
+              <th scope="col">{{ 'intelligence.status' | translate }}</th>
+              <th scope="col">{{ 'common.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (alert of store.alerts(); track alert.id) {
+              <tr>
+                <td>{{ alert.generatedAt | localDate }}</td>
+                <td>
+                  <span [class]="priorityBadge(alert.priority)">
+                    {{ 'alert-priority.' + alert.priority | translate }}
+                  </span>
+                </td>
+                <td>
+                  #{{ alert.anomalyId }}
+                  @if (store.alertContext().get(alert.anomalyId); as anomaly) {
+                    · {{ anomaly.variableName }}: {{ anomaly.measuredValue | number: '1.0-4' }}
+                    {{ anomaly.unitSymbol }}
+                  }
+                </td>
+                <td>{{ 'alert-status.' + alert.status | translate }}</td>
+                <td>
+                  @if (alert.canAcknowledge) {
+                    <button
+                      mat-stroked-button
+                      type="button"
+                      [disabled]="store.loading()"
+                      (click)="acknowledge(alert.id)"
+                    >
+                      {{ 'intelligence.acknowledge' | translate }}
+                    </button>
+                  } @else if (alert.canClose) {
+                    <button
+                      mat-flat-button
+                      type="button"
+                      [disabled]="store.loading()"
+                      (click)="close(alert.id)"
+                    >
+                      {{ 'intelligence.close' | translate }}
+                    </button>
+                  } @else {
+                    —
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

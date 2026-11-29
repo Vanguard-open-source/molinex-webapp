@@ -1,0 +1,105 @@
+<section class="view" aria-labelledby="anomalies-title">
+  <header class="page-header">
+    <span class="eyebrow">{{ 'intelligence.eyebrow' | translate }}</span>
+    <h1 id="anomalies-title">{{ 'intelligence.anomalies.title' | translate }}</h1>
+    <p>{{ 'intelligence.anomalies.description' | translate }}</p>
+  </header>
+
+  <div class="toolbar">
+    <app-machine-filter [selected]="machineId()" (selectedChange)="filterByMachine($event)" />
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ 'intelligence.status' | translate }}</mat-label>
+      <mat-select [value]="status()" (valueChange)="filterByStatus($event)">
+        <mat-option [value]="null">{{ 'intelligence.all-statuses' | translate }}</mat-option>
+        @for (option of statuses; track option) {
+          <mat-option [value]="option">{{ 'anomaly-status.' + option | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <app-async-state
+    [error]="store.failed('acknowledge-anomaly', 'resolve-anomaly')"
+    [retryable]="false"
+  />
+
+  <div class="panel">
+    @if (store.failed('load-anomalies'); as failure) {
+      <app-async-state [error]="failure" (retry)="load()" />
+    } @else if (store.loading() && !store.anomalies().length) {
+      <app-async-state [loading]="true" />
+    } @else if (!store.anomalies().length) {
+      <app-async-state [empty]="true" emptyKey="intelligence.anomalies.empty" />
+    } @else {
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'intelligence.detected-at' | translate }}</th>
+              <th scope="col">{{ 'intelligence.priority' | translate }}</th>
+              <th scope="col">{{ 'intelligence.measurement' | translate }}</th>
+              <th scope="col">{{ 'intelligence.recommendation' | translate }}</th>
+              <th scope="col">{{ 'intelligence.status' | translate }}</th>
+              <th scope="col">{{ 'common.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (anomaly of store.anomalies(); track anomaly.id) {
+              <tr>
+                <td>{{ anomaly.detectedAt | localDate }}</td>
+                <td>
+                  <span [class]="priorityBadge(anomaly.priority)">
+                    {{ 'alert-priority.' + anomaly.priority | translate }}
+                  </span>
+                </td>
+                <td>
+                  <strong>
+                    {{ anomaly.variableName }}: {{ anomaly.measuredValue | number: '1.0-4' }}
+                    {{ anomaly.unitSymbol }}
+                  </strong>
+                  <br />
+                  <small>
+                    {{
+                      'intelligence.expected-range'
+                        | translate
+                          : {
+                              minimum: anomaly.minimumValue ?? '—',
+                              maximum: anomaly.maximumValue ?? '—',
+                              unit: anomaly.unitSymbol,
+                            }
+                    }}
+                  </small>
+                </td>
+                <td>{{ anomaly.recommendation ?? '—' }}</td>
+                <td>{{ 'anomaly-status.' + anomaly.status | translate }}</td>
+                <td>
+                  @if (anomaly.canAcknowledge) {
+                    <button
+                      mat-stroked-button
+                      type="button"
+                      [disabled]="store.loading()"
+                      (click)="acknowledge(anomaly.id)"
+                    >
+                      {{ 'intelligence.acknowledge' | translate }}
+                    </button>
+                  } @else if (anomaly.canResolve) {
+                    <button
+                      mat-flat-button
+                      type="button"
+                      [disabled]="store.loading()"
+                      (click)="resolve(anomaly.id)"
+                    >
+                      {{ 'intelligence.resolve' | translate }}
+                    </button>
+                  } @else {
+                    —
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

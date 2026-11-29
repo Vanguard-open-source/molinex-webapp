@@ -410,10 +410,10 @@
     "create": "Register machinery",
     "cancel": "Cancel",
     "errors": {
-      "code": "Enter a machine code of up to 30 characters.",
+      "code": "Enter a machine code of up to 50 characters.",
       "duplicate-code": "A machine with this code is already registered.",
-      "name": "Enter a machine name of up to 100 characters.",
-      "model": "Enter a manufacturer and model of up to 100 characters.",
+      "name": "Enter a machine name of up to 120 characters.",
+      "model": "Enter a manufacturer and model of up to 120 characters.",
       "status-changed-at": "Enter the status date and time.",
       "create": "The machinery could not be registered."
     }
@@ -478,7 +478,7 @@
       "no-machines": "Register a machine before scheduling maintenance.",
       "scheduled-at": "Enter the scheduled date and time.",
       "responsible": "Enter the responsible technician's name.",
-      "observations": "Describe the preventive activity in up to 500 characters.",
+      "observations": "Describe the preventive activity in up to 2000 characters.",
       "create": "Preventive maintenance could not be scheduled."
     }
   },
@@ -505,7 +505,7 @@
       "failure": "Describe the detected failure.",
       "cause": "Describe the identified cause.",
       "action": "Describe the corrective action taken.",
-      "downtime": "Enter a downtime of zero minutes or greater.",
+      "downtime": "Enter whole minutes, zero or greater.",
       "create": "Corrective maintenance could not be recorded.",
       "anomaly": "Enter a positive whole-number reference."
     }
@@ -664,7 +664,6 @@
     "privacy": "Privacy policy",
     "legal-navigation": "Legal information"
   },
-
   "rice-composition": {
     "eyebrow": "Quality & Yield Control",
     "title": "Rice composition by batch",
@@ -720,7 +719,6 @@
     "loading": "Loading data…",
     "process-load-error": "Could not load the process list."
   },
-
   "reports": {
     "eyebrow": "Reporting & Analytics",
     "from": "From",
@@ -793,7 +791,6 @@
     "processName": "Process",
     "productionRecordId": "Production record ID"
   },
-
   "commercial-live": {
     "subscription": "Subscription",
     "catalog-fallback": "Reference catalog. The current offer could not be loaded.",
@@ -818,7 +815,6 @@
       "EXPIRED": "Expired"
     }
   },
-
   "common": {
     "retry": "Retry",
     "loading": "Loading…",
@@ -841,5 +837,75 @@
     "unavailable": "This service is not available right now.",
     "service": "The request could not be completed.",
     "plan": "Your mill’s plan does not include that section."
+  },
+  "intelligence": {
+    "eyebrow": "Operational Intelligence",
+    "machine": "Machine",
+    "all-machines": "All machines",
+    "status": "Status",
+    "all-statuses": "All statuses",
+    "priority": "Priority",
+    "variable": "Variable",
+    "value": "Value",
+    "unit": "Unit symbol",
+    "recorded-at": "Recorded at",
+    "detected-at": "Detected",
+    "generated-at": "Generated",
+    "measurement": "Measurement",
+    "expected-range": "Expected {{ minimum }} to {{ maximum }} {{ unit }}",
+    "recommendation": "Recommendation",
+    "anomaly": "Anomaly",
+    "acknowledge": "Acknowledge",
+    "resolve": "Resolve",
+    "close": "Close",
+    "readings": {
+      "title": "Operational readings",
+      "description": "Record and review machine measurements. The server detects anomalies with its configured rules.",
+      "record": "Record a reading",
+      "save": "Save reading",
+      "saved": "The reading was recorded.",
+      "history": "Reading history",
+      "empty": "There are no readings yet.",
+      "machine-id-hint": "Machine names are unavailable. Enter the machine identifier.",
+      "errors": {
+        "machine": "Select a machine.",
+        "variable": "Enter a variable of up to 100 characters.",
+        "value": "Enter a number with up to four decimals.",
+        "unit": "Enter a unit of up to 30 characters.",
+        "recorded-at": "Enter the reading date and time."
+      }
+    },
+    "anomalies": {
+      "title": "Operational anomalies",
+      "description": "Acknowledge each anomaly before marking it as resolved.",
+      "empty": "There are no anomalies for these filters."
+    },
+    "alerts": {
+      "title": "Alerts",
+      "description": "Acknowledge each alert before closing it.",
+      "empty": "There are no alerts for these filters."
+    },
+    "recommendations": {
+      "title": "Maintenance recommendations",
+      "description": "Actions suggested by the server for unresolved anomalies.",
+      "empty": "There are no recommendations right now.",
+      "register": "Record corrective maintenance"
+    }
+  },
+  "anomaly-status": {
+    "DETECTED": "Detected",
+    "ACKNOWLEDGED": "Acknowledged",
+    "RESOLVED": "Resolved"
+  },
+  "alert-status": {
+    "OPEN": "Open",
+    "ACKNOWLEDGED": "Acknowledged",
+    "CLOSED": "Closed"
+  },
+  "alert-priority": {
+    "LOW": "Low",
+    "MEDIUM": "Medium",
+    "HIGH": "High",
+    "CRITICAL": "Critical"
   }
 }
