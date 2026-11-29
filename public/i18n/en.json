@@ -719,5 +719,78 @@
     "retry": "Retry",
     "loading": "Loading data…",
     "process-load-error": "Could not load the process list."
+  },
+
+  "reports": {
+    "eyebrow": "Reporting & Analytics",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply",
+    "invalid-period": "Choose both dates; the start cannot be after the end.",
+    "utc-hint": "The server groups data by calendar day in UTC.",
+    "empty": "There is no data for this period.",
+    "source": "Source",
+    "metrics": "Metrics",
+    "indicator": "Indicator",
+    "tabs": {
+      "label": "Report types",
+      "summary": "Summary",
+      "production": "Production",
+      "maintenance": "Maintenance",
+      "trends": "Trends"
+    },
+    "summary": {
+      "title": "Operational summary",
+      "description": "Key figures of the selected period."
+    },
+    "production": {
+      "title": "Production, quality and waste",
+      "description": "Metrics of each production and quality source."
+    },
+    "maintenance": {
+      "title": "Maintenance and downtime",
+      "description": "Maintenance activity and downtime of the period."
+    },
+    "trends": {
+      "title": "Operational trends",
+      "description": "Observations of one indicator over time.",
+      "choose": "Choose an indicator to see its trend.",
+      "table": "Show the data as a table",
+      "date": "Date",
+      "value": "Value"
+    },
+    "load-error": "Could not load the report."
+  },
+  "metric-names": {
+    "production-record-count": "Production records",
+    "processed-weight": "Processed weight",
+    "quality": {
+      "whole-grain-percentage": "Whole grain",
+      "broken-grain-percentage": "Broken grain",
+      "yield-percentage": "Recorded yield"
+    },
+    "quality-deviation-count": "Quality deviations",
+    "waste-weight": "Waste weight",
+    "waste-base-weight": "Waste base weight",
+    "waste-percentage": "Waste percentage",
+    "maintenance-count": "Maintenance records",
+    "downtime-minutes": "Downtime",
+    "operational-reading-count": "Operational readings",
+    "anomaly-count": "Anomalies",
+    "unresolved-anomaly-count": "Unresolved anomalies",
+    "alert-count": "Alerts",
+    "open-alert-count": "Open alerts"
+  },
+  "report-dimensions": {
+    "machineId": "Machine ID",
+    "maintenanceType": "Maintenance type",
+    "description": "Description",
+    "priority": "Priority",
+    "status": "Status",
+    "anomalyId": "Anomaly ID",
+    "readingId": "Reading ID",
+    "batchId": "Batch ID",
+    "processName": "Process",
+    "productionRecordId": "Production record ID"
   }
 }

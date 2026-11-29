@@ -1,0 +1,26 @@
+<section class="view">
+  <app-report-header
+    titleKey="reports.summary.title"
+    descriptionKey="reports.summary.description"
+    (periodChange)="load()"
+  />
+
+  @if (store.failed('load-summary')) {
+    <div class="report-state" role="alert">{{ 'reports.load-error' | translate }} <button type="button" (click)="load()">{{ 'quality-insights.retry' | translate }}</button></div>
+  } @else if (store.loading()) {
+    <p class="report-state" role="status">{{ 'quality-insights.loading' | translate }}</p>
+  } @else if (store.summary(); as summary) {
+    @if (summary.metrics.length === 0) {
+      <p class="report-state" role="status">{{ 'reports.empty' | translate }}</p>
+    } @else {
+      <ul class="card-grid">
+        @for (metric of summary.metrics; track metric.name + metric.unit) {
+          <li class="stat">
+            <span>{{ metricKey(metric.name) | translate }}</span>
+            <strong>{{ metric.value | number: '1.0-2' }} {{ unitSymbol(metric.unit) }}</strong>
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>
