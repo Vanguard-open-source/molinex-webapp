@@ -69,10 +69,10 @@
       <div class="state-panel">
         <mat-spinner diameter="36" />{{ 'waste-overview.loading' | translate }}
       </div>
-    } @else if (store.error() === 'load-waste') {
+    } @else if (store.failed('load-waste', 'load-processes')) {
       <div class="state-panel state-panel--error" role="alert">
         {{ 'waste-overview.errors.load' | translate }}
-        <button mat-button type="button" (click)="store.reload()">
+        <button mat-button type="button" (click)="load()">
           {{ 'waste-overview.retry' | translate }}
         </button>
       </div>

@@ -45,6 +45,11 @@ export class WasteRecordForm extends BaseForm {
     ]],
   });
 
+  constructor() {
+    super();
+    this.store.loadProductionRecords();
+  }
+
   protected selectedProductionRecord() {
     return this.store.productionRecordMap().get(this.form.controls.productionRecordId.value);
   }

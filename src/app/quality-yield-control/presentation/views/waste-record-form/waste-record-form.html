@@ -5,8 +5,8 @@
     <p>{{ 'waste-record-form.description' | translate }}</p>
   </header>
 
-  @if (store.error() === 'create-waste') {
-    <p class="form-error" role="alert">{{ 'waste-record-form.errors.create' | translate }}</p>
+  @if (store.failed('create-waste','load-processes')) {
+    <p class="form-error" role="alert">{{ (store.failed('load-processes') ? 'waste-record-form.errors.production-process' : 'waste-record-form.errors.create') | translate }}</p>
   }
 
   <form [formGroup]="form" (ngSubmit)="submit()">

@@ -28,6 +28,14 @@ export class QualityOverview {
   );
   protected readonly averageYield = computed(() => this.#averageMeasurement('YIELD_PERCENTAGE'));
 
+  constructor() {
+    this.load();
+  }
+
+  protected load(): void {
+    this.store.loadAssessments();
+  }
+
   protected measurementValue(assessmentId: number, indicator: QualityIndicator): number {
     return (
       this.store

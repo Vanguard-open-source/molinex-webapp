@@ -69,6 +69,11 @@ export class QualityAssessmentForm extends BaseForm {
     { validators: grainCompositionValidator },
   );
 
+  constructor() {
+    super();
+    this.store.loadProductionRecords();
+  }
+
   protected submit(): void {
     if (this.store.loading()) return;
     if (this.form.invalid || !this.store.productionRecordMap().has(this.form.controls.productionRecordId.value)) {

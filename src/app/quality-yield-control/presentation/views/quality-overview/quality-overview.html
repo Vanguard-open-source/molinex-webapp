@@ -37,11 +37,11 @@
       <mat-spinner diameter="36" />
       <span>{{ 'quality-overview.loading' | translate }}</span>
     </div>
-  } @else if (store.error()) {
+  } @else if (store.failed('load-assessments')) {
     <div class="state-panel state-panel--error" role="alert">
       <span class="material-symbols-outlined" aria-hidden="true">error</span>
       <span>{{ 'quality-overview.load-error' | translate }}</span>
-      <button mat-button type="button" (click)="store.reload()">
+      <button mat-button type="button" (click)="load()">
         {{ 'quality-overview.retry' | translate }}
       </button>
     </div>
