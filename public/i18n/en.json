@@ -573,6 +573,8 @@
     "full-name": "Full name",
     "role": "Role",
     "working": "Please wait…",
+    "preparing-mill": "Preparing your mill…",
+    "preparing-mill-description": "We are confirming your access and loading the tools included in your plan.",
     "users-title": "Users and permissions",
     "create-user": "Create user",
     "create-description": "Create an account with one role. User directory and editing are not available yet.",
