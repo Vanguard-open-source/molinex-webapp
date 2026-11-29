@@ -177,13 +177,14 @@
     },
     "errors": {
       "batch": "Selecciona un lote de producción.",
-      "process-name": "Ingresa un nombre de proceso de hasta 100 caracteres.",
-      "processed-weight": "Ingresa un peso procesado mayor que cero.",
+      "process-name": "Ingresa un nombre de proceso de hasta 120 caracteres.",
+      "processed-weight": "Ingresa un peso mayor que cero, con hasta cuatro decimales.",
       "started-at": "Ingresa la fecha y hora de inicio del proceso.",
       "finished-at": "La finalización no puede ser anterior al inicio.",
       "create": "No se pudo registrar el proceso productivo.",
       "update": "No se pudo actualizar el proceso productivo.",
-      "not-found": "No se encontró el proceso productivo solicitado."
+      "not-found": "No se encontró el proceso productivo solicitado.",
+      "finish-required": "Un proceso completado necesita su fecha y hora de fin."
     }
   },
   "production-history": {
@@ -262,9 +263,9 @@
     },
     "errors": {
       "received-at": "Ingresa la fecha y hora de recepción.",
-      "supplier": "Ingresa un proveedor de hasta 100 caracteres.",
-      "origin": "Ingresa una procedencia de hasta 150 caracteres.",
-      "quantity": "Ingresa una cantidad mayor que cero."
+      "supplier": "Ingresa un proveedor de hasta 150 caracteres.",
+      "origin": "Ingresa una procedencia de hasta 255 caracteres.",
+      "quantity": "Ingresa una cantidad mayor que cero, con hasta cuatro decimales."
     }
   },
   "quality-overview": {
