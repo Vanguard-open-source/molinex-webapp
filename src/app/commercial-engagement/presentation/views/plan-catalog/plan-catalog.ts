@@ -1,3 +1,4 @@
+import { IamStore } from '../../../../identity-access-management/application/iam.store';
 import { CurrencyPipe } from '@angular/common';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { Component, inject } from '@angular/core';
@@ -14,6 +15,7 @@ import { CommercialStore } from '../../../application/commercial.store';
   styleUrl: './plan-catalog.css',
 })
 export class PlanCatalog {
+  protected readonly iam = inject(IamStore);
   protected readonly store = inject(CommercialStore);
   readonly #api = inject(CommercialApi);
   readonly #translate = inject(TranslateService);

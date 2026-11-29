@@ -966,5 +966,31 @@
     "MEDIUM": "Medium",
     "HIGH": "High",
     "CRITICAL": "Critical"
+  },
+  "purchase": {
+    "title": "Get started with Molinex",
+    "steps": "Choose your plan, complete payment, then register your account and mill.",
+    "error": "Unable to continue. Check your purchase and try again. If you already have an account, sign in.",
+    "canceled": "You returned from checkout. You can resume it; returning here does not confirm payment.",
+    "webhook": "Waiting for secure confirmation from Stripe. Do not pay again if you just completed checkout.",
+    "pay": "Open or resume sandbox checkout",
+    "refresh": "Check payment",
+    "register": "Create my account and register my mill",
+    "new": "Prepare another purchase",
+    "private": "Save your recovery file before paying. It lets you continue in another browser: keep it private and never share or commit it.",
+    "download": "Save private recovery file",
+    "restore": "Continue with my recovery file",
+    "email-help": "This email will belong to your administrator account. Existing customers should sign in to manage their subscription.",
+    "continue": "Prepare purchase",
+    "plans": "View plans",
+    "resume": "Resume my purchase",
+    "state": {
+      "PENDING_PAYMENT": "Payment awaiting confirmation",
+      "PAID": "Payment confirmed. Register your mill.",
+      "REGISTERED": "Registration completed. Sign in.",
+      "EXPIRED": "Checkout expired. You can prepare another purchase."
+    },
+    "cancel": "Cancel unpaid purchase",
+    "choose": "Choose plan"
   }
 }
