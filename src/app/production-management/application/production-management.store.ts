@@ -1,170 +1,132 @@
-import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { retry } from 'rxjs';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { Observable } from 'rxjs';
+import { RequestState } from '../../shared/application/request-state';
+import { ApiError } from '../../shared/infrastructure/api-error';
 import { ProductionBatch } from '../domain/model/production-batch.entity';
 import { ProductionRecord } from '../domain/model/production-record.entity';
 import { RawMaterialReception } from '../domain/model/raw-material-reception.entity';
-import { ProductionManagementApi } from '../infrastructure/production-management-api';
+import {
+  HistoryPeriod,
+  ProductionManagementApi,
+} from '../infrastructure/production-management-api';
 
-const REQUEST_RETRY_COUNT = 2;
-
-export type ProductionManagementOperationError =
+export type ProductionManagementOperation =
+  | 'load-batches'
+  | 'load-receptions'
+  | 'load-records'
+  | 'load-history'
   | 'create-batch'
   | 'create-reception'
   | 'create-record'
-  | 'update-record'
-  | 'load-batches'
-  | 'load-receptions'
-  | 'load-records';
+  | 'update-record';
 
 @Injectable({ providedIn: 'root' })
 export class ProductionManagementStore {
-  readonly #productionManagementApi = inject(ProductionManagementApi);
-  readonly #destroyRef = inject(DestroyRef);
-  readonly #productionBatchesSignal = signal<ProductionBatch[]>([]);
-  readonly productionBatches = this.#productionBatchesSignal.asReadonly();
+  readonly #api = inject(ProductionManagementApi);
+  readonly #requests = new RequestState<ProductionManagementOperation>();
+  readonly #productionBatches = signal<ProductionBatch[]>([]);
+  readonly productionBatches = this.#productionBatches.asReadonly();
   readonly productionBatchCount = computed(() => this.productionBatches().length);
-  readonly #rawMaterialReceptionsSignal = signal<RawMaterialReception[]>([]);
-  readonly rawMaterialReceptions = this.#rawMaterialReceptionsSignal.asReadonly();
+  readonly #rawMaterialReceptions = signal<RawMaterialReception[]>([]);
+  readonly rawMaterialReceptions = this.#rawMaterialReceptions.asReadonly();
   readonly rawMaterialReceptionMap = computed(
     () => new Map(this.rawMaterialReceptions().map((reception) => [reception.id, reception])),
   );
-  readonly #productionRecordsSignal = signal<ProductionRecord[]>([]);
-  readonly productionRecords = this.#productionRecordsSignal.asReadonly();
+  readonly #productionRecords = signal<ProductionRecord[]>([]);
+  readonly productionRecords = this.#productionRecords.asReadonly();
   readonly productionRecordCount = computed(() => this.productionRecords().length);
-  readonly #pendingRequestCount = signal(0);
-  readonly loading = computed(() => this.#pendingRequestCount() > 0);
-  readonly #errorSignal = signal<ProductionManagementOperationError | null>(null);
-  readonly error = this.#errorSignal.asReadonly();
+  readonly #history = signal<ProductionRecord[]>([]);
+  readonly history = this.#history.asReadonly();
+  readonly loading = this.#requests.loading;
+  readonly loadError = computed(() =>
+    this.#requests.failed('load-batches', 'load-receptions', 'load-records'),
+  );
+  readonly historyError = computed(() => this.#requests.failed('load-history', 'load-batches'));
 
+  readonly error = computed(() => this.#requests.failure()?.operation ?? null);
   constructor() {
-    this.#loadProductionBatches();
-    this.#loadRawMaterialReceptions();
-    this.#loadProductionRecords();
+    this.load();
   }
-
-  addProductionBatch(productionBatch: ProductionBatch): void {
-    this.#startRequest();
-    this.#productionManagementApi
-      .createProductionBatch(productionBatch)
-      .pipe(retry(REQUEST_RETRY_COUNT))
-      .subscribe({
-        next: (createdProductionBatch) => {
-          this.#productionBatchesSignal.update((batches) => [...batches, createdProductionBatch]);
-          this.#completeRequest();
-        },
-        error: () => this.#failRequest('create-batch'),
-      });
-  }
-
-  addRawMaterialReception(rawMaterialReception: RawMaterialReception): void {
-    this.#startRequest();
-    this.#productionManagementApi
-      .createRawMaterialReception(rawMaterialReception)
-      .pipe(retry(REQUEST_RETRY_COUNT))
-      .subscribe({
-        next: (createdRawMaterialReception) => {
-          this.#rawMaterialReceptionsSignal.update((receptions) => [
-            ...receptions,
-            createdRawMaterialReception,
-          ]);
-          this.#completeRequest();
-        },
-        error: () => this.#failRequest('create-reception'),
-      });
-  }
-
-  addProductionRecord(productionRecord: ProductionRecord): void {
-    this.#startRequest();
-    this.#productionManagementApi
-      .createProductionRecord(productionRecord)
-      .pipe(retry(REQUEST_RETRY_COUNT))
-      .subscribe({
-        next: (createdProductionRecord) => {
-          this.#productionRecordsSignal.update((records) => [...records, createdProductionRecord]);
-          this.#completeRequest();
-        },
-        error: () => this.#failRequest('create-record'),
-      });
-  }
-
-  updateProductionRecord(productionRecord: ProductionRecord): void {
-    this.#startRequest();
-    this.#productionManagementApi
-      .updateProductionRecord(productionRecord)
-      .pipe(retry(REQUEST_RETRY_COUNT))
-      .subscribe({
-        next: (updatedProductionRecord) => {
-          this.#productionRecordsSignal.update((records) =>
-            records.map((record) =>
-              record.id === updatedProductionRecord.id ? updatedProductionRecord : record,
-            ),
-          );
-          this.#completeRequest();
-        },
-        error: () => this.#failRequest('update-record'),
-      });
-  }
-
   reloadProductionData(): void {
-    this.#loadProductionBatches();
-    this.#loadRawMaterialReceptions();
-    this.#loadProductionRecords();
+    this.load();
   }
 
-  #loadProductionBatches(): void {
-    this.#startRequest();
-    this.#productionManagementApi
-      .getProductionBatches()
-      .pipe(takeUntilDestroyed(this.#destroyRef))
-      .subscribe({
-        next: (productionBatches) => {
-          this.#productionBatchesSignal.set(productionBatches);
-          this.#completeRequest();
-        },
-        error: () => this.#failRequest('load-batches'),
-      });
+  addProductionBatch(entity: ProductionBatch): void {
+    this.createBatch(entity).subscribe({ error: () => undefined });
   }
 
-  #loadRawMaterialReceptions(): void {
-    this.#startRequest();
-    this.#productionManagementApi
-      .getRawMaterialReceptions()
-      .pipe(takeUntilDestroyed(this.#destroyRef))
-      .subscribe({
-        next: (rawMaterialReceptions) => {
-          this.#rawMaterialReceptionsSignal.set(rawMaterialReceptions);
-          this.#completeRequest();
-        },
-        error: () => this.#failRequest('load-receptions'),
-      });
+  addRawMaterialReception(entity: RawMaterialReception): void {
+    this.createReception(entity).subscribe({ error: () => undefined });
   }
 
-  #loadProductionRecords(): void {
-    this.#startRequest();
-    this.#productionManagementApi
-      .getProductionRecords()
-      .pipe(takeUntilDestroyed(this.#destroyRef))
-      .subscribe({
-        next: (productionRecords) => {
-          this.#productionRecordsSignal.set(productionRecords);
-          this.#completeRequest();
-        },
-        error: () => this.#failRequest('load-records'),
-      });
+  addProductionRecord(entity: ProductionRecord): void {
+    this.createRecord(entity).subscribe({ error: () => undefined });
   }
 
-  #startRequest(): void {
-    this.#pendingRequestCount.update((count) => count + 1);
-    this.#errorSignal.set(null);
+  updateProductionRecord(entity: ProductionRecord): void {
+    this.updateRecord(entity).subscribe({ error: () => undefined });
   }
 
-  #completeRequest(): void {
-    this.#pendingRequestCount.update((count) => Math.max(0, count - 1));
+  failed(...operations: ProductionManagementOperation[]): ApiError | null {
+    return this.#requests.failed(...operations);
   }
 
-  #failRequest(error: ProductionManagementOperationError): void {
-    this.#errorSignal.set(error);
-    this.#completeRequest();
+  load(): void {
+    this.loadBatches();
+    this.#requests.run('load-receptions', this.#api.getRawMaterialReceptions(), (receptions) =>
+      this.#rawMaterialReceptions.set(receptions),
+    );
+    this.#requests.run('load-records', this.#api.getProductionRecords(), (records) =>
+      this.#productionRecords.set(records),
+    );
+  }
+
+  loadBatches(): void {
+    this.#requests.run('load-batches', this.#api.getProductionBatches(), (batches) =>
+      this.#productionBatches.set(batches),
+    );
+  }
+
+  /** The server applies the period to the date each process was recorded. */
+  loadHistory(period: HistoryPeriod): void {
+    this.#history.set([]);
+    this.#requests.run('load-history', this.#api.getProductionHistory(period), (records) =>
+      this.#history.set(records),
+    );
+  }
+
+  createBatch(productionBatch: ProductionBatch): Observable<ProductionBatch> {
+    return this.#requests.track(
+      'create-batch',
+      this.#api.createProductionBatch(productionBatch),
+      (created) => this.#productionBatches.update((batches) => [...batches, created]),
+    );
+  }
+
+  createReception(reception: RawMaterialReception): Observable<RawMaterialReception> {
+    return this.#requests.track(
+      'create-reception',
+      this.#api.createRawMaterialReception(reception),
+      (created) => this.#rawMaterialReceptions.update((receptions) => [...receptions, created]),
+    );
+  }
+
+  createRecord(productionRecord: ProductionRecord): Observable<ProductionRecord> {
+    return this.#requests.track(
+      'create-record',
+      this.#api.createProductionRecord(productionRecord),
+      (created) => this.#productionRecords.update((records) => [...records, created]),
+    );
+  }
+
+  updateRecord(productionRecord: ProductionRecord): Observable<ProductionRecord> {
+    return this.#requests.track(
+      'update-record',
+      this.#api.updateProductionRecord(productionRecord),
+      (updated) =>
+        this.#productionRecords.update((records) =>
+          records.map((record) => (record.id === updated.id ? updated : record)),
+        ),
+    );
   }
 }
