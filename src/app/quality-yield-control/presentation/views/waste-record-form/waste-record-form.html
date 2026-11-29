@@ -96,7 +96,7 @@
       <button
         mat-flat-button
         type="submit"
-        [disabled]="form.invalid || store.loading() || store.productionRecords().length === 0"
+        [disabled]="submitted() || form.invalid || store.loading() || store.productionRecords().length === 0"
       >
         {{ 'waste-record-form.create' | translate }}
       </button>

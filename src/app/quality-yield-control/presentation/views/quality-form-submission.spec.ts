@@ -8,8 +8,19 @@ import { vi } from 'vitest';
 import { QualityControlStore } from '../../application/quality-control.store';
 import { ProductionRecordReference } from '../../domain/model/production-record-reference';
 import { QualityAssessment } from '../../domain/model/quality-assessment.entity';
+import { WasteRecord } from '../../domain/model/waste-record.entity';
 import { QualityControlApi } from '../../infrastructure/quality-control-api';
 import { QualityAssessmentForm } from './quality-assessment-form/quality-assessment-form';
+
+import { WasteRecordForm } from './waste-record-form/waste-record-form';
+
+class TestWasteForm extends WasteRecordForm {
+  readonly fields = this.form;
+
+  send(): void {
+    this.submit();
+  }
+}
 
 class TestAssessmentForm extends QualityAssessmentForm {
   readonly fields = this.form;
@@ -74,5 +85,34 @@ describe('quality assessment submission', () => {
     expect(store.assessments()).toEqual([]);
     expect(form.fields.getRawValue()).toEqual(input);
     expect(navigate).not.toHaveBeenCalled();
+  });
+});
+
+describe('waste registration', () => {
+  it('posts once during a rapid resubmission and while navigation completes', () => {
+    const response = new Subject<WasteRecord>();
+    const createWasteRecord = vi.fn((_record: WasteRecord) => response);
+    const { form, store, navigate } = setup(() => new TestWasteForm(), { createWasteRecord });
+    form.fields.setValue({
+      productionRecordId: 8,
+      quantityValue: 4.5,
+      quantityUnit: 'KILOGRAM',
+      recordedAt: '2026-11-20T10:30',
+    });
+
+    form.send();
+    form.send();
+    expect(createWasteRecord).toHaveBeenCalledTimes(1);
+    expect(navigate).not.toHaveBeenCalled();
+
+    const [created] = createWasteRecord.mock.calls[0];
+    created.id = 77;
+    response.next(created);
+    response.complete();
+    form.send();
+
+    expect(createWasteRecord).toHaveBeenCalledTimes(1);
+    expect(store.wasteRecords().map((record) => record.id)).toEqual([77]);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith(['/quality/waste']);
   });
 });
