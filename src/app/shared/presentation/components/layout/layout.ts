@@ -53,6 +53,7 @@ export class Layout {
                 label: 'navigation.groups.administration',
                 items: [
                   { icon: 'analytics', label: 'navigation.items.reports', path: '/reports/summary' },
+                  { icon: 'subscriptions', label: 'commercial-live.subscription', path: '/commercial/subscription' },
                   { icon: 'manage_accounts', label: 'navigation.items.users', path: '/iam/users' },
                 ],
               },

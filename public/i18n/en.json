@@ -792,5 +792,30 @@
     "batchId": "Batch ID",
     "processName": "Process",
     "productionRecordId": "Production record ID"
+  },
+
+  "commercial-live": {
+    "subscription": "Subscription",
+    "catalog-fallback": "Reference catalog. The current offer could not be loaded.",
+    "load-error": "Could not load the subscription.",
+    "period-end": "Period ends",
+    "benefits": "Included benefits",
+    "no-subscription": "There is no current subscription.",
+    "billing": {
+      "MONTHLY": "per month",
+      "YEARLY": "per year"
+    },
+    "plans": {
+      "BASIC": "Basic",
+      "PROFESSIONAL": "Professional",
+      "ENTERPRISE": "Enterprise"
+    },
+    "status": {
+      "PENDING_PAYMENT": "Pending payment",
+      "ACTIVE": "Active",
+      "PAST_DUE": "Payment overdue",
+      "CANCELED": "Canceled",
+      "EXPIRED": "Expired"
+    }
   }
 }

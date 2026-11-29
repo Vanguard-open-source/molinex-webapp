@@ -792,5 +792,30 @@
     "batchId": "ID de lote",
     "processName": "Proceso",
     "productionRecordId": "ID de proceso productivo"
+  },
+
+  "commercial-live": {
+    "subscription": "Suscripción",
+    "catalog-fallback": "Catálogo de referencia. No se pudo cargar la oferta actual.",
+    "load-error": "No se pudo consultar la suscripción.",
+    "period-end": "Fin del período",
+    "benefits": "Beneficios incluidos",
+    "no-subscription": "No hay una suscripción vigente.",
+    "billing": {
+      "MONTHLY": "al mes",
+      "YEARLY": "al año"
+    },
+    "plans": {
+      "BASIC": "Básico",
+      "PROFESSIONAL": "Profesional",
+      "ENTERPRISE": "Empresarial"
+    },
+    "status": {
+      "PENDING_PAYMENT": "Pendiente de pago",
+      "ACTIVE": "Activa",
+      "PAST_DUE": "Pago vencido",
+      "CANCELED": "Cancelada",
+      "EXPIRED": "Expirada"
+    }
   }
 }
