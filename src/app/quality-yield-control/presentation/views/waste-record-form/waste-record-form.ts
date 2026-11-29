@@ -10,12 +10,12 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { MeasurementUnit } from '../../../../production-quality-shared-kernel/domain/model/measurement-unit';
 import { Weight } from '../../../../production-quality-shared-kernel/domain/model/weight';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
+import { toDateTimeLocal } from '../../../../shared/presentation/utils/date-time';
 import { maxDecimals } from '../../../../shared/presentation/validators/numeric-validators';
 import { QualityControlStore } from '../../../application/quality-control.store';
 import { WasteRecord } from '../../../domain/model/waste-record.entity';
 
 const KILOGRAMS_PER_METRIC_TON = 1_000;
-const MILLISECONDS_PER_MINUTE = 60_000;
 
 @Component({
   imports: [
@@ -41,9 +41,14 @@ export class WasteRecordForm extends BaseForm {
     productionRecordId: [0, [Validators.required, Validators.min(1)]],
     quantityValue: [0, [Validators.required, Validators.min(0), maxDecimals(4)]],
     quantityUnit: ['KILOGRAM' as MeasurementUnit, Validators.required],
-    recordedAt: [this.#toDateTimeLocal(new Date()), [Validators.required, (control) =>
-      Number.isFinite(new Date(control.value).getTime()) ? null : { invalidDate: true },
-    ]],
+    recordedAt: [
+      toDateTimeLocal(new Date()),
+      [
+        Validators.required,
+        (control) =>
+          Number.isFinite(new Date(control.value).getTime()) ? null : { invalidDate: true },
+      ],
+    ],
   });
 
   constructor() {
@@ -58,7 +63,12 @@ export class WasteRecordForm extends BaseForm {
   protected previewPercentage(): number | null {
     const productionRecord = this.selectedProductionRecord();
     const quantityValue = Number(this.form.controls.quantityValue.value);
-    if (!productionRecord || productionRecord.processedWeightValue <= 0 || this.form.controls.quantityValue.invalid) return null;
+    if (
+      !productionRecord ||
+      productionRecord.processedWeightValue <= 0 ||
+      this.form.controls.quantityValue.invalid
+    )
+      return null;
 
     return (
       (this.#toKilograms(quantityValue, this.form.controls.quantityUnit.value) /
@@ -118,10 +128,5 @@ export class WasteRecordForm extends BaseForm {
 
   #toKilograms(value: number, unit: MeasurementUnit): number {
     return unit === 'METRIC_TON' ? value * KILOGRAMS_PER_METRIC_TON : value;
-  }
-
-  #toDateTimeLocal(date: Date): string {
-    const timezoneOffsetInMilliseconds = date.getTimezoneOffset() * MILLISECONDS_PER_MINUTE;
-    return new Date(date.getTime() - timezoneOffsetInMilliseconds).toISOString().slice(0, 16);
   }
 }
