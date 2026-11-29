@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { catchError, EMPTY, filter, Observable, throwError } from 'rxjs';
+import { catchError, EMPTY, filter, Observable, Subscription, throwError } from 'rxjs';
 import { SessionCoordinator } from '../../shared/application/session-coordinator';
 import { RequestState } from '../../shared/application/request-state';
 import { ApiError } from '../../shared/infrastructure/api-error';
@@ -123,14 +123,19 @@ export class ProductionManagementStore {
   }
 
   /** The server applies the period to the date each process was recorded. */
+  #historyRequest?: Subscription;
+
   loadHistory(period: HistoryPeriod): void {
     this.#prepareScope();
+    this.#historyRequest?.unsubscribe();
     this.#history.set([]);
-    this.#requests.run(
-      'load-history',
-      this.#scopedSource(this.#api.getProductionHistory(period)),
-      (records) => this.#history.set(records),
-    );
+    this.#historyRequest = this.#requests
+      .track(
+        'load-history',
+        this.#scopedSource(this.#api.getProductionHistory(period)),
+        (records) => this.#history.set(records),
+      )
+      .subscribe({ error: () => undefined });
   }
 
   createBatch(productionBatch: ProductionBatch): Observable<ProductionBatch> {
