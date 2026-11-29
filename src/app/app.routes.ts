@@ -88,7 +88,7 @@ export const routes: Routes = [
       () => {
         const iam = inject(IamStore);
         return inject(Router).createUrlTree([
-          iam.isSignedIn() ? (iam.hasMill() ? iam.homeRoute() : '/iam/mills') : '/iam/sign-in',
+          iam.isSignedIn() ? (iam.hasMill() ? iam.homeRoute() : '/iam/mills') : '/commercial/plans',
         ]);
       },
     ],
