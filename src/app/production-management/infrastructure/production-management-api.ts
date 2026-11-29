@@ -5,8 +5,10 @@ import { ProductionBatch } from '../domain/model/production-batch.entity';
 import { ProductionRecord } from '../domain/model/production-record.entity';
 import { RawMaterialReception } from '../domain/model/raw-material-reception.entity';
 import { ProductionBatchesApiEndpoint } from './production-batches-api-endpoint';
-import { ProductionRecordsApiEndpoint } from './production-records-api-endpoint';
+import { HistoryPeriod, ProductionRecordsApiEndpoint } from './production-records-api-endpoint';
 import { RawMaterialReceptionsApiEndpoint } from './raw-material-receptions-api-endpoint';
+
+export type { HistoryPeriod };
 
 @Injectable({ providedIn: 'root' })
 export class ProductionManagementApi extends BaseApi {
@@ -28,16 +30,16 @@ export class ProductionManagementApi extends BaseApi {
     return this.#productionBatchesEndpoint.getAll();
   }
 
-  getProductionBatch(id: number): Observable<ProductionBatch> {
-    return this.#productionBatchesEndpoint.getById(id);
-  }
-
   createProductionBatch(productionBatch: ProductionBatch): Observable<ProductionBatch> {
     return this.#productionBatchesEndpoint.create(productionBatch);
   }
 
   getProductionRecords(): Observable<ProductionRecord[]> {
     return this.#productionRecordsEndpoint.getAll();
+  }
+
+  getProductionHistory(period: HistoryPeriod): Observable<ProductionRecord[]> {
+    return this.#productionRecordsEndpoint.getHistory(period);
   }
 
   createProductionRecord(productionRecord: ProductionRecord): Observable<ProductionRecord> {
