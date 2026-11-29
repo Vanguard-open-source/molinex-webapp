@@ -46,14 +46,8 @@
       <mat-spinner diameter="36" />
       <span>{{ 'production-batches.loading' | translate }}</span>
     </div>
-  } @else if (store.error()) {
-    <div class="state-panel state-panel--error" role="alert">
-      <span class="material-symbols-outlined" aria-hidden="true">error</span>
-      <span>{{ 'production-batches.errors.' + store.error() | translate }}</span>
-      <button mat-button type="button" (click)="store.reloadProductionData()">
-        {{ 'production-batches.retry' | translate }}
-      </button>
-    </div>
+  } @else if (store.loadError(); as failure) {
+    <app-async-state [error]="failure" (retry)="store.load()" />
   } @else if (store.productionBatchCount() === 0) {
     <div class="state-panel">
       <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
@@ -139,7 +133,7 @@
               {{ 'production-batches.registered-at' | translate }}
             </th>
             <td mat-cell *matCellDef="let productionBatch">
-              {{ productionBatch.registeredAt | date: 'yyyy-MM-dd HH:mm' }}
+              {{ productionBatch.registeredAt | localDate }}
             </td>
           </ng-container>
 

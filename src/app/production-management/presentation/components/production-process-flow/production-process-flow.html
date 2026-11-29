@@ -4,7 +4,7 @@
     <div>
       <strong>{{ batch().code }}</strong>
       <time [attr.datetime]="batch().registeredAt.toISOString()">
-        {{ batch().registeredAt | date: 'MMM d, HH:mm' }}
+        {{ batch().registeredAt | localDate }}
       </time>
     </div>
     <a
@@ -37,7 +37,7 @@
           <div class="process-meta">
             <span>{{ 'production-record.statuses.' + record.details.status | translate }}</span>
             <time [attr.datetime]="record.details.startedAt.toISOString()">
-              {{ record.details.startedAt | date: 'MMM d, HH:mm' }}
+              {{ record.details.startedAt | localDate }}
             </time>
           </div>
           <div class="process-actions">

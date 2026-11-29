@@ -36,7 +36,9 @@
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>{{ 'production-history.filters.batch' | translate }}</mat-label>
         <mat-select [value]="batchId()" (selectionChange)="batchId.set($event.value)">
-          <mat-option [value]="0">{{ 'production-history.filters.all-batches' | translate }}</mat-option>
+          <mat-option [value]="0">{{
+            'production-history.filters.all-batches' | translate
+          }}</mat-option>
           @for (batch of store.productionBatches(); track batch.id) {
             <mat-option [value]="batch.id">{{ batch.code }}</mat-option>
           }
@@ -93,19 +95,13 @@
     </article>
   </div>
 
-  @if (store.loading() && store.productionRecordCount() === 0) {
+  @if (store.loading() && store.history().length === 0) {
     <div class="state-panel">
       <mat-spinner diameter="36" />
       <span>{{ 'production-history.loading' | translate }}</span>
     </div>
-  } @else if (store.error()) {
-    <div class="state-panel state-panel--error" role="alert">
-      <span class="material-symbols-outlined" aria-hidden="true">error</span>
-      <span>{{ 'production-history.load-error' | translate }}</span>
-      <button mat-button type="button" (click)="store.reloadProductionData()">
-        {{ 'production-history.retry' | translate }}
-      </button>
-    </div>
+  } @else if (store.historyError(); as failure) {
+    <app-async-state [error]="failure" (retry)="reload()" />
   } @else if (!invalidPeriod() && filteredRecords().length === 0) {
     <div class="state-panel">
       <span class="material-symbols-outlined" aria-hidden="true">history</span>
@@ -116,8 +112,10 @@
       @for (group of historyGroups(); track group.date) {
         <section class="history-day">
           <header class="day-heading">
-            <time [attr.datetime]="group.date">{{ group.date | date: 'fullDate' }}</time>
-            <span>{{ 'production-history.results' | translate: { count: group.records.length } }}</span>
+            <time [attr.datetime]="group.date">{{ group.date | localDate: 'date' }}</time>
+            <span>{{
+              'production-history.results' | translate: { count: group.records.length }
+            }}</span>
           </header>
 
           <div class="day-records">
@@ -125,14 +123,18 @@
               <article class="history-record">
                 <span
                   class="timeline-marker"
-                  [class]="'timeline-marker timeline-marker--' + record.details.status.toLowerCase()"
+                  [class]="
+                    'timeline-marker timeline-marker--' + record.details.status.toLowerCase()
+                  "
                   aria-hidden="true"
                 ></span>
                 <div class="record-main">
                   <div class="record-heading">
                     <div>
                       <strong>{{ record.details.processName }}</strong>
-                      <span>{{ batchMap().get(record.batchId)?.code ?? ('#' + record.batchId) }}</span>
+                      <span>{{
+                        batchMap().get(record.batchId)?.code ?? '#' + record.batchId
+                      }}</span>
                     </div>
                     <span class="status-badge">
                       {{ 'production-history.statuses.' + record.details.status | translate }}
@@ -146,7 +148,7 @@
                     </span>
                     <span>
                       <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
-                      {{ record.details.startedAt | date: 'HH:mm' }}
+                      {{ record.details.startedAt | localDate }}
                       @if (record.details.finishedAt) {
                         – {{ record.details.finishedAt | date: 'HH:mm' }}
                       }

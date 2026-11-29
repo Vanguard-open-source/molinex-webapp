@@ -6,10 +6,12 @@
       <p>{{ 'production-overview.description' | translate }}</p>
     </div>
     <div class="header-actions">
-      <a mat-stroked-button routerLink="/production/history">
-        <span class="material-symbols-outlined" aria-hidden="true">history</span>
-        {{ 'production-overview.view-history' | translate }}
-      </a>
+      @if (showsHistory()) {
+        <a mat-stroked-button routerLink="/production/history">
+          <span class="material-symbols-outlined" aria-hidden="true">history</span>
+          {{ 'production-overview.view-history' | translate }}
+        </a>
+      }
       <a mat-flat-button routerLink="/production/receptions/new">
         <span class="material-symbols-outlined" aria-hidden="true">add</span>
         {{ 'production-overview.register-reception' | translate }}
@@ -22,14 +24,8 @@
       <mat-spinner diameter="36" />
       <span>{{ 'production-overview.loading' | translate }}</span>
     </div>
-  } @else if (store.error()) {
-    <div class="state-panel state-panel--error" role="alert">
-      <span class="material-symbols-outlined" aria-hidden="true">error</span>
-      <span>{{ 'production-overview.load-error' | translate }}</span>
-      <button mat-button type="button" (click)="store.reloadProductionData()">
-        {{ 'production-overview.retry' | translate }}
-      </button>
-    </div>
+  } @else if (store.loadError(); as failure) {
+    <app-async-state [error]="failure" (retry)="store.load()" />
   } @else {
     <div class="metrics-grid">
       <article class="metric-card">
@@ -53,10 +49,7 @@
           <span>{{ 'production-overview.metrics.batches' | translate }}</span>
           <strong>{{ store.productionBatchCount() }}</strong>
           <small>
-            {{
-              'production-overview.metrics.today'
-                | translate: { count: registeredTodayCount() }
-            }}
+            {{ 'production-overview.metrics.today' | translate: { count: registeredTodayCount() } }}
           </small>
         </div>
       </article>
@@ -115,7 +108,7 @@
                   }
                 </div>
                 <time [attr.datetime]="activity.occurredAt.toISOString()">
-                  {{ activity.occurredAt | date: 'MMM d, HH:mm' }}
+                  {{ activity.occurredAt | localDate }}
                 </time>
               </li>
             }
