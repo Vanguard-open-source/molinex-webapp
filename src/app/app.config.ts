@@ -1,3 +1,4 @@
+import { languageInterceptor } from './shared/infrastructure/language.interceptor';
 import { iamInterceptor } from './identity-access-management/infrastructure/iam.interceptor';
 import {
   ApplicationConfig,
@@ -20,7 +21,7 @@ import {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withXhr(), withInterceptors([iamInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([languageInterceptor, iamInterceptor])),
     provideTranslateService({
       loader: provideTranslateHttpLoader({ prefix: './i18n/', suffix: '.json' }),
       fallbackLang: defaultLanguage,

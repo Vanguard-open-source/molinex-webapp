@@ -8,6 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { IamStore } from '../../../application/iam.store';
 import { iamErrorKey } from '../../../infrastructure/iam-error';
 import { ActivatedRoute } from '@angular/router';
+import { safeReturnUrl } from '../../../infrastructure/return-url';
 
 @Component({
   selector: 'app-sign-in',
@@ -44,11 +45,8 @@ export class SignIn {
     this.store.signIn(this.form.getRawValue()).subscribe({
       next: () => {
         this.form.controls.password.reset();
-        const requested = this.#route.snapshot.queryParamMap.get('returnUrl');
-        const safe =
-          requested &&
-          /^(?:\/(production|quality|assets)(\/|$|\?)|\/iam\/users(?:$|\?))/.test(requested);
-        void this.#router.navigateByUrl(safe ? requested : this.store.homeRoute());
+        const requested = safeReturnUrl(this.#route.snapshot.queryParamMap.get('returnUrl'));
+        void this.#router.navigateByUrl(requested ?? this.store.homeRoute());
       },
       error: (error: unknown) => {
         this.error.set(iamErrorKey(error));

@@ -1,3 +1,8 @@
+import { inject } from '@angular/core';
+import { IamStore } from './identity-access-management/application/iam.store';
+import { Router } from '@angular/router';
+import { millGuard } from './identity-access-management/infrastructure/mill.guard';
+import { subscriptionFeatureGuard } from './commercial-engagement/infrastructure/subscription-feature.guard';
 import { iamGuard } from './identity-access-management/infrastructure/iam.guard';
 import { roleGuard } from './identity-access-management/infrastructure/role.guard';
 import { Routes } from '@angular/router';
@@ -37,22 +42,22 @@ export const routes: Routes = [
   },
   {
     path: 'production',
-    canActivate: [iamGuard, roleGuard],
-    canActivateChild: [iamGuard, roleGuard],
-    data: { roles: ['administrator', 'operator'] },
+    canActivate: [iamGuard, millGuard, roleGuard, subscriptionFeatureGuard],
+    canActivateChild: [iamGuard, millGuard, roleGuard, subscriptionFeatureGuard],
+    data: { roles: ['administrator', 'operator'], features: ['PRODUCTION_RECORDS'] },
     loadChildren: productionManagementRoutes,
   },
   {
     path: 'quality',
-    canActivate: [iamGuard, roleGuard],
-    canActivateChild: [iamGuard, roleGuard],
-    data: { roles: ['administrator', 'operator'] },
+    canActivate: [iamGuard, millGuard, roleGuard, subscriptionFeatureGuard],
+    canActivateChild: [iamGuard, millGuard, roleGuard, subscriptionFeatureGuard],
+    data: { roles: ['administrator', 'operator'], features: ['QUALITY_INDICATORS'] },
     loadChildren: qualityYieldControlRoutes,
   },
   {
     path: 'reports',
-    canActivate: [iamGuard, roleGuard],
-    canActivateChild: [iamGuard, roleGuard],
+    canActivate: [iamGuard, millGuard, roleGuard, subscriptionFeatureGuard],
+    canActivateChild: [iamGuard, millGuard, roleGuard, subscriptionFeatureGuard],
     data: { roles: ['administrator'] },
     loadChildren: () =>
       import('./reporting-analytics/presentation/reporting-analytics.routes').then(
@@ -61,22 +66,34 @@ export const routes: Routes = [
   },
   {
     path: 'assets',
-    canActivate: [iamGuard, roleGuard],
-    canActivateChild: [iamGuard, roleGuard],
-    data: { roles: ['administrator', 'technician'] },
+    canActivate: [iamGuard, millGuard, roleGuard, subscriptionFeatureGuard],
+    canActivateChild: [iamGuard, millGuard, roleGuard, subscriptionFeatureGuard],
+    data: { roles: ['administrator', 'technician'], features: ['MAINTENANCE_MANAGEMENT'] },
     loadChildren: assetMaintenanceManagementRoutes,
   },
   {
     path: 'intelligence',
-    canActivate: [iamGuard, roleGuard],
-    canActivateChild: [iamGuard, roleGuard],
+    canActivate: [iamGuard, millGuard, roleGuard, subscriptionFeatureGuard],
+    canActivateChild: [iamGuard, millGuard, roleGuard, subscriptionFeatureGuard],
     data: { roles: ['administrator', 'technician'] },
     loadChildren: () =>
       import('./operational-intelligence/presentation/operational-intelligence.routes').then(
         (module) => module.operationalIntelligenceRoutes,
       ),
   },
-  { path: '', redirectTo: '/production', pathMatch: 'full' },
+  {
+    path: '',
+    pathMatch: 'full',
+    canActivate: [
+      () => {
+        const iam = inject(IamStore);
+        return inject(Router).createUrlTree([
+          iam.isSignedIn() ? (iam.hasMill() ? iam.homeRoute() : '/iam/mills') : '/iam/sign-in',
+        ]);
+      },
+    ],
+    children: [],
+  },
   {
     path: '**',
     loadComponent: pageNotFound,
