@@ -985,6 +985,7 @@
     "new": "Prepare another purchase",
     "private": "Save your recovery file before paying. It lets you continue in another browser: keep it private and never share or commit it.",
     "download": "Save private recovery file",
+    "restore-option": "Already started a purchase? Recover it",
     "restore": "Continue with my recovery file",
     "email-help": "This email will belong to your administrator account. Existing customers should sign in to manage their subscription.",
     "continue": "Prepare purchase",

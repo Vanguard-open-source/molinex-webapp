@@ -23,9 +23,18 @@ nav {
   margin-top: 2rem;
 }
 .recovery {
+  margin: 2rem 0;
+}
+.recovery summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--mat-sys-primary);
+  font-weight: 600;
+}
+.recovery label {
   display: grid;
   gap: 1rem;
-  margin: 2rem 0;
+  margin-top: 1rem;
 }
 .feedback {
   color: var(--mat-sys-error);
