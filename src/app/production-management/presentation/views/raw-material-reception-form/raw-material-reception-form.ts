@@ -8,14 +8,19 @@ import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MeasurementUnit } from '../../../../production-quality-shared-kernel/domain/model/measurement-unit';
 import { Weight } from '../../../../production-quality-shared-kernel/domain/model/weight';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
+import { toDateTimeLocal } from '../../../../shared/presentation/utils/date-time';
+import {
+  maxDecimals,
+  notBlank,
+} from '../../../../shared/presentation/validators/numeric-validators';
 import { ProductionManagementStore } from '../../../application/production-management.store';
 import { RawMaterialReception } from '../../../domain/model/raw-material-reception.entity';
 
-const MILLISECONDS_PER_MINUTE = 60_000;
-
 @Component({
   imports: [
+    AsyncState,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -33,14 +38,21 @@ export class RawMaterialReceptionForm extends BaseForm {
   readonly #router = inject(Router);
   protected readonly measurementUnits: readonly MeasurementUnit[] = ['KILOGRAM', 'METRIC_TON'];
   protected readonly form = this.#formBuilder.nonNullable.group({
-    receivedAt: [this.#toDateTimeLocal(new Date()), Validators.required],
-    supplierName: ['', [Validators.required, Validators.maxLength(100)]],
-    originDescription: ['', [Validators.required, Validators.maxLength(150)]],
-    quantityValue: [0, [Validators.required, Validators.min(0.01)]],
+    receivedAt: [toDateTimeLocal(new Date()), Validators.required],
+    supplierName: ['', [Validators.required, notBlank, Validators.maxLength(150)]],
+    originDescription: ['', [Validators.required, notBlank, Validators.maxLength(255)]],
+    quantityValue: [0, [Validators.required, Validators.min(0.0001), maxDecimals(4)]],
     quantityUnit: ['KILOGRAM' as MeasurementUnit, Validators.required],
   });
 
+  constructor() {
+    super();
+    // A failure left by another form does not belong to this one.
+    this.store.load();
+  }
+
   protected submit(): void {
+    if (this.store.loading()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -55,16 +67,13 @@ export class RawMaterialReceptionForm extends BaseForm {
       quantity: new Weight(value.quantityValue, value.quantityUnit),
     });
 
-    this.store.addRawMaterialReception(reception);
-    this.navigateToList();
+    this.store.createReception(reception).subscribe({
+      next: () => this.navigateToList(),
+      error: () => undefined,
+    });
   }
 
   protected navigateToList(): void {
     this.#router.navigate(['/production/receptions']).then();
-  }
-
-  #toDateTimeLocal(date: Date): string {
-    const timezoneOffsetInMilliseconds = date.getTimezoneOffset() * MILLISECONDS_PER_MINUTE;
-    return new Date(date.getTime() - timezoneOffsetInMilliseconds).toISOString().slice(0, 16);
   }
 }

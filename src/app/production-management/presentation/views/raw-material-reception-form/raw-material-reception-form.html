@@ -4,11 +4,7 @@
     <h1>{{ 'raw-material-reception.new-title' | translate }}</h1>
   </header>
 
-  @if (store.error() === 'create-reception') {
-    <p class="form-error" role="alert">
-      {{ 'raw-material-receptions.errors.create-reception' | translate }}
-    </p>
-  }
+  <app-async-state [error]="store.failed('create-reception')" [retryable]="false" />
 
   <form [formGroup]="form" (ngSubmit)="submit()">
     <mat-form-field appearance="outline">
@@ -21,7 +17,7 @@
 
     <mat-form-field appearance="outline">
       <mat-label>{{ 'raw-material-reception.supplier' | translate }}</mat-label>
-      <input matInput formControlName="supplierName" maxlength="100" required />
+      <input matInput formControlName="supplierName" maxlength="150" required />
       @if (isInvalidControl(form, 'supplierName')) {
         <mat-error>{{ 'raw-material-reception.errors.supplier' | translate }}</mat-error>
       }
@@ -29,7 +25,7 @@
 
     <mat-form-field appearance="outline">
       <mat-label>{{ 'raw-material-reception.origin' | translate }}</mat-label>
-      <input matInput formControlName="originDescription" maxlength="150" required />
+      <input matInput formControlName="originDescription" maxlength="255" required />
       @if (isInvalidControl(form, 'originDescription')) {
         <mat-error>{{ 'raw-material-reception.errors.origin' | translate }}</mat-error>
       }
@@ -38,7 +34,7 @@
     <div class="quantity-fields">
       <mat-form-field appearance="outline">
         <mat-label>{{ 'raw-material-reception.quantity' | translate }}</mat-label>
-        <input matInput type="number" min="0.01" step="0.01" formControlName="quantityValue" required />
+        <input matInput type="number" min="0" step="any" formControlName="quantityValue" required />
         @if (isInvalidControl(form, 'quantityValue')) {
           <mat-error>{{ 'raw-material-reception.errors.quantity' | translate }}</mat-error>
         }
