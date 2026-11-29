@@ -5,6 +5,7 @@ import { BaseEntity } from '../domain/model/base-entity';
 import { BaseAssembler } from './base-assembler';
 import { BaseResource, BaseResponse } from './base-response';
 import { ErrorHandlingEnabledBaseType } from './error-handling-enabled-base-type';
+import { QueryParams, toHttpParams } from './query-params';
 
 export abstract class BaseApiEndpoint<
   TEntity extends BaseEntity,
@@ -20,17 +21,19 @@ export abstract class BaseApiEndpoint<
     super();
   }
 
-  getAll(): Observable<TEntity[]> {
-    return this.http.get<TResponse | TResource[]>(this.endpointUrl).pipe(
-      map((response) => {
-        if (Array.isArray(response)) {
-          return response.map((resource) => this.assembler.toEntityFromResource(resource));
-        }
+  getAll(query: QueryParams = {}): Observable<TEntity[]> {
+    return this.http
+      .get<TResponse | TResource[]>(this.endpointUrl, { params: toHttpParams(query) })
+      .pipe(
+        map((response) => {
+          if (Array.isArray(response)) {
+            return response.map((resource) => this.assembler.toEntityFromResource(resource));
+          }
 
-        return this.assembler.toEntitiesFromResponse(response);
-      }),
-      catchError(this.handleError('Failed to fetch entities')),
-    );
+          return this.assembler.toEntitiesFromResponse(response);
+        }),
+        catchError(this.handleError('Failed to fetch entities')),
+      );
   }
 
   getById(id: TEntity['id']): Observable<TEntity> {
@@ -41,7 +44,9 @@ export abstract class BaseApiEndpoint<
   }
 
   protected toRequestBody(entity: TEntity): object {
-    return this.assembler.toResourceFromEntity(entity);
+    const body: Partial<TResource> = { ...this.assembler.toResourceFromEntity(entity) };
+    delete body.id;
+    return body;
   }
 
   create(entity: TEntity): Observable<TEntity> {
