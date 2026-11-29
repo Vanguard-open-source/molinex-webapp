@@ -13,7 +13,7 @@
     <div class="identity-fields">
       <mat-form-field appearance="outline">
         <mat-label>{{ 'machine-form.code' | translate }}</mat-label>
-        <input matInput formControlName="code" maxlength="30" required />
+        <input matInput formControlName="code" maxlength="50" required />
         @if (form.controls.code.hasError('duplicate')) {
           <mat-error>{{ 'machine-form.errors.duplicate-code' | translate }}</mat-error>
         } @else if (isInvalidControl(form, 'code')) {
@@ -23,7 +23,7 @@
 
       <mat-form-field appearance="outline">
         <mat-label>{{ 'machine-form.name' | translate }}</mat-label>
-        <input matInput formControlName="name" maxlength="100" required />
+        <input matInput formControlName="name" maxlength="120" required />
         @if (isInvalidControl(form, 'name')) {
           <mat-error>{{ 'machine-form.errors.name' | translate }}</mat-error>
         }
@@ -32,7 +32,7 @@
 
     <mat-form-field appearance="outline">
       <mat-label>{{ 'machine-form.model' | translate }}</mat-label>
-      <input matInput formControlName="model" maxlength="100" required />
+      <input matInput formControlName="model" maxlength="120" required />
       @if (isInvalidControl(form, 'model')) {
         <mat-error>{{ 'machine-form.errors.model' | translate }}</mat-error>
       }

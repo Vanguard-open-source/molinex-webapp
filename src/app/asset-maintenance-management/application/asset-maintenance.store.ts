@@ -50,18 +50,16 @@ export class AssetMaintenanceStore {
     return this.machineMap().has(machineId);
   }
 
-  addMachine(machine: Machine): void {
+  addMachine(machine: Machine, onSuccess: () => void = () => undefined): void {
     this.#startRequest();
-    this.#api
-      .createMachine(machine)
-      .pipe(retry(REQUEST_RETRY_COUNT))
-      .subscribe({
-        next: (createdMachine) => {
-          this.#machinesSignal.update((machines) => [...machines, createdMachine]);
-          this.#completeRequest();
-        },
-        error: () => this.#failRequest('create-machine'),
-      });
+    this.#api.createMachine(machine).subscribe({
+      next: (createdMachine) => {
+        this.#machinesSignal.update((machines) => [...machines, createdMachine]);
+        this.#completeRequest();
+        onSuccess();
+      },
+      error: () => this.#failRequest('create-machine'),
+    });
   }
 
   addMaintenanceRecord(record: MaintenanceRecord): void {
