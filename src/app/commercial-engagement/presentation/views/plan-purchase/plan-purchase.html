@@ -52,10 +52,13 @@
         </button>
       </form>
     }
-    <label class="recovery"
-      >{{ 'purchase.restore' | translate
-      }}<input type="file" accept="application/json,.json" (change)="restore($event)"
-    /></label>
+    <details class="recovery">
+      <summary>{{ 'purchase.restore-option' | translate }}</summary>
+      <label
+        >{{ 'purchase.restore' | translate
+        }}<input type="file" accept="application/json,.json" (change)="restore($event)"
+      /></label>
+    </details>
   }
   <nav>
     <a routerLink="/commercial/plans">{{ 'purchase.plans' | translate }}</a

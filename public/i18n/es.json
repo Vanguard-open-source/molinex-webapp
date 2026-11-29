@@ -985,6 +985,7 @@
     "new": "Preparar otra compra",
     "private": "Guarda tu archivo de recuperación antes de pagar. Permite continuar en otro navegador: es privado, no lo compartas ni lo subas a GitHub.",
     "download": "Guardar recuperación privada",
+    "restore-option": "¿Ya habías iniciado una compra? Recuperarla",
     "restore": "Continuar con mi archivo de recuperación",
     "email-help": "Usaremos este correo para tu futura cuenta de administrador. Si ya tienes cuenta, inicia sesión para gestionar tu suscripción.",
     "continue": "Preparar compra",
