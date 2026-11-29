@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+.identity-view {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem auto;
+  max-width: 32rem;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  margin: 0.5rem 0;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+p {
+  color: var(--molinex-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+form,
+.card {
+  background: var(--molinex-surface);
+  border: 1px solid var(--molinex-border);
+  border-radius: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+button {
+  min-height: 44px;
+}
+
+.feedback {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: var(--molinex-critical);
+}
+
+.choice-list {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.choice-list button {
+  width: 100%;
+}
+
+.public-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+a {
+  color: var(--molinex-blue);
+}
+
+@media (max-width: 767px) {
+  .identity-view {
+    margin: 0.5rem auto;
+  }
+
+  form,
+  .card {
+    padding: 1rem;
+  }
+}

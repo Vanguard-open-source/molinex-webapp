@@ -639,7 +639,12 @@
       "password": "Contraseña",
       "millName": "Nombre del molino",
       "companyName": "Nombre de la empresa"
-    }
+    },
+    "register-title": "Registra tu molino",
+    "register-description": "Crea la cuenta de administrador y tu primer molino.",
+    "register-action": "Registrar molino",
+    "have-account": "Ya tengo una cuenta",
+    "registered": "Cuenta y molino registrados. Inicia sesión para continuar."
   },
   "commercial": {
     "navigation": "Información comercial",

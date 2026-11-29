@@ -28,6 +28,7 @@ export class SignIn {
   readonly #router = inject(Router);
   readonly #route = inject(ActivatedRoute);
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly registered = this.#route.snapshot.queryParamMap.get('registered') === 'true';
   protected readonly error = signal<string | null>(null);
   protected readonly form = inject(FormBuilder).nonNullable.group({
     email: ['', [Validators.required, Validators.email]],

@@ -5,6 +5,10 @@ import { iamGuard } from '../infrastructure/iam.guard';
 import { roleGuard } from '../infrastructure/role.guard';
 export const identityAccessManagementRoutes: Routes = [
   {
+    path: 'register',
+    loadComponent: () => import('./views/register-mill/register-mill').then((m) => m.RegisterMill),
+  },
+  {
     path: 'team',
     title: () => inject(TranslateService).instant('iam.users-title'),
     canActivate: [iamGuard, roleGuard],

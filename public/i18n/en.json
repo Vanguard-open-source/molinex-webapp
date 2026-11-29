@@ -639,7 +639,12 @@
       "password": "Password",
       "millName": "Mill name",
       "companyName": "Company name"
-    }
+    },
+    "register-title": "Register your mill",
+    "register-description": "Create the administrator account and your first mill.",
+    "register-action": "Register mill",
+    "have-account": "I already have an account",
+    "registered": "Account and mill registered. Sign in to continue."
   },
   "commercial": {
     "navigation": "Commercial information",
