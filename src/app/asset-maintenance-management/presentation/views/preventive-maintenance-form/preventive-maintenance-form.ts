@@ -8,13 +8,14 @@ import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
+import { toDateTimeLocal } from '../../../../shared/presentation/utils/date-time';
+import { notBlank } from '../../../../shared/presentation/validators/numeric-validators';
 import { AssetMaintenanceStore } from '../../../application/asset-maintenance.store';
 import { MaintenanceDescription } from '../../../domain/model/maintenance-description';
 import { MaintenanceRecord } from '../../../domain/model/maintenance-record.entity';
 import { TechnicianReference } from '../../../domain/model/technician-reference';
 
 const DEFAULT_SCHEDULE_OFFSET_DAYS = 1;
-const MILLISECONDS_PER_MINUTE = 60_000;
 
 @Component({
   imports: [
@@ -36,15 +37,23 @@ export class PreventiveMaintenanceForm extends BaseForm {
   readonly #router = inject(Router);
   protected readonly form = this.#formBuilder.nonNullable.group({
     machineId: [0, [Validators.required, Validators.min(1)]],
-    performedAt: [this.#defaultSchedule(), Validators.required],
+    performedAt: [
+      this.#defaultSchedule(),
+      [
+        Validators.required,
+        (control) =>
+          Number.isFinite(new Date(control.value).getTime()) ? null : { invalidDate: true },
+      ],
+    ],
     responsibleDisplayName: [
       this.#session.principal()?.displayName ?? '',
-      [Validators.required, Validators.maxLength(100)],
+      [Validators.required, notBlank, Validators.maxLength(150)],
     ],
-    description: ['', [Validators.required, Validators.maxLength(500)]],
+    description: ['', [Validators.required, notBlank, Validators.maxLength(2000)]],
   });
 
   protected submit(): void {
+    if (this.store.loading()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -71,8 +80,8 @@ export class PreventiveMaintenanceForm extends BaseForm {
         description: new MaintenanceDescription(value.description),
         responsible: new TechnicianReference(principalId, value.responsibleDisplayName),
       }),
+      () => this.navigateToMaintenance(),
     );
-    this.navigateToMaintenance();
   }
 
   protected navigateToMaintenance(): void {
@@ -83,7 +92,6 @@ export class PreventiveMaintenanceForm extends BaseForm {
     const date = new Date();
     date.setDate(date.getDate() + DEFAULT_SCHEDULE_OFFSET_DAYS);
     date.setHours(8, 0, 0, 0);
-    const timezoneOffsetInMilliseconds = date.getTimezoneOffset() * MILLISECONDS_PER_MINUTE;
-    return new Date(date.getTime() - timezoneOffsetInMilliseconds).toISOString().slice(0, 16);
+    return toDateTimeLocal(date);
   }
 }

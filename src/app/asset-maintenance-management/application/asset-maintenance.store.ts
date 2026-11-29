@@ -1,12 +1,9 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { retry } from 'rxjs';
 import { Machine } from '../domain/model/machine.entity';
 import { MachineStatus } from '../domain/model/machine-status';
 import { MaintenanceRecord } from '../domain/model/maintenance-record.entity';
 import { AssetMaintenanceApi } from '../infrastructure/asset-maintenance-api';
-
-const REQUEST_RETRY_COUNT = 2;
 
 export type AssetMaintenanceOperationError =
   'create-machine' | 'create-maintenance' | 'load-machines' | 'load-maintenance';
@@ -62,23 +59,21 @@ export class AssetMaintenanceStore {
     });
   }
 
-  addMaintenanceRecord(record: MaintenanceRecord): void {
+  addMaintenanceRecord(record: MaintenanceRecord, onSuccess: () => void = () => undefined): void {
     if (!this.machineExists(record.machineId)) {
       this.#errorSignal.set('create-maintenance');
       return;
     }
 
     this.#startRequest();
-    this.#api
-      .createMaintenanceRecord(record)
-      .pipe(retry(REQUEST_RETRY_COUNT))
-      .subscribe({
-        next: (createdRecord) => {
-          this.#maintenanceRecordsSignal.update((records) => [...records, createdRecord]);
-          this.#completeRequest();
-        },
-        error: () => this.#failRequest('create-maintenance'),
-      });
+    this.#api.createMaintenanceRecord(record).subscribe({
+      next: (createdRecord) => {
+        this.#maintenanceRecordsSignal.update((records) => [...records, createdRecord]);
+        this.#completeRequest();
+        onSuccess();
+      },
+      error: () => this.#failRequest('create-maintenance'),
+    });
   }
 
   reloadMachines(): void {
