@@ -19,7 +19,7 @@ export class PlanPurchaseStore {
     if (!value || typeof value !== 'object') return null;
     const v = value as Record<string, unknown>;
     return typeof v['id'] === 'string' &&
-      /^[a-f0-9-]{36}$/i.test(v['id']) &&
+      /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v['id']) &&
       typeof v['token'] === 'string' &&
       /^[A-Za-z0-9_-]{43,128}$/.test(v['token'])
       ? { id: v['id'], token: v['token'] }
