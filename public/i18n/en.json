@@ -258,6 +258,7 @@
     }
   },
   "quality-overview": {
+    "outside-range": "Outside expected range",
     "eyebrow": "Grain performance",
     "title": "Quality results",
     "description": "Review grain composition and yield for each production process.",
@@ -662,5 +663,61 @@
     "terms": "Terms and conditions",
     "privacy": "Privacy policy",
     "legal-navigation": "Legal information"
+  },
+
+  "rice-composition": {
+    "eyebrow": "Quality & Yield Control",
+    "title": "Rice composition by batch",
+    "description": "Whole and broken grain results recorded for a batch, without averaging them.",
+    "back": "Back to quality",
+    "batch": "Production batch",
+    "choose-batch": "Choose a batch to see its composition.",
+    "assessed-at": "Assessed",
+    "process": "Production process",
+    "expected": "Expected {{ minimum }}–{{ maximum }}%",
+    "no-batches": "No production batches are available."
+  },
+  "yield-indicators": {
+    "eyebrow": "Quality & Yield Control",
+    "title": "Yield indicators",
+    "description": "Recorded quality results and calculated waste. Missing indicators show why they are unavailable.",
+    "back": "Back to quality",
+    "from": "From",
+    "to": "To",
+    "process": "Production process",
+    "all-processes": "All processes",
+    "apply": "Apply",
+    "invalid-period": "The start date cannot be after the end date.",
+    "indicator": "Indicator",
+    "value": "Value",
+    "source": "Source",
+    "observed-at": "Observed",
+    "unavailable": "Unavailable indicators",
+    "empty": "No indicators match the selected filters."
+  },
+  "indicator-names": {
+    "WHOLE_GRAIN_PERCENTAGE": "Whole grain",
+    "BROKEN_GRAIN_PERCENTAGE": "Broken grain",
+    "YIELD_PERCENTAGE": "Yield",
+    "WASTE_PERCENTAGE": "Waste percentage",
+    "RECORDED_INDICATORS": "Recorded indicators",
+    "CALCULATED_RICE_YIELD": "Calculated rice yield"
+  },
+  "indicator-sources": {
+    "RECORDED_ASSESSMENT": "Quality assessment",
+    "CALCULATED_WASTE": "Calculated from waste",
+    "NONE": "No source"
+  },
+  "quality-reasons": {
+    "no-observations": "There are no observations for the selected data.",
+    "missing-base-weight": "A positive base weight is missing.",
+    "missing-yield-weights": "The weights of milled output and paddy input are not recorded separately.",
+    "no-batch-results": "This batch has no quality results.",
+    "unknown": "The information is not available."
+  },
+  "quality-insights": {
+    "retry": "Retry",
+    "loading": "Loading data…",
+    "process-load-error": "Could not load the process list."
   }
 }

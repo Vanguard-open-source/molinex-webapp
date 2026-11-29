@@ -6,6 +6,10 @@
       <p>{{ 'quality-overview.description' | translate }}</p>
     </div>
     <div class="header-actions">
+      <a mat-button routerLink="/quality/composition">{{ 'rice-composition.title' | translate }}</a>
+      @if (iam.hasRole('administrator')) {
+        <a mat-button routerLink="/quality/indicators">{{ 'yield-indicators.title' | translate }}</a>
+      }
       <a mat-button routerLink="/quality/waste">
         <span class="material-symbols-outlined" aria-hidden="true">delete_sweep</span>
         {{ 'quality-overview.view-waste' | translate }}

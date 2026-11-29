@@ -1,0 +1,65 @@
+<section class="view">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'rice-composition.title' | translate }}</h1>
+      <p>{{ 'rice-composition.description' | translate }}</p>
+    </div>
+    <a mat-button routerLink="/quality">{{ 'rice-composition.back' | translate }}</a>
+  </header>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'rice-composition.batch' | translate }}</mat-label>
+    <mat-select [value]="batchId()" (valueChange)="batchId.set($event)">
+      @if (batches.hasValue()) {
+        @for (batch of batches.value(); track batch.id) {
+          <mat-option [value]="batch.id">{{ batch.code }}</mat-option>
+        }
+      }
+    </mat-select>
+  </mat-form-field>
+
+  @if (batches.error() || composition.error()) {
+    <p role="alert">{{ 'quality-overview.load-error' | translate }}</p>
+    <button mat-button type="button" (click)="retry()">{{ 'quality-insights.retry' | translate }}</button>
+  } @else if (batches.isLoading() || composition.isLoading()) {
+    <p role="status">{{ 'quality-insights.loading' | translate }}</p>
+  } @else if (batchId() === null) {
+    <p role="status">{{ (batches.value().length ? 'rice-composition.choose-batch' : 'rice-composition.no-batches') | translate }}</p>
+  } @else if (composition.hasValue()) {
+    @let result = composition.value();
+    @if (!result.available) {
+      <p role="status">{{ reasonKey(result.reason) | translate }}</p>
+    } @else {
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'rice-composition.assessed-at' | translate }}</th>
+              <th scope="col">{{ 'rice-composition.process' | translate }}</th>
+              <th scope="col">{{ 'yield-indicators.indicator' | translate }}</th>
+              <th scope="col">{{ 'yield-indicators.value' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (assessment of result.assessments; track assessment.id) {
+              @for (measurement of assessment.measurements; track measurement.indicator) {
+                <tr>
+                  <td>{{ assessment.assessedAt | date: 'medium' }}</td>
+                  <td>{{ store.productionRecordMap().get(assessment.productionRecordId)?.processName ?? '#' + assessment.productionRecordId }}</td>
+                  <td>{{ 'indicator-names.' + measurement.indicator | translate }}</td>
+                  <td>
+                    <strong>{{ measurement.value.value | number: '1.0-2' }}%</strong>
+                    <small>{{ 'rice-composition.expected' | translate: { minimum: measurement.expectedRange.minimum.value, maximum: measurement.expectedRange.maximum.value } }}</small>
+                    @if (measurement.isOutsideExpectedRange()) {
+                      <small>{{ 'quality-overview.outside-range' | translate }}</small>
+                    }
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</section>

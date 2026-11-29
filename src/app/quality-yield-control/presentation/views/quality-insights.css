@@ -1,0 +1,8 @@
+.view { display: grid; gap: 1.25rem; }
+.page-header, .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.page-header { justify-content: space-between; }
+mat-form-field { width: min(100%, 18rem); }
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table :is(th, td) { padding: 0.75rem; border-bottom: 1px solid currentColor; text-align: start; }
+.data-table small { display: block; }
