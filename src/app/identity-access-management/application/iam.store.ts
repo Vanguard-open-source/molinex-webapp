@@ -1,3 +1,4 @@
+import { RegisterMillOwnerCommand } from '../domain/model/register-mill-owner.command';
 import { SessionCoordinator } from '../../shared/application/session-coordinator';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { defer, finalize, tap, throwError } from 'rxjs';
@@ -61,6 +62,10 @@ export class IamStore {
       }),
       finalize(() => this.loading.set(false)),
     );
+  }
+
+  registerMillOwner(command: RegisterMillOwnerCommand) {
+    return this.#api.registerMillOwner(command);
   }
 
   signUp(command: SignUpCommand) {

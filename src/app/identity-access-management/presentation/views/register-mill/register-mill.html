@@ -1,0 +1,39 @@
+<section class="identity-view" aria-labelledby="register-title">
+  <header>
+    <p class="eyebrow">{{ 'iam.eyebrow' | translate }}</p>
+    <h1 id="register-title">{{ 'iam.register-title' | translate }}</h1>
+    <p>{{ 'iam.register-description' | translate }}</p>
+  </header>
+  <form [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="submitting()">
+    @if (error(); as failure) {
+      <div class="feedback error" role="alert">
+        {{ errorKey(failure) | translate }}
+        @if (failure.explanation) {
+          <br /><small>{{ failure.explanation }}</small>
+        }
+      </div>
+    }
+    @for (field of ['fullName', 'email', 'password', 'millName', 'companyName']; track field) {
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'iam.fields.' + field | translate }}</mat-label>
+        <input
+          [readonly]="field === 'email'"
+          matInput
+          [formControlName]="field"
+          [type]="field === 'password' ? 'password' : field === 'email' ? 'email' : 'text'"
+          [autocomplete]="
+            field === 'password' ? 'new-password' : field === 'email' ? 'username' : 'off'
+          "
+          required
+        />
+        <mat-error>{{ 'iam.errors.field.' + field | translate }}</mat-error>
+      </mat-form-field>
+    }
+    <button mat-flat-button type="submit" [disabled]="submitting() || !paid()">
+      {{ (submitting() ? 'iam.working' : 'iam.register-action') | translate }}
+    </button>
+  </form>
+  <nav class="public-links">
+    <a routerLink="/iam/sign-in">{{ 'iam.have-account' | translate }}</a>
+  </nav>
+</section>
