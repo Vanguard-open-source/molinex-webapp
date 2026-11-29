@@ -7,5 +7,7 @@ export const environment = {
   machinesEndpointPath: '/machines',
   maintenanceRecordsEndpointPath: '/maintenance-records',
   qualityResultsEndpointPath: '/quality-results',
+  riceCompositionEndpointPath: '/rice-composition',
+  yieldIndicatorsEndpointPath: '/yield-indicators',
   wasteRecordsEndpointPath: '/waste-records',
 };
