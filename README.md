@@ -10,7 +10,7 @@ This repository contains the Single-Page Application (SPA) developed by the Vang
 - TypeScript
 - Angular Material
 - ngx-translate
-- JSON Server
+- Molinex REST API
 - Vitest
 - npm
 
@@ -27,10 +27,10 @@ Clone the repository and install the dependencies:
 ```bash
 git clone https://github.com/Vanguard-open-source/molinex-webapp.git
 cd molinex-webapp
-npm install
+npm ci
 ```
 
-Start the Angular application:
+Start the Molinex backend on port `8080`, then start the Angular application:
 
 ```bash
 npm start
@@ -42,23 +42,18 @@ The application will be available at:
 http://localhost:4200
 ```
 
-## Fake API
+## Backend API
 
-The development environment uses JSON Server to simulate the backend REST API.
-
-Run the companion mock server, which applies the identity and inquiry contract. From the project root in PowerShell:
-
-```powershell
-cd ..\molinex-platform-mock
-npm install
-npm start
-```
-
-The fake API will be available at:
+The development environment connects to the Java backend at:
 
 ```text
-http://localhost:3000/api/v1
+http://localhost:8080/api/v1
 ```
+
+Configure the backend database, JWT secret, optional Stripe integration, and CORS through the
+backend project's local environment. Do not store credentials in this repository. The production
+build connects to the verified backend at
+`https://molinex-platform-backend-vanguard.azurewebsites.net/api/v1`.
 
 ## Architecture
 
@@ -106,16 +101,10 @@ Vanguard Open Source Development Team
 This project is licensed under the MIT License.
 
 
-## Run with the mock API
+## Local integrated run
 
-Use Node.js 24 or later. In the standalone molinex-platform-mock project run `npm install` and `npm start`
-(default port 3000), then run `npm ci` and `npm start` in this webapp (port 4200). The development environment
-already points to http://localhost:3000/api/v1. No database or backend connection is required.
-Demo accounts are administrator@molinex.test, operator@molinex.test and technician@molinex.test;
-all use the deliberately fake password `FAKE-demo-only-2026!`. Set MOCK_REQUIRE_TOKEN=true before
-starting the mock to exercise bearer interception and expired sessions. Mock tokens are opaque and
-invalidated on restart; they are not production JWTs. User administration creates accounts only.
-The production environment retains its deployed mock URL. When the real backend is ready, change
-apiBaseUrl in the intended environment to http://localhost:8080/api/v1 and configure its profile/CORS.
-Never use the webapp's bare `server/db.json` through JSON Server as an authentication API; use the
-standalone mock server, which prevents credential listing. Do not use real credentials with demo data.
+Use Node.js 24 or later. Start the backend locally on port `8080`, run `npm ci`, and then run
+`npm start` in this project. The frontend is served on `http://localhost:4200` and uses the local
+backend at `http://localhost:8080/api/v1`. The backend must allow that frontend origin through its
+CORS configuration. Use only local test accounts and database data; no credentials or seed data are
+included in this repository.

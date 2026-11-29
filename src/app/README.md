@@ -45,7 +45,7 @@ Infrastructure implements the ports required by the application layer and transl
 
 Contains Angular components and routed views.
 
-Presentation communicates with the application layer and must not invoke `HttpClient` or JSON Server directly.
+Presentation communicates with the application layer and must not invoke `HttpClient` or backend adapters directly.
 
 ## Dependency Rules
 
