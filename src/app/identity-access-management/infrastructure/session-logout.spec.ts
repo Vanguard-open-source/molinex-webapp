@@ -1,7 +1,7 @@
 import { ProductionManagementStore } from '../../production-management/application/production-management.store';
 import { TestBed } from '@angular/core/testing';
 import { SessionCoordinator } from '../../shared/application/session-coordinator';
-import { sessionScenario } from './session-scenario-setup';
+import { sessionScenario } from '../../../../tests/fixtures/session-scenario-setup';
 import { iamUrl } from './iam-contracts';
 describe('session cleanup', () => {
   it('hides tenant production immediately on logout and discards late queries', () => {

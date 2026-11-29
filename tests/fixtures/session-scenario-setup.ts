@@ -2,9 +2,9 @@ import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { IamStore } from '../application/iam.store';
-import { iamInterceptor } from './iam.interceptor';
-import { iamUrl } from './iam-contracts';
+import { IamStore } from '../../src/app/identity-access-management/application/iam.store';
+import { iamInterceptor } from '../../src/app/identity-access-management/infrastructure/iam.interceptor';
+import { iamUrl } from '../../src/app/identity-access-management/infrastructure/iam-contracts';
 export function sessionScenario() {
   sessionStorage.clear();
   TestBed.configureTestingModule({

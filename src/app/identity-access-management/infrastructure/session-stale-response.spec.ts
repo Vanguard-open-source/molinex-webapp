@@ -1,4 +1,4 @@
-import { sessionScenario } from './session-scenario-setup';
+import { sessionScenario } from '../../../../tests/fixtures/session-scenario-setup';
 import { iamUrl } from './iam-contracts';
 describe('tenant session replacement', () => {
   afterEach(() => {
