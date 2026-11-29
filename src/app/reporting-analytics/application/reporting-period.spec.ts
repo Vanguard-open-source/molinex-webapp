@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import { finalize, of, Subject } from 'rxjs';
 import { vi } from 'vitest';
+import { OperationalSummary } from '../domain/model/operational-summary';
 import { ReportingApi } from '../infrastructure/reporting-api';
 import { DetailReport } from '../presentation/views/detail-report/detail-report';
 import { OperationalSummaryReport } from '../presentation/views/summary/summary';
@@ -59,5 +60,44 @@ describe('an empty operational summary', () => {
       'There is no data for this period.',
     );
     expect(element.querySelector('.card-grid')).toBeNull();
+  });
+});
+
+describe('changing a reporting period', () => {
+  it('cancels the old request and keeps the newer response when the old one arrives late', async () => {
+    const nextPeriod = { start: '2026-11-18', end: '2026-11-24' };
+    const oldResponse = new Subject<OperationalSummary>();
+    const newResponse = new Subject<OperationalSummary>();
+    const canceled = vi.fn();
+    const getSummary = vi
+      .fn()
+      .mockReturnValueOnce(oldResponse.pipe(finalize(canceled)))
+      .mockReturnValueOnce(newResponse);
+    TestBed.configureTestingModule({
+      providers: [{ provide: ReportingApi, useValue: { getSummary } }],
+    });
+    const store = TestBed.inject(ReportingStore);
+    store.setPeriod(period);
+    store.loadSummary();
+    TestBed.tick();
+    expect(getSummary).toHaveBeenNthCalledWith(1, period);
+
+    store.setPeriod(nextPeriod);
+    store.loadSummary();
+    TestBed.tick();
+
+    expect(getSummary).toHaveBeenNthCalledWith(2, nextPeriod);
+    expect(canceled).toHaveBeenCalledTimes(1);
+    const current = {
+      ...nextPeriod,
+      metrics: [{ name: 'processed-weight', value: 12, unit: 'kg' }],
+    };
+    newResponse.next(current);
+    newResponse.complete();
+    oldResponse.next({ ...period, metrics: [{ name: 'processed-weight', value: 99, unit: 'kg' }] });
+    oldResponse.complete();
+
+    await vi.waitFor(() => expect(store.summary()).toEqual(current));
+    expect(store.loading()).toBe(false);
   });
 });
