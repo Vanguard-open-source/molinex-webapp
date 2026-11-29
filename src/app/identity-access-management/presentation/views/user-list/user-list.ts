@@ -54,7 +54,7 @@ export class UserList implements OnInit {
   });
 
   ngOnInit(): void {
-    this.store.load();
+    if (this.iam.hasRole('administrator')) this.store.load();
   }
 
   protected register(view: FormGroupDirective): void {
