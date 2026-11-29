@@ -11,8 +11,11 @@ import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
 
-const supportedLanguages = ['en', 'es'];
-const defaultLanguage = 'en';
+import {
+  defaultLanguage,
+  readInterfaceLanguage,
+  supportedLanguages,
+} from './shared/application/language-preference';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -24,9 +27,10 @@ export const appConfig: ApplicationConfig = {
     }),
     provideAppInitializer(() => {
       const translate = inject(TranslateService);
-      translate.addLangs(supportedLanguages);
-      document.documentElement.lang = defaultLanguage;
-      return translate.use(defaultLanguage);
+      translate.addLangs([...supportedLanguages]);
+      const language = readInterfaceLanguage();
+      document.documentElement.lang = language;
+      return translate.use(language);
     }),
     provideRouter(routes, withComponentInputBinding()),
   ],

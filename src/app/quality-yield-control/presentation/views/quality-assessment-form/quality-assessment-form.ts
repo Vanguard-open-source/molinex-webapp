@@ -13,6 +13,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
+import { toDateTimeLocal } from '../../../../shared/presentation/utils/date-time';
 import { maxDecimals } from '../../../../shared/presentation/validators/numeric-validators';
 import { QualityControlStore } from '../../../application/quality-control.store';
 import {
@@ -24,8 +25,6 @@ import { QualityAssessment } from '../../../domain/model/quality-assessment.enti
 import { QualityIndicator } from '../../../domain/model/quality-indicator';
 import { QualityMeasurement } from '../../../domain/model/quality-measurement';
 import { QualityRange } from '../../../domain/model/quality-range';
-
-const MILLISECONDS_PER_MINUTE = 60_000;
 
 function grainCompositionValidator(control: AbstractControl): ValidationErrors | null {
   const wholeGrain = Number(control.get('wholeGrainPercentage')?.value ?? 0);
@@ -62,9 +61,14 @@ export class QualityAssessmentForm extends BaseForm {
       wholeGrainPercentage: [0, this.#percentageValidators()],
       brokenGrainPercentage: [0, this.#percentageValidators()],
       yieldPercentage: [0, this.#percentageValidators()],
-      assessedAt: [this.#toDateTimeLocal(new Date()), [Validators.required, (control) =>
-        Number.isFinite(new Date(control.value).getTime()) ? null : { invalidDate: true },
-      ]],
+      assessedAt: [
+        toDateTimeLocal(new Date()),
+        [
+          Validators.required,
+          (control) =>
+            Number.isFinite(new Date(control.value).getTime()) ? null : { invalidDate: true },
+        ],
+      ],
     },
     { validators: grainCompositionValidator },
   );
@@ -76,7 +80,10 @@ export class QualityAssessmentForm extends BaseForm {
 
   protected submit(): void {
     if (this.store.loading()) return;
-    if (this.form.invalid || !this.store.productionRecordMap().has(this.form.controls.productionRecordId.value)) {
+    if (
+      this.form.invalid ||
+      !this.store.productionRecordMap().has(this.form.controls.productionRecordId.value)
+    ) {
       this.form.markAllAsTouched();
       return;
     }
@@ -127,10 +134,5 @@ export class QualityAssessmentForm extends BaseForm {
   #requestedProductionRecordId(): number {
     const recordId = Number(this.#route.snapshot.queryParamMap.get('productionRecordId'));
     return Number.isInteger(recordId) && recordId > 0 ? recordId : 0;
-  }
-
-  #toDateTimeLocal(date: Date): string {
-    const timezoneOffsetInMilliseconds = date.getTimezoneOffset() * MILLISECONDS_PER_MINUTE;
-    return new Date(date.getTime() - timezoneOffsetInMilliseconds).toISOString().slice(0, 16);
   }
 }
