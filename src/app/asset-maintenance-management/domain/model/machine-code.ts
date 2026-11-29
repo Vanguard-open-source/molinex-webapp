@@ -1,4 +1,4 @@
-const MAXIMUM_MACHINE_CODE_LENGTH = 30;
+const MAXIMUM_MACHINE_CODE_LENGTH = 50;
 
 export class MachineCode {
   readonly #value: string;
@@ -6,7 +6,7 @@ export class MachineCode {
   constructor(value: string) {
     const normalizedValue = value.trim().toUpperCase();
     if (!normalizedValue || normalizedValue.length > MAXIMUM_MACHINE_CODE_LENGTH) {
-      throw new Error('Machine code must contain between 1 and 30 characters.');
+      throw new Error('Machine code must contain between 1 and 50 characters.');
     }
     this.#value = normalizedValue;
   }
