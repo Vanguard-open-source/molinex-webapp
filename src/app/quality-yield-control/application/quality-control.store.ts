@@ -1,12 +1,9 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { retry } from 'rxjs';
 import { ProductionRecordReference } from '../domain/model/production-record-reference';
 import { QualityAssessment } from '../domain/model/quality-assessment.entity';
 import { WasteRecord } from '../domain/model/waste-record.entity';
 import { QualityControlApi } from '../infrastructure/quality-control-api';
-
-const REQUEST_RETRY_COUNT = 2;
 
 export type QualityOperationError =
   'create-assessment' | 'create-waste' | 'load-assessments' | 'load-processes' | 'load-waste';
@@ -51,15 +48,15 @@ export class QualityControlStore {
       });
   }
 
-  addWasteRecord(wasteRecord: WasteRecord): void {
+  addWasteRecord(wasteRecord: WasteRecord, onSuccess: () => void): void {
     this.#startRequest();
     this.#api
       .createWasteRecord(wasteRecord)
-      .pipe(retry(REQUEST_RETRY_COUNT))
       .subscribe({
         next: (createdWasteRecord) => {
           this.#wasteRecordsSignal.update((records) => [...records, createdWasteRecord]);
           this.#completeRequest();
+          onSuccess();
         },
         error: () => this.#failRequest('create-waste'),
       });
