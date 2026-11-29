@@ -1,0 +1,77 @@
+<div class="trend-chart" #frame>
+  <svg
+    [attr.width]="width()"
+    [attr.height]="height"
+    role="img"
+    tabindex="0"
+    [attr.aria-label]="label()"
+    (pointermove)="point($event)"
+    (pointerdown)="point($event)"
+    (pointerleave)="active.set(null)"
+    (keydown.arrowLeft)="step($event, -1)"
+    (keydown.arrowRight)="step($event, 1)"
+    (blur)="active.set(null)"
+  >
+    @for (line of gridLines(); track line.value) {
+      <line
+        class="trend-chart__grid"
+        [attr.x1]="margin.left"
+        [attr.x2]="width() - margin.right"
+        [attr.y1]="line.y"
+        [attr.y2]="line.y"
+      />
+      <text class="trend-chart__tick" [attr.x]="margin.left - 8" [attr.y]="line.y + 4">
+        {{ line.value | number: '1.0-2' }}
+      </text>
+    }
+
+    @if (selected(); as mark) {
+      <line
+        class="trend-chart__crosshair"
+        [attr.x1]="mark.x"
+        [attr.x2]="mark.x"
+        [attr.y1]="margin.top"
+        [attr.y2]="height - margin.bottom"
+      />
+    }
+
+    <path class="trend-chart__line" [attr.d]="path()" />
+
+    @if (showsDots()) {
+      @for (mark of marks(); track $index) {
+        <circle class="trend-chart__dot" [attr.cx]="mark.x" [attr.cy]="mark.y" r="4" />
+      }
+    }
+    @if (selected(); as mark) {
+      <circle class="trend-chart__dot" [attr.cx]="mark.x" [attr.cy]="mark.y" r="6" />
+    }
+
+    @if (marks().length > 0) {
+      <text class="trend-chart__axis" [attr.x]="margin.left" [attr.y]="height - 8">
+        {{ marks()[0].recordedAt | date: 'mediumDate' }}
+      </text>
+    }
+    @if (marks().length > 1) {
+      <text
+        class="trend-chart__axis trend-chart__axis--end"
+        [attr.x]="width() - margin.right"
+        [attr.y]="height - 8"
+      >
+        {{ marks()[marks().length - 1].recordedAt | date: 'mediumDate' }}
+      </text>
+    }
+  </svg>
+
+  @if (selected(); as mark) {
+    <div
+      class="trend-chart__tooltip"
+      [class.trend-chart__tooltip--left]="mark.x > width() / 2"
+      [style.left.px]="mark.x"
+      [style.top.px]="margin.top"
+      role="status"
+    >
+      <strong>{{ mark.value | number: '1.0-4' }} {{ unit() }}</strong>
+      <span>{{ mark.recordedAt | date: 'medium' }}</span>
+    </div>
+  }
+</div>

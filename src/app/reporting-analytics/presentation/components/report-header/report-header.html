@@ -1,0 +1,31 @@
+<header class="page-header report-header">
+  <span class="eyebrow">{{ 'reports.eyebrow' | translate }}</span>
+  <h1>{{ titleKey() | translate }}</h1>
+  <p>{{ descriptionKey() | translate }}</p>
+</header>
+
+<nav class="button-row report-tabs" [attr.aria-label]="'reports.tabs.label' | translate">
+  @for (tab of tabs; track tab.path) {
+    <a mat-stroked-button [routerLink]="tab.path" routerLinkActive="report-tabs__active">
+      {{ tab.key | translate }}
+    </a>
+  }
+</nav>
+
+<div class="toolbar">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ 'reports.from' | translate }}</mat-label>
+    <input matInput type="date" [value]="start()" (input)="start.set(inputValue($event))" />
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ 'reports.to' | translate }}</mat-label>
+    <input matInput type="date" [value]="end()" (input)="end.set(inputValue($event))" />
+  </mat-form-field>
+  <button mat-flat-button type="button" [disabled]="invalid() || store.loading()" (click)="apply()">
+    {{ 'reports.apply' | translate }}
+  </button>
+</div>
+@if (invalid()) {
+  <p class="notice notice--warning" role="alert">{{ 'reports.invalid-period' | translate }}</p>
+}
+<p class="report-hint">{{ 'reports.utc-hint' | translate }}</p>
