@@ -21,7 +21,9 @@ export class IamStore {
   readonly #profile = signal<User | null>(null);
   readonly profile = this.#profile.asReadonly();
   readonly millId = computed(() => this.session()?.millId ?? null);
-  readonly hasMill = computed(() => this.millId() !== null);
+  readonly hasMill = computed(
+    () => this.millId() !== null && this.currentUser()?.roles.length === 1,
+  );
   readonly #storage = inject(SessionStorage);
   readonly #session = signal<AuthenticatedSession | null>(this.#storage.read());
   readonly session = this.#session.asReadonly();
@@ -110,6 +112,11 @@ export class IamStore {
         }),
       );
     });
+  }
+
+  expire(): void {
+    this.signOut();
+    this.notice.set('iam.session-expired');
   }
 
   signOut(): void {

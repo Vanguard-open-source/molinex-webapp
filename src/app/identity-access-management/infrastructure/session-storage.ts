@@ -25,14 +25,17 @@ export class SessionStorage {
         typeof user.email !== 'string' ||
         !('roles' in user) ||
         !Array.isArray(user.roles) ||
-        user.roles.length !== 1 ||
+        user.roles.length > 1 ||
         !user.roles.every(isRole)
       )
         return null;
       const millId = 'millId' in value ? value.millId : null;
       if (
         millId !== null &&
-        (typeof millId !== 'number' || !Number.isSafeInteger(millId) || millId <= 0)
+        (typeof millId !== 'number' ||
+          !Number.isSafeInteger(millId) ||
+          millId <= 0 ||
+          user.roles.length !== 1)
       )
         return null;
       return {
