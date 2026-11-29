@@ -410,10 +410,10 @@
     "create": "Registrar maquinaria",
     "cancel": "Cancelar",
     "errors": {
-      "code": "Ingresa un código de hasta 30 caracteres.",
+      "code": "Ingresa un código de máquina de hasta 50 caracteres.",
       "duplicate-code": "Ya existe una máquina registrada con este código.",
-      "name": "Ingresa un nombre de hasta 100 caracteres.",
-      "model": "Ingresa un fabricante y modelo de hasta 100 caracteres.",
+      "name": "Ingresa un nombre de máquina de hasta 120 caracteres.",
+      "model": "Ingresa fabricante y modelo en hasta 120 caracteres.",
       "status-changed-at": "Ingresa la fecha y hora del estado.",
       "create": "No se pudo registrar la maquinaria."
     }
@@ -478,7 +478,7 @@
       "no-machines": "Registra una máquina antes de programar su mantenimiento.",
       "scheduled-at": "Ingresa la fecha y hora programada.",
       "responsible": "Ingresa el nombre del técnico responsable.",
-      "observations": "Describe la actividad preventiva en un máximo de 500 caracteres.",
+      "observations": "Describe la actividad preventiva en hasta 2000 caracteres.",
       "create": "No se pudo programar el mantenimiento preventivo."
     }
   },
@@ -505,7 +505,7 @@
       "failure": "Describe la falla detectada.",
       "cause": "Describe la causa identificada.",
       "action": "Describe la acción correctiva realizada.",
-      "downtime": "Ingresa un tiempo de parada igual o mayor a cero minutos.",
+      "downtime": "Ingresa minutos enteros, cero o más.",
       "create": "No se pudo registrar el mantenimiento correctivo.",
       "anomaly": "Introduce una referencia numérica entera positiva."
     }
@@ -664,7 +664,6 @@
     "privacy": "Política de privacidad",
     "legal-navigation": "Información legal"
   },
-
   "rice-composition": {
     "eyebrow": "Control de Calidad y Rendimiento",
     "title": "Composición del arroz por lote",
@@ -720,7 +719,6 @@
     "loading": "Cargando datos…",
     "process-load-error": "No se pudo cargar la lista de procesos."
   },
-
   "reports": {
     "eyebrow": "Reportes y Analítica",
     "from": "Desde",
@@ -793,7 +791,6 @@
     "processName": "Proceso",
     "productionRecordId": "ID de proceso productivo"
   },
-
   "commercial-live": {
     "subscription": "Suscripción",
     "catalog-fallback": "Catálogo de referencia. No se pudo cargar la oferta actual.",
@@ -818,7 +815,6 @@
       "EXPIRED": "Expirada"
     }
   },
-
   "common": {
     "retry": "Reintentar",
     "loading": "Cargando…",
@@ -841,5 +837,75 @@
     "unavailable": "Este servicio no está disponible en este momento.",
     "service": "No se pudo completar la solicitud.",
     "plan": "El plan de tu molino no incluye esa sección."
+  },
+  "intelligence": {
+    "eyebrow": "Inteligencia Operativa",
+    "machine": "Máquina",
+    "all-machines": "Todas las máquinas",
+    "status": "Estado",
+    "all-statuses": "Todos los estados",
+    "priority": "Prioridad",
+    "variable": "Variable",
+    "value": "Valor",
+    "unit": "Símbolo de unidad",
+    "recorded-at": "Registrado",
+    "detected-at": "Detectada",
+    "generated-at": "Generada",
+    "measurement": "Medición",
+    "expected-range": "Esperado de {{ minimum }} a {{ maximum }} {{ unit }}",
+    "recommendation": "Recomendación",
+    "anomaly": "Anomalía",
+    "acknowledge": "Reconocer",
+    "resolve": "Resolver",
+    "close": "Cerrar",
+    "readings": {
+      "title": "Lecturas operativas",
+      "description": "Registra y consulta mediciones de las máquinas. El servidor detecta anomalías con sus reglas configuradas.",
+      "record": "Registrar una lectura",
+      "save": "Guardar lectura",
+      "saved": "La lectura quedó registrada.",
+      "history": "Historial de lecturas",
+      "empty": "Todavía no hay lecturas.",
+      "machine-id-hint": "No se pueden leer los nombres de las máquinas. Ingresa el identificador.",
+      "errors": {
+        "machine": "Selecciona una máquina.",
+        "variable": "Ingresa una variable de hasta 100 caracteres.",
+        "value": "Ingresa un número con hasta cuatro decimales.",
+        "unit": "Ingresa una unidad de hasta 30 caracteres.",
+        "recorded-at": "Ingresa la fecha y hora de la lectura."
+      }
+    },
+    "anomalies": {
+      "title": "Anomalías operativas",
+      "description": "Reconoce cada anomalía antes de marcarla como resuelta.",
+      "empty": "No hay anomalías con estos filtros."
+    },
+    "alerts": {
+      "title": "Alertas",
+      "description": "Reconoce cada alerta antes de cerrarla.",
+      "empty": "No hay alertas con estos filtros."
+    },
+    "recommendations": {
+      "title": "Recomendaciones de mantenimiento",
+      "description": "Acciones que el servidor sugiere para las anomalías sin resolver.",
+      "empty": "No hay recomendaciones en este momento.",
+      "register": "Registrar mantenimiento correctivo"
+    }
+  },
+  "anomaly-status": {
+    "DETECTED": "Detectada",
+    "ACKNOWLEDGED": "Reconocida",
+    "RESOLVED": "Resuelta"
+  },
+  "alert-status": {
+    "OPEN": "Abierta",
+    "ACKNOWLEDGED": "Reconocida",
+    "CLOSED": "Cerrada"
+  },
+  "alert-priority": {
+    "LOW": "Baja",
+    "MEDIUM": "Media",
+    "HIGH": "Alta",
+    "CRITICAL": "Crítica"
   }
 }
