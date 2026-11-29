@@ -43,6 +43,7 @@ export class OperationalIntelligenceStore {
     () => new Map(this.#alertContext().map((anomaly) => [anomaly.id, anomaly])),
   );
   readonly #recommendations = signal<MaintenanceRecommendation[]>([]);
+  readonly #resolvedAnomalies = new Set<number>();
   readonly recommendations = this.#recommendations.asReadonly();
 
   /** Null until known. Empty when the plan or the role does not allow reading machines. */
@@ -106,6 +107,7 @@ export class OperationalIntelligenceStore {
     return this.#requests.track('resolve-anomaly', this.#api.resolveAnomaly(id), (item) => {
       this.#replaceAnomaly(item);
       if (item.status === 'RESOLVED') {
+        this.#resolvedAnomalies.add(item.id);
         this.#recommendations.update((items) =>
           items.filter((recommendation) => recommendation.anomalyId !== item.id),
         );
@@ -143,7 +145,10 @@ export class OperationalIntelligenceStore {
     this.#requests.run(
       'load-recommendations',
       this.#api.getRecommendations(machineId),
-      (recommendations) => this.#recommendations.set(recommendations),
+      (recommendations) =>
+        this.#recommendations.set(
+          recommendations.filter((item) => !this.#resolvedAnomalies.has(item.anomalyId)),
+        ),
     );
   }
 

@@ -53,10 +53,12 @@ export class OperationalAnomalies {
   }
 
   protected acknowledge(id: number): void {
-    this.store.acknowledgeAnomaly(id).subscribe({ error: () => undefined });
+    this.store
+      .acknowledgeAnomaly(id)
+      .subscribe({ next: () => this.load(), error: () => undefined });
   }
 
   protected resolve(id: number): void {
-    this.store.resolveAnomaly(id).subscribe({ error: () => undefined });
+    this.store.resolveAnomaly(id).subscribe({ next: () => this.load(), error: () => undefined });
   }
 }
