@@ -37,15 +37,15 @@ export class QualityControlStore {
     this.#loadWasteRecords();
   }
 
-  addAssessment(assessment: QualityAssessment): void {
+  addAssessment(assessment: QualityAssessment, onSuccess: () => void): void {
     this.#startRequest();
     this.#api
       .createQualityAssessment(assessment)
-      .pipe(retry(REQUEST_RETRY_COUNT))
       .subscribe({
         next: (createdAssessment) => {
           this.#assessmentsSignal.update((assessments) => [...assessments, createdAssessment]);
           this.#completeRequest();
+          onSuccess();
         },
         error: () => this.#failRequest('create-assessment'),
       });

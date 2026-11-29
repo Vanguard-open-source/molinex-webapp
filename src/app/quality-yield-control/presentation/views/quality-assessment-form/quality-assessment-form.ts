@@ -13,6 +13,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
+import { maxDecimals } from '../../../../shared/presentation/validators/numeric-validators';
 import { QualityControlStore } from '../../../application/quality-control.store';
 import {
   MAXIMUM_PERCENTAGE,
@@ -61,13 +62,16 @@ export class QualityAssessmentForm extends BaseForm {
       wholeGrainPercentage: [0, this.#percentageValidators()],
       brokenGrainPercentage: [0, this.#percentageValidators()],
       yieldPercentage: [0, this.#percentageValidators()],
-      assessedAt: [this.#toDateTimeLocal(new Date()), Validators.required],
+      assessedAt: [this.#toDateTimeLocal(new Date()), [Validators.required, (control) =>
+        Number.isFinite(new Date(control.value).getTime()) ? null : { invalidDate: true },
+      ]],
     },
     { validators: grainCompositionValidator },
   );
 
   protected submit(): void {
-    if (this.form.invalid) {
+    if (this.store.loading()) return;
+    if (this.form.invalid || !this.store.productionRecordMap().has(this.form.controls.productionRecordId.value)) {
       this.form.markAllAsTouched();
       return;
     }
@@ -90,8 +94,8 @@ export class QualityAssessmentForm extends BaseForm {
         measurements,
         assessedAt: new Date(value.assessedAt),
       }),
+      () => this.navigateToOverview(),
     );
-    this.navigateToOverview();
   }
 
   protected navigateToOverview(): void {
@@ -111,6 +115,7 @@ export class QualityAssessmentForm extends BaseForm {
       Validators.required,
       Validators.min(MINIMUM_PERCENTAGE),
       Validators.max(MAXIMUM_PERCENTAGE),
+      maxDecimals(2),
     ];
   }
 
