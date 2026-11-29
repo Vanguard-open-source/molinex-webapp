@@ -25,17 +25,27 @@ export const iamInterceptor: HttpInterceptorFn = (request, next) => {
   const publicRequest = isPublicRequest(request.method, path);
   const store = inject(IamStore);
   const router = inject(Router);
+  const requestToken = store.token();
   const authorized =
     !publicRequest && store.token()
       ? request.clone({ setHeaders: { Authorization: `Bearer ${store.token()}` } })
       : request;
   return next(authorized).pipe(
     catchError((error: unknown) => {
-      if (error instanceof HttpErrorResponse && !publicRequest && error.status === 401) {
+      if (
+        error instanceof HttpErrorResponse &&
+        !publicRequest &&
+        error.status === 401 &&
+        store.token() === requestToken
+      ) {
         store.signOut();
         store.notice.set('iam.errors.expired');
         void router.navigate(['/iam/sign-in']);
-      } else if (error instanceof HttpErrorResponse && error.status === 403) {
+      } else if (
+        error instanceof HttpErrorResponse &&
+        error.status === 403 &&
+        store.token() === requestToken
+      ) {
         store.notice.set('iam.errors.forbidden');
       }
       return throwError(() => error);

@@ -47,10 +47,15 @@ export class IamStore {
     return this.hasRole('technician') ? '/assets/machinery' : '/production';
   }
 
+  #sessionAttempt = 0;
+
   signIn(command: SignInCommand) {
+    this.signOut();
+    const attempt = this.#sessionAttempt;
     this.loading.set(true);
     return this.#api.signIn(command).pipe(
       tap((session) => {
+        if (attempt !== this.#sessionAttempt) throw new ApiError('Superseded sign-in attempt', 409);
         this.#session.set(session);
         this.#profile.set(null);
         this.#coordinator.setPrincipal({
@@ -125,6 +130,7 @@ export class IamStore {
   }
 
   signOut(): void {
+    this.#sessionAttempt++;
     this.#session.set(null);
     this.#profile.set(null);
     this.#coordinator.setPrincipal(null);
