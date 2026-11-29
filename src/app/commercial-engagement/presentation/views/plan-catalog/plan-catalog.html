@@ -36,9 +36,22 @@
             </ul>
           </mat-card-content>
           <mat-card-actions>
-            <a mat-flat-button routerLink="/commercial/inquiries/new">{{
-              'commercial.request' | translate
-            }}</a>
+            @if (iam.isSignedIn()) {
+              <a mat-flat-button routerLink="/commercial/subscription">{{
+                'commercial-live.subscription' | translate
+              }}</a>
+            } @else if (!plan.quotationRequired && plan.price) {
+              <a
+                mat-flat-button
+                routerLink="/commercial/purchase"
+                [queryParams]="{ plan: plan.code }"
+                >{{ 'purchase.choose' | translate }}</a
+              >
+            } @else {
+              <a mat-flat-button routerLink="/commercial/inquiries/new">{{
+                'commercial.request' | translate
+              }}</a>
+            }
           </mat-card-actions>
         </mat-card>
       }

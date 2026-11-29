@@ -966,5 +966,31 @@
     "MEDIUM": "Media",
     "HIGH": "Alta",
     "CRITICAL": "Crítica"
+  },
+  "purchase": {
+    "title": "Empieza con Molinex",
+    "steps": "Elige tu plan, completa el pago y después registra tu cuenta y tu molino.",
+    "error": "No pudimos continuar. Comprueba tu compra y vuelve a intentar. Si ya tienes cuenta, inicia sesión.",
+    "canceled": "Volviste del checkout. Puedes retomarlo; regresar a esta página no confirma un pago.",
+    "webhook": "Esperaremos la confirmación segura de Stripe. No vuelvas a pagar si acabas de completar el checkout.",
+    "pay": "Abrir o retomar el pago de prueba",
+    "refresh": "Comprobar pago",
+    "register": "Crear mi cuenta y registrar mi molino",
+    "new": "Preparar otra compra",
+    "private": "Guarda tu archivo de recuperación antes de pagar. Permite continuar en otro navegador: es privado, no lo compartas ni lo subas a GitHub.",
+    "download": "Guardar recuperación privada",
+    "restore": "Continuar con mi archivo de recuperación",
+    "email-help": "Usaremos este correo para tu futura cuenta de administrador. Si ya tienes cuenta, inicia sesión para gestionar tu suscripción.",
+    "continue": "Preparar compra",
+    "plans": "Ver planes",
+    "resume": "Continuar mi compra",
+    "state": {
+      "PENDING_PAYMENT": "Pago pendiente de confirmación",
+      "PAID": "Pago confirmado. Ya puedes registrar tu molino.",
+      "REGISTERED": "Registro completado. Inicia sesión.",
+      "EXPIRED": "Checkout vencido. Puedes preparar una nueva compra."
+    },
+    "cancel": "Cancelar compra sin pagar",
+    "choose": "Elegir plan"
   }
 }
