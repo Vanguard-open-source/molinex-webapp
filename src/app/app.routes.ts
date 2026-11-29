@@ -66,6 +66,16 @@ export const routes: Routes = [
     data: { roles: ['administrator', 'technician'] },
     loadChildren: assetMaintenanceManagementRoutes,
   },
+  {
+    path: 'intelligence',
+    canActivate: [iamGuard, roleGuard],
+    canActivateChild: [iamGuard, roleGuard],
+    data: { roles: ['administrator', 'technician'] },
+    loadChildren: () =>
+      import('./operational-intelligence/presentation/operational-intelligence.routes').then(
+        (module) => module.operationalIntelligenceRoutes,
+      ),
+  },
   { path: '', redirectTo: '/production', pathMatch: 'full' },
   {
     path: '**',
