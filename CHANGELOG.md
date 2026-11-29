@@ -15,6 +15,7 @@ All notable changes to Molinex are documented in this file.
 - Production builds now consume the verified Molinex backend in Azure.
 - Unauthenticated visits to the application root now begin in the public plan catalog.
 - Purchase recovery remains available through a secondary disclosure instead of the primary form.
+- Successful sign-in now shows a clear mill-loading transition while protected access is confirmed.
 
 ### Removed
 

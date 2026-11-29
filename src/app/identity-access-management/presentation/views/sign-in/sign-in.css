@@ -8,6 +8,22 @@
 .identity-view--wide {
   max-width: 44rem;
 }
+.session-transition {
+  align-items: center;
+  background: var(--molinex-surface);
+  border: 1px solid var(--molinex-border);
+  border-radius: 1rem;
+  display: flex;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+.session-transition h1,
+.session-transition p {
+  margin-top: 0;
+}
+.session-transition p:last-child {
+  margin-bottom: 0;
+}
 header {
   margin-bottom: 1.5rem;
 }
@@ -68,5 +84,9 @@ a {
   }
   .public-links {
     flex-direction: column;
+  }
+  .session-transition {
+    align-items: flex-start;
+    padding: 1.5rem;
   }
 }
