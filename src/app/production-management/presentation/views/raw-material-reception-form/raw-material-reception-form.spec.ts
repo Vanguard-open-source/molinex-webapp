@@ -77,4 +77,14 @@ describe('RawMaterialReceptionForm', () => {
 
     expect(destinations).toEqual([['/production/receptions']]);
   });
+  it('ignores repeated submission while the first reception request is pending', () => {
+    const request = submit();
+    (fixture.nativeElement as HTMLElement)
+      .querySelector('form')!
+      .dispatchEvent(new Event('submit'));
+    backend.expectNone(apiUrl('/raw-material-receptions'));
+    request.flush({}, { status: 503, statusText: 'Unavailable' });
+    expect(destinations).toEqual([]);
+    backend.verify();
+  });
 });
