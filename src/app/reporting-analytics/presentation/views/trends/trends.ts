@@ -1,9 +1,11 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
+import { LocalDatePipe } from '../../../../shared/presentation/pipes/local-date.pipe';
 import { ReportingStore } from '../../../application/reporting.store';
 import { TrendQuery } from '../../../domain/model/operational-trend';
 import { ReportHeader } from '../../components/report-header/report-header';
@@ -23,8 +25,9 @@ const option = (indicator: string, unit: string | null): IndicatorOption => ({
 @Component({
   selector: 'app-operational-trends',
   imports: [
+    AsyncState,
     DecimalPipe,
-    DatePipe,
+    LocalDatePipe,
     MatFormFieldModule,
     MatSelectModule,
     ReportHeader,

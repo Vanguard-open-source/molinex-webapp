@@ -817,5 +817,29 @@
       "CANCELED": "Canceled",
       "EXPIRED": "Expired"
     }
+  },
+
+  "common": {
+    "retry": "Retry",
+    "loading": "Loading…",
+    "empty": "There is nothing to show yet.",
+    "actions": "Actions",
+    "cancel": "Cancel",
+    "dismiss": "Dismiss",
+    "refresh": "Refresh",
+    "save": "Save",
+    "status": "Status"
+  },
+  "errors": {
+    "network": "The API could not be reached. Check that the backend is running.",
+    "invalid": "The server rejected the data.",
+    "unauthorized": "Your session is no longer valid. Please sign in again.",
+    "forbidden": "Your role or your plan does not permit this action.",
+    "not-found": "The requested information was not found.",
+    "conflict": "The operation conflicts with existing information.",
+    "business-rule": "The operation does not meet a business rule.",
+    "unavailable": "This service is not available right now.",
+    "service": "The request could not be completed.",
+    "plan": "Your mill’s plan does not include that section."
   }
 }

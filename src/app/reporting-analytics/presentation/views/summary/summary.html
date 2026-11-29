@@ -5,13 +5,12 @@
     (periodChange)="load()"
   />
 
-  @if (store.failed('load-summary')) {
-    <div class="report-state" role="alert">{{ 'reports.load-error' | translate }} <button type="button" (click)="load()">{{ 'quality-insights.retry' | translate }}</button></div>
-  } @else if (store.loading()) {
+  <app-async-state [loading]="store.loading()" [error]="store.failed('load-summary')" (retry)="load()" />
+  @if (store.loading()) {
     <p class="report-state" role="status">{{ 'quality-insights.loading' | translate }}</p>
   } @else if (store.summary(); as summary) {
     @if (summary.metrics.length === 0) {
-      <p class="report-state" role="status">{{ 'reports.empty' | translate }}</p>
+      <app-async-state [empty]="true" emptyKey="reports.empty" />
     } @else {
       <ul class="card-grid">
         @for (metric of summary.metrics; track metric.name + metric.unit) {

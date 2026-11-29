@@ -1,11 +1,12 @@
-import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
+import { LocalDatePipe } from '../../../../shared/presentation/pipes/local-date.pipe';
 import { CommercialApi } from '../../../infrastructure/commercial-api';
 
 @Component({
-  imports: [DatePipe, TranslatePipe],
+  imports: [AsyncState, LocalDatePipe, TranslatePipe],
   templateUrl: './subscription-overview.html',
 })
 export class SubscriptionOverview {

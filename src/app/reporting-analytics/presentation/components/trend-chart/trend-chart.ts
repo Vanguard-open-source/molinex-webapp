@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import {
   afterNextRender,
   Component,
@@ -11,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { LocalDatePipe } from '../../../../shared/presentation/pipes/local-date.pipe';
 import { TrendPoint } from '../../../domain/model/operational-trend';
 import { nearestIndex, niceTicks } from '../../utils/chart-scale';
 
@@ -24,7 +25,7 @@ const DEFAULT_WIDTH = 640;
  */
 @Component({
   selector: 'app-trend-chart',
-  imports: [DecimalPipe, DatePipe],
+  imports: [DecimalPipe, LocalDatePipe],
   templateUrl: './trend-chart.html',
   styleUrl: './trend-chart.css',
 })

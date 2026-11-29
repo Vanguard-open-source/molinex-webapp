@@ -817,5 +817,29 @@
       "CANCELED": "Cancelada",
       "EXPIRED": "Expirada"
     }
+  },
+
+  "common": {
+    "retry": "Reintentar",
+    "loading": "Cargando…",
+    "empty": "Todavía no hay nada que mostrar.",
+    "actions": "Acciones",
+    "cancel": "Cancelar",
+    "dismiss": "Cerrar aviso",
+    "refresh": "Actualizar",
+    "save": "Guardar",
+    "status": "Estado"
+  },
+  "errors": {
+    "network": "No se pudo conectar con la API. Verifica que el backend esté en ejecución.",
+    "invalid": "El servidor rechazó los datos.",
+    "unauthorized": "Tu sesión ya no es válida. Inicia sesión de nuevo.",
+    "forbidden": "Tu rol o tu plan no permiten esta acción.",
+    "not-found": "No se encontró la información solicitada.",
+    "conflict": "La operación entra en conflicto con información existente.",
+    "business-rule": "La operación no cumple una regla del negocio.",
+    "unavailable": "Este servicio no está disponible en este momento.",
+    "service": "No se pudo completar la solicitud.",
+    "plan": "El plan de tu molino no incluye esa sección."
   }
 }

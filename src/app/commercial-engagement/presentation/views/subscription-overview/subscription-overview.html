@@ -1,20 +1,14 @@
 <section>
   <h1>{{ 'commercial-live.subscription' | translate }}</h1>
-  @if (subscription.isLoading()) {
-    <p role="status">{{ 'quality-insights.loading' | translate }}</p>
-  } @else if (subscription.error()) {
-    <p role="alert">{{ 'commercial-live.load-error' | translate }}</p>
-    <button type="button" (click)="subscription.reload()">
-      {{ 'quality-insights.retry' | translate }}
-    </button>
-  } @else if (subscription.hasValue()) {
+  <app-async-state [loading]="subscription.isLoading()" [error]="subscription.error()" (retry)="subscription.reload()" />
+  @if (!subscription.isLoading() && subscription.hasValue()) {
     @if (subscription.value(); as current) {
       <h2>{{ 'commercial-live.plans.' + current.planCode | translate }}</h2>
       <p>{{ 'commercial-live.status.' + current.status | translate }}</p>
       @if (current.periodEnd) {
         <p>
           {{ 'commercial-live.period-end' | translate }}
-          {{ current.periodEnd | date: 'mediumDate' }}
+          {{ current.periodEnd | localDate: 'date' }}
         </p>
       }
       <h3>{{ 'commercial-live.benefits' | translate }}</h3>
@@ -26,7 +20,7 @@
         }
       </ul>
     } @else {
-      <p role="status">{{ 'commercial-live.no-subscription' | translate }}</p>
+      <app-async-state [empty]="true" emptyKey="commercial-live.no-subscription" />
     }
   }
 </section>
