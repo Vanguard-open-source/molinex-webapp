@@ -82,6 +82,9 @@ The product documentation, user stories, wireflows, mockups, C4 diagrams, and Do
 
 [Molinex Project Report](https://github.com/Vanguard-open-source/molinex-report)
 
+For the integrated local and production API configuration, see
+[Frontend API Setup](docs/frontend-api-setup.md).
+
 ## Development Workflow
 
 The project uses Git Flow:
