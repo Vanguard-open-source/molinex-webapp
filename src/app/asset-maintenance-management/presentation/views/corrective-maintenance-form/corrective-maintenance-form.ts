@@ -5,16 +5,16 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
+import { toDateTimeLocal } from '../../../../shared/presentation/utils/date-time';
+import { notBlank } from '../../../../shared/presentation/validators/numeric-validators';
 import { AssetMaintenanceStore } from '../../../application/asset-maintenance.store';
 import { CorrectiveMaintenanceDetails } from '../../../domain/model/corrective-maintenance-details';
 import { MaintenanceDescription } from '../../../domain/model/maintenance-description';
 import { MaintenanceRecord } from '../../../domain/model/maintenance-record.entity';
 import { TechnicianReference } from '../../../domain/model/technician-reference';
-
-const MILLISECONDS_PER_MINUTE = 60_000;
 
 @Component({
   imports: [
@@ -34,24 +34,36 @@ export class CorrectiveMaintenanceForm extends BaseForm {
   readonly #session = inject(SessionCoordinator);
   readonly #formBuilder = inject(FormBuilder);
   readonly #router = inject(Router);
+  readonly #query = inject(ActivatedRoute).snapshot.queryParamMap;
   protected readonly form = this.#formBuilder.nonNullable.group({
-    machineId: [0, [Validators.required, Validators.min(1)]],
-    performedAt: [this.#toDateTimeLocal(new Date()), Validators.required],
+    machineId: [this.#requestedId('machineId') ?? 0, [Validators.required, Validators.min(1)]],
+    performedAt: [
+      toDateTimeLocal(new Date()),
+      [
+        Validators.required,
+        (control) =>
+          Number.isFinite(new Date(control.value).getTime()) ? null : { invalidDate: true },
+      ],
+    ],
     responsibleDisplayName: [
       this.#session.principal()?.displayName ?? '',
-      [Validators.required, Validators.maxLength(100)],
+      [Validators.required, notBlank, Validators.maxLength(150)],
     ],
-    failure: ['', [Validators.required, Validators.maxLength(250)]],
-    cause: ['', [Validators.required, Validators.maxLength(250)]],
-    actionTaken: ['', [Validators.required, Validators.maxLength(500)]],
-    downtimeMinutes: [0, [Validators.required, Validators.min(0)]],
-    anomalyId: this.#formBuilder.control<number | null>(null, [
+    failure: ['', [Validators.required, notBlank, Validators.maxLength(2000)]],
+    cause: ['', [Validators.maxLength(2000)]],
+    actionTaken: ['', [Validators.required, notBlank, Validators.maxLength(2000)]],
+    downtimeMinutes: this.#formBuilder.control<number | null>(null, [
+      Validators.min(0),
+      Validators.pattern(/^[0-9]+$/),
+    ]),
+    anomalyId: this.#formBuilder.control<number | null>(this.#requestedId('anomalyId'), [
       Validators.min(1),
       Validators.pattern(/^[0-9]+$/),
     ]),
   });
 
   protected submit(): void {
+    if (this.store.loading()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -86,18 +98,19 @@ export class CorrectiveMaintenanceForm extends BaseForm {
         anomalyId: value.anomalyId,
         correctiveDetails,
       }),
+      () =>
+        void this.#router.navigate(['/assets/maintenance'], {
+          queryParams: { machineId: value.machineId },
+        }),
     );
-    this.#router
-      .navigate(['/assets/maintenance'], { queryParams: { machineId: value.machineId } })
-      .then();
   }
 
   protected navigateToMaintenance(): void {
     this.#router.navigate(['/assets/maintenance']).then();
   }
 
-  #toDateTimeLocal(date: Date): string {
-    const timezoneOffsetInMilliseconds = date.getTimezoneOffset() * MILLISECONDS_PER_MINUTE;
-    return new Date(date.getTime() - timezoneOffsetInMilliseconds).toISOString().slice(0, 16);
+  #requestedId(name: string): number | null {
+    const id = Number(this.#query.get(name));
+    return Number.isInteger(id) && id > 0 ? id : null;
   }
 }

@@ -40,7 +40,7 @@
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>{{ 'corrective-maintenance-form.responsible' | translate }}</mat-label>
-        <input matInput formControlName="responsibleDisplayName" maxlength="100" required />
+        <input matInput formControlName="responsibleDisplayName" maxlength="150" required />
         @if (isInvalidControl(form, 'responsibleDisplayName')) {
           <mat-error>{{ 'corrective-maintenance-form.errors.responsible' | translate }}</mat-error>
         }
@@ -49,7 +49,7 @@
 
     <mat-form-field appearance="outline">
       <mat-label>{{ 'corrective-maintenance-form.failure' | translate }}</mat-label>
-      <textarea matInput formControlName="failure" maxlength="250" rows="2" required></textarea>
+      <textarea matInput formControlName="failure" maxlength="2000" rows="2" required></textarea>
       @if (isInvalidControl(form, 'failure')) {
         <mat-error>{{ 'corrective-maintenance-form.errors.failure' | translate }}</mat-error>
       }
@@ -57,7 +57,7 @@
 
     <mat-form-field appearance="outline">
       <mat-label>{{ 'corrective-maintenance-form.cause' | translate }}</mat-label>
-      <textarea matInput formControlName="cause" maxlength="250" rows="2" required></textarea>
+      <textarea matInput formControlName="cause" maxlength="2000" rows="2"></textarea>
       @if (isInvalidControl(form, 'cause')) {
         <mat-error>{{ 'corrective-maintenance-form.errors.cause' | translate }}</mat-error>
       }
@@ -65,7 +65,13 @@
 
     <mat-form-field appearance="outline">
       <mat-label>{{ 'corrective-maintenance-form.action' | translate }}</mat-label>
-      <textarea matInput formControlName="actionTaken" maxlength="500" rows="3" required></textarea>
+      <textarea
+        matInput
+        formControlName="actionTaken"
+        maxlength="2000"
+        rows="3"
+        required
+      ></textarea>
       @if (isInvalidControl(form, 'actionTaken')) {
         <mat-error>{{ 'corrective-maintenance-form.errors.action' | translate }}</mat-error>
       }
@@ -74,7 +80,7 @@
     <div class="intervention-fields">
       <mat-form-field appearance="outline">
         <mat-label>{{ 'corrective-maintenance-form.downtime' | translate }}</mat-label>
-        <input matInput type="number" min="0" step="1" formControlName="downtimeMinutes" required />
+        <input matInput type="number" min="0" step="1" formControlName="downtimeMinutes" />
         <span matTextSuffix>min</span>
         @if (isInvalidControl(form, 'downtimeMinutes')) {
           <mat-error>{{ 'corrective-maintenance-form.errors.downtime' | translate }}</mat-error>
