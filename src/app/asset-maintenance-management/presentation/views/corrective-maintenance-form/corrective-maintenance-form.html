@@ -5,11 +5,10 @@
     <p>{{ 'corrective-maintenance-form.description' | translate }}</p>
   </header>
 
-  @if (store.error() === 'create-maintenance') {
-    <p class="form-error" role="alert">
-      {{ 'corrective-maintenance-form.errors.create' | translate }}
-    </p>
-  }
+  <app-async-state
+    [error]="store.failed('create-maintenance', 'load-machines')"
+    [retryable]="false"
+  />
 
   <form [formGroup]="form" (ngSubmit)="submit()">
     <mat-form-field appearance="outline">

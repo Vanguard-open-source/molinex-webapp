@@ -5,9 +5,7 @@
     <p>{{ 'machine-form.description' | translate }}</p>
   </header>
 
-  @if (store.error() === 'create-machine') {
-    <p class="form-error" role="alert">{{ 'machine-form.errors.create' | translate }}</p>
-  }
+  <app-async-state [error]="store.failed('create-machine', 'load-machines')" [retryable]="false" />
 
   <form [formGroup]="form" (ngSubmit)="submit()">
     <div class="identity-fields">

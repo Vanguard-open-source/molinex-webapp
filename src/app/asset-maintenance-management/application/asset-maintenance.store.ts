@@ -28,8 +28,6 @@ export class AssetMaintenanceStore {
   readonly #pending = signal<ReadonlySet<AssetMaintenanceOperationError>>(new Set());
   readonly #errors = signal<ReadonlyMap<AssetMaintenanceOperationError, ApiError>>(new Map());
   readonly loading = computed(() => this.#pending().size > 0);
-  // Compatibility for views being migrated within this feature.
-  readonly error = computed(() => this.#errors().keys().next().value ?? null);
   pending(...operations: AssetMaintenanceOperationError[]): boolean {
     return operations.some((operation) => this.#pending().has(operation));
   }
