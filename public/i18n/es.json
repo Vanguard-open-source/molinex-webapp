@@ -258,6 +258,7 @@
     }
   },
   "quality-overview": {
+    "outside-range": "Fuera de rango",
     "eyebrow": "Rendimiento del grano",
     "title": "Resultados de calidad",
     "description": "Consulta la composición del grano y el rendimiento de cada proceso productivo.",
@@ -662,5 +663,61 @@
     "terms": "Términos y condiciones",
     "privacy": "Política de privacidad",
     "legal-navigation": "Información legal"
+  },
+
+  "rice-composition": {
+    "eyebrow": "Control de Calidad y Rendimiento",
+    "title": "Composición del arroz por lote",
+    "description": "Resultados de grano entero y partido registrados para un lote, sin promediarlos.",
+    "back": "Volver a calidad",
+    "batch": "Lote de producción",
+    "choose-batch": "Elige un lote para ver su composición.",
+    "assessed-at": "Evaluado",
+    "process": "Proceso productivo",
+    "expected": "Esperado {{ minimum }}–{{ maximum }}%",
+    "no-batches": "No hay lotes de producción disponibles."
+  },
+  "yield-indicators": {
+    "eyebrow": "Control de Calidad y Rendimiento",
+    "title": "Indicadores de rendimiento",
+    "description": "Resultados de calidad registrados y merma calculada. Los indicadores faltantes muestran por qué no están disponibles.",
+    "back": "Volver a calidad",
+    "from": "Desde",
+    "to": "Hasta",
+    "process": "Proceso productivo",
+    "all-processes": "Todos los procesos",
+    "apply": "Aplicar",
+    "invalid-period": "La fecha inicial no puede ser posterior a la final.",
+    "indicator": "Indicador",
+    "value": "Valor",
+    "source": "Origen",
+    "observed-at": "Observado",
+    "unavailable": "Indicadores no disponibles",
+    "empty": "No hay indicadores para los filtros seleccionados."
+  },
+  "indicator-names": {
+    "WHOLE_GRAIN_PERCENTAGE": "Grano entero",
+    "BROKEN_GRAIN_PERCENTAGE": "Grano partido",
+    "YIELD_PERCENTAGE": "Rendimiento",
+    "WASTE_PERCENTAGE": "Porcentaje de merma",
+    "RECORDED_INDICATORS": "Indicadores registrados",
+    "CALCULATED_RICE_YIELD": "Rendimiento de arroz calculado"
+  },
+  "indicator-sources": {
+    "RECORDED_ASSESSMENT": "Evaluación de calidad",
+    "CALCULATED_WASTE": "Calculado a partir de la merma",
+    "NONE": "Sin origen"
+  },
+  "quality-reasons": {
+    "no-observations": "No hay observaciones para los datos seleccionados.",
+    "missing-base-weight": "Falta un peso base positivo.",
+    "missing-yield-weights": "No se registran por separado el peso del arroz pilado y el del arroz en cáscara de entrada.",
+    "no-batch-results": "Este lote no tiene resultados de calidad.",
+    "unknown": "La información no está disponible."
+  },
+  "quality-insights": {
+    "retry": "Reintentar",
+    "loading": "Cargando datos…",
+    "process-load-error": "No se pudo cargar la lista de procesos."
   }
 }
