@@ -6,7 +6,9 @@
       "plant": "Planta",
       "assets": "Activos",
       "analysis": "Análisis",
-      "administration": "Administración"
+      "administration": "Administración",
+      "intelligence": "Inteligencia operativa",
+      "account": "Mi cuenta"
     },
     "items": {
       "overview": "Resumen",
@@ -17,7 +19,15 @@
       "maintenance": "Mantenimiento",
       "intelligence": "Inteligencia",
       "reports": "Reportes",
-      "users": "Usuarios y permisos"
+      "users": "Usuarios y permisos",
+      "readings": "Lecturas",
+      "anomalies": "Anomalías",
+      "alerts": "Alertas",
+      "recommendations": "Recomendaciones",
+      "subscription": "Suscripción",
+      "mills": "Mis molinos",
+      "profile": "Mi perfil",
+      "plans": "Planes"
     }
   },
   "shell": {
@@ -579,7 +589,56 @@
       "duplicate": "Este correo electrónico ya está registrado.",
       "forbidden": "Tu rol no permite realizar esta acción.",
       "expired": "Tu sesión ya no es válida. Inicia sesión de nuevo.",
-      "service": "El servicio no pudo confirmar la solicitud. Inténtalo de nuevo."
+      "service": "El servicio no pudo confirmar la solicitud. Inténtalo de nuevo.",
+      "field": {
+        "fullName": "Ingresa un nombre de hasta 150 caracteres.",
+        "email": "Introduce un correo electrónico válido.",
+        "password": "Ingresa una contraseña dentro de los límites (hasta 72 bytes).",
+        "millName": "Ingresa un nombre de molino de hasta 150 caracteres.",
+        "companyName": "Ingresa un nombre de empresa de hasta 150 caracteres."
+      }
+    },
+    "status": "Estado de la cuenta",
+    "mills-title": "Mis molinos",
+    "mills-description": "Molinos a los que tienes acceso y tu rol en cada uno.",
+    "select-mill-first": "Elige un molino para abrir sus módulos operativos.",
+    "current-mill": "Molino actual",
+    "work-here": "Trabajar en este molino",
+    "switch-to": "Cambiar a {{ name }}",
+    "switch-explanation": "Confirma tu contraseña. La aplicación se reinicia para que no queden datos del molino anterior.",
+    "create-mill": "Agregar molino",
+    "mill-created": "Se creó {{ name }}.",
+    "profile-title": "Mi perfil",
+    "profile-description": "Tu cuenta en el molino seleccionado.",
+    "profile-saved": "Tu nombre se actualizó.",
+    "no-mill": "Sin molino seleccionado",
+    "users-description": "Personas con acceso al molino seleccionado.",
+    "create-account": "Crear cuenta",
+    "account-created": "Se creó la cuenta de {{ name }}.",
+    "change-role-of": "Cambiar el rol de {{ name }}",
+    "role-changed": "Se actualizó el rol de {{ name }}.",
+    "revoke": "Revocar acceso",
+    "confirm-revoke": "¿Revocar el acceso de {{ name }} a este molino?",
+    "access-revoked": "Se revocó el acceso de {{ name }}.",
+    "grant-title": "Dar acceso a una cuenta existente",
+    "grant-description": "Úsalo para alguien que ya tiene una cuenta de Molinex en otro molino.",
+    "grant-action": "Dar acceso",
+    "access-granted": "Se dio acceso a {{ name }}.",
+    "account-status": {
+      "ACTIVE": "Activa",
+      "INACTIVE": "Inactiva",
+      "LOCKED": "Bloqueada"
+    },
+    "mill-status": {
+      "ACTIVE": "Activo",
+      "INACTIVE": "Inactivo"
+    },
+    "fields": {
+      "fullName": "Nombre completo",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "millName": "Nombre del molino",
+      "companyName": "Nombre de la empresa"
     }
   },
   "commercial": {

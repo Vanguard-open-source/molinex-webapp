@@ -1,3 +1,5 @@
+import { navigationFor } from './navigation';
+import { NavigationAccess } from './navigation-access';
 import { FooterContent } from '../footer-content/footer-content';
 import { IamStore } from '../../../../identity-access-management/application/iam.store';
 import { Component, computed, inject, signal } from '@angular/core';
@@ -16,50 +18,9 @@ export class Layout {
   protected readonly iam = inject(IamStore);
   protected readonly navigationOpen = signal(false);
 
-  protected readonly options = computed<readonly NavigationGroup[]>(() =>
-    [
-      {
-        label: 'navigation.groups.plant',
-        items: [
-          { icon: 'conveyor_belt', label: 'navigation.items.operations', path: '/production' },
-          { icon: 'fact_check', label: 'navigation.items.quality', path: '/quality' },
-        ],
-      },
-      {
-        label: 'navigation.groups.assets',
-        items: [
-          {
-            icon: 'precision_manufacturing',
-            label: 'navigation.items.machinery',
-            path: '/assets/machinery',
-          },
-          {
-            icon: 'build_circle',
-            label: 'navigation.items.maintenance',
-            path: '/assets/maintenance',
-          },
-        ],
-      },
-    ]
-      .filter((group) =>
-        group.label === 'navigation.groups.plant'
-          ? this.iam.hasRole('administrator', 'operator')
-          : this.iam.hasRole('administrator', 'technician'),
-      )
-      .concat(
-        this.iam.hasRole('administrator')
-          ? [
-              {
-                label: 'navigation.groups.administration',
-                items: [
-                  { icon: 'analytics', label: 'navigation.items.reports', path: '/reports/summary' },
-                  { icon: 'subscriptions', label: 'commercial-live.subscription', path: '/commercial/subscription' },
-                  { icon: 'manage_accounts', label: 'navigation.items.users', path: '/iam/users' },
-                ],
-              },
-            ]
-          : [],
-      ),
+  readonly #access = inject(NavigationAccess);
+  protected readonly options = computed(() =>
+    navigationFor(this.iam.currentUser()?.role ?? null, this.#access.features()),
   );
 
   protected closeNavigation(): void {

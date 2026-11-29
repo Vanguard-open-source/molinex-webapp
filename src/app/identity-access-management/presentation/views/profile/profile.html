@@ -1,0 +1,53 @@
+<section class="view" aria-labelledby="profile-title">
+  <header class="page-header">
+    <span class="eyebrow">{{ 'iam.eyebrow' | translate }}</span>
+    <h1 id="profile-title">{{ 'iam.profile-title' | translate }}</h1>
+    <p>{{ 'iam.profile-description' | translate }}</p>
+  </header>
+
+  <app-async-state
+    [loading]="state.loading() && !iam.profile()"
+    [error]="state.failed('load')"
+    (retry)="load()"
+  />
+
+  @if (iam.profile(); as user) {
+    <div class="panel">
+      <table class="data-table">
+        <tbody>
+          <tr>
+            <th scope="row">{{ 'iam.email' | translate }}</th>
+            <td>{{ user.email }}</td>
+          </tr>
+          <tr>
+            <th scope="row">{{ 'iam.role' | translate }}</th>
+            <td>
+              {{ user.role ? ('iam.roles.' + user.role | translate) : ('iam.no-mill' | translate) }}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">{{ 'iam.status' | translate }}</th>
+            <td>{{ 'iam.account-status.' + user.status | translate }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <form class="panel" [formGroup]="form" (ngSubmit)="save()">
+      @if (saved()) {
+        <p class="notice notice--success" role="status">{{ 'iam.profile-saved' | translate }}</p>
+      }
+      <app-async-state [error]="state.failed('save')" [retryable]="false" />
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'iam.fields.fullName' | translate }}</mat-label>
+        <input matInput formControlName="fullName" maxlength="150" autocomplete="name" required />
+        <mat-error>{{ 'iam.errors.field.fullName' | translate }}</mat-error>
+      </mat-form-field>
+      <div class="button-row button-row--end">
+        <button mat-flat-button type="submit" [disabled]="state.loading()">
+          {{ 'common.save' | translate }}
+        </button>
+      </div>
+    </form>
+  }
+</section>
