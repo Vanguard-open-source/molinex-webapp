@@ -44,9 +44,6 @@ export class ProductionManagementStore {
   readonly historyError = computed(() => this.#requests.failed('load-history', 'load-batches'));
 
   readonly error = computed(() => this.#requests.failure()?.operation ?? null);
-  constructor() {
-    this.load();
-  }
   reloadProductionData(): void {
     this.load();
   }

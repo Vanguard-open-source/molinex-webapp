@@ -46,14 +46,8 @@
       <mat-spinner diameter="36" />
       <span>{{ 'raw-material-receptions.loading' | translate }}</span>
     </div>
-  } @else if (store.error()) {
-    <div class="state-panel state-panel--error" role="alert">
-      <span class="material-symbols-outlined" aria-hidden="true">error</span>
-      <span>{{ 'raw-material-receptions.errors.' + store.error() | translate }}</span>
-      <button mat-button type="button" (click)="store.reloadProductionData()">
-        {{ 'raw-material-receptions.retry' | translate }}
-      </button>
-    </div>
+  } @else if (store.loadError(); as failure) {
+    <app-async-state [error]="failure" (retry)="store.load()" />
   } @else if (store.rawMaterialReceptions().length === 0) {
     <div class="state-panel">
       <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
@@ -85,7 +79,9 @@
             <th mat-header-cell *matHeaderCellDef mat-sort-header>
               {{ 'raw-material-receptions.id' | translate }}
             </th>
-            <td mat-cell *matCellDef="let reception"><strong>#{{ reception.id }}</strong></td>
+            <td mat-cell *matCellDef="let reception">
+              <strong>#{{ reception.id }}</strong>
+            </td>
           </ng-container>
 
           <ng-container matColumnDef="receivedAt">
@@ -93,7 +89,7 @@
               {{ 'raw-material-receptions.received-at' | translate }}
             </th>
             <td mat-cell *matCellDef="let reception">
-              {{ reception.receivedAt | date: 'yyyy-MM-dd HH:mm' }}
+              {{ reception.receivedAt | localDate }}
             </td>
           </ng-container>
 

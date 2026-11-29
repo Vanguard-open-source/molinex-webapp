@@ -15,24 +15,32 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MeasurementUnit } from '../../../../production-quality-shared-kernel/domain/model/measurement-unit';
 import { Weight } from '../../../../production-quality-shared-kernel/domain/model/weight';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
+import { toDateTimeLocal } from '../../../../shared/presentation/utils/date-time';
+import {
+  maxDecimals,
+  notBlank,
+} from '../../../../shared/presentation/validators/numeric-validators';
 import { ProductionManagementStore } from '../../../application/production-management.store';
 import { ProductionDetails } from '../../../domain/model/production-details';
 import { ProductionRecord } from '../../../domain/model/production-record.entity';
 import { ProductionStatus } from '../../../domain/model/production-status';
 
-const MILLISECONDS_PER_MINUTE = 60_000;
-
 function chronologicalOrderValidator(control: AbstractControl): ValidationErrors | null {
   const startedAt = control.get('startedAt')?.value as string | undefined;
   const finishedAt = control.get('finishedAt')?.value as string | undefined;
-  if (!startedAt || !finishedAt) return null;
+  if (!finishedAt) {
+    return control.get('status')?.value === 'COMPLETED' ? { finishRequired: true } : null;
+  }
+  if (!startedAt) return null;
 
   return new Date(finishedAt) >= new Date(startedAt) ? null : { chronologicalOrder: true };
 }
 
 @Component({
   imports: [
+    AsyncState,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -69,10 +77,10 @@ export class ProductionRecordForm extends BaseForm {
   protected readonly form = this.#formBuilder.nonNullable.group(
     {
       batchId: [this.#requestedBatchId(), [Validators.required, Validators.min(1)]],
-      processName: ['', [Validators.required, Validators.maxLength(100)]],
-      processedWeightValue: [0, [Validators.required, Validators.min(0.01)]],
+      processName: ['', [Validators.required, notBlank, Validators.maxLength(120)]],
+      processedWeightValue: [0, [Validators.required, Validators.min(0.0001), maxDecimals(4)]],
       processedWeightUnit: ['KILOGRAM' as MeasurementUnit, Validators.required],
-      startedAt: [this.#toDateTimeLocal(new Date()), Validators.required],
+      startedAt: [toDateTimeLocal(new Date()), Validators.required],
       finishedAt: [''],
       status: ['REGISTERED' as ProductionStatus, Validators.required],
     },
@@ -82,6 +90,7 @@ export class ProductionRecordForm extends BaseForm {
 
   constructor() {
     super();
+    this.store.load();
     effect(() => {
       const record = this.existingRecord();
       if (!record || this.#formPopulated) return;
@@ -91,10 +100,8 @@ export class ProductionRecordForm extends BaseForm {
         processName: record.details.processName,
         processedWeightValue: record.details.processedWeight.value,
         processedWeightUnit: record.details.processedWeight.unit,
-        startedAt: this.#toDateTimeLocal(record.details.startedAt),
-        finishedAt: record.details.finishedAt
-          ? this.#toDateTimeLocal(record.details.finishedAt)
-          : '',
+        startedAt: toDateTimeLocal(record.details.startedAt),
+        finishedAt: record.details.finishedAt ? toDateTimeLocal(record.details.finishedAt) : '',
         status: record.details.status,
       });
       this.form.controls.batchId.disable({ emitEvent: false });
@@ -103,6 +110,7 @@ export class ProductionRecordForm extends BaseForm {
   }
 
   protected submit(): void {
+    if (this.store.loading()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -125,12 +133,10 @@ export class ProductionRecordForm extends BaseForm {
       recordedAt: existingRecord?.recordedAt ?? new Date(),
     });
 
-    if (this.editing) {
-      this.store.updateProductionRecord(productionRecord);
-    } else {
-      this.store.addProductionRecord(productionRecord);
-    }
-    this.navigateToOverview();
+    const command = this.editing
+      ? this.store.updateRecord(productionRecord)
+      : this.store.createRecord(productionRecord);
+    command.subscribe({ next: () => this.navigateToOverview(), error: () => undefined });
   }
 
   protected navigateToOverview(): void {
@@ -155,10 +161,5 @@ export class ProductionRecordForm extends BaseForm {
 
     const recordId = Number(routeValue);
     return Number.isInteger(recordId) && recordId > 0 ? recordId : null;
-  }
-
-  #toDateTimeLocal(date: Date): string {
-    const timezoneOffsetInMilliseconds = date.getTimezoneOffset() * MILLISECONDS_PER_MINUTE;
-    return new Date(date.getTime() - timezoneOffsetInMilliseconds).toISOString().slice(0, 16);
   }
 }

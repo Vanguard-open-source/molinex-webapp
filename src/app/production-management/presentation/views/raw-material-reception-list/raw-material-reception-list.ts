@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -9,12 +9,15 @@ import { MatSort, MatSortHeader } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
+import { LocalDatePipe } from '../../../../shared/presentation/pipes/local-date.pipe';
 import { ProductionManagementStore } from '../../../application/production-management.store';
 
 @Component({
   imports: [
-    DatePipe,
+    AsyncState,
     DecimalPipe,
+    LocalDatePipe,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -32,13 +35,7 @@ import { ProductionManagementStore } from '../../../application/production-manag
 export class RawMaterialReceptionList {
   protected readonly store = inject(ProductionManagementStore);
   readonly #router = inject(Router);
-  protected readonly displayedColumns = [
-    'id',
-    'receivedAt',
-    'supplier',
-    'origin',
-    'quantity',
-  ];
+  protected readonly displayedColumns = ['id', 'receivedAt', 'supplier', 'origin', 'quantity'];
   protected readonly sort = viewChild(MatSort);
   protected readonly paginator = viewChild(MatPaginator);
   protected readonly searchTerm = signal('');
@@ -60,11 +57,13 @@ export class RawMaterialReceptionList {
     const searchTerm = this.searchTerm().trim().toLocaleLowerCase();
     if (!searchTerm) return this.store.rawMaterialReceptions();
 
-    return this.store.rawMaterialReceptions().filter((reception) =>
-      [reception.id.toString(), reception.supplierName, reception.originDescription].some((value) =>
-        value.toLocaleLowerCase().includes(searchTerm),
-      ),
-    );
+    return this.store
+      .rawMaterialReceptions()
+      .filter((reception) =>
+        [reception.id.toString(), reception.supplierName, reception.originDescription].some(
+          (value) => value.toLocaleLowerCase().includes(searchTerm),
+        ),
+      );
   });
   protected readonly dataSource = computed(() => {
     const source = new MatTableDataSource(this.filteredReceptions());
@@ -84,6 +83,10 @@ export class RawMaterialReceptionList {
 
     return source;
   });
+
+  constructor() {
+    this.store.load();
+  }
 
   protected navigateToNew(): void {
     this.#router.navigate(['/production/receptions/new']).then();

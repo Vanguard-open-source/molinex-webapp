@@ -177,13 +177,14 @@
     },
     "errors": {
       "batch": "Select a production batch.",
-      "process-name": "Enter a process name of up to 100 characters.",
-      "processed-weight": "Enter a processed weight greater than zero.",
+      "process-name": "Enter a process name of up to 120 characters.",
+      "processed-weight": "Enter a weight greater than zero, with up to four decimals.",
       "started-at": "Enter the process start date and time.",
       "finished-at": "The finish time cannot precede the start time.",
       "create": "The production process could not be recorded.",
       "update": "The production process could not be updated.",
-      "not-found": "The requested production process was not found."
+      "not-found": "The requested production process was not found.",
+      "finish-required": "A completed process needs its finish date and time."
     }
   },
   "production-history": {
@@ -262,9 +263,9 @@
     },
     "errors": {
       "received-at": "Enter the reception date and time.",
-      "supplier": "Enter a supplier of up to 100 characters.",
-      "origin": "Enter an origin of up to 150 characters.",
-      "quantity": "Enter a quantity greater than zero."
+      "supplier": "Enter a supplier of up to 150 characters.",
+      "origin": "Enter an origin of up to 255 characters.",
+      "quantity": "Enter a quantity greater than zero, with up to four decimals."
     }
   },
   "quality-overview": {

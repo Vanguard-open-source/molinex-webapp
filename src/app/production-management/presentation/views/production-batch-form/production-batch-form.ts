@@ -7,14 +7,16 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
+import { toDateTimeLocal } from '../../../../shared/presentation/utils/date-time';
+import { notBlank } from '../../../../shared/presentation/validators/numeric-validators';
 import { ProductionManagementStore } from '../../../application/production-management.store';
 import { ProductionBatch } from '../../../domain/model/production-batch.entity';
 
-const MILLISECONDS_PER_MINUTE = 60_000;
-
 @Component({
   imports: [
+    AsyncState,
     DecimalPipe,
     MatButtonModule,
     MatFormFieldModule,
@@ -34,12 +36,18 @@ export class ProductionBatchForm extends BaseForm {
   readonly #router = inject(Router);
 
   protected readonly form = this.#formBuilder.nonNullable.group({
-    code: ['', [Validators.required, Validators.maxLength(50)]],
+    code: ['', [Validators.required, notBlank, Validators.maxLength(50)]],
     receptionId: [this.#requestedReceptionId(), [Validators.required, Validators.min(1)]],
-    registeredAt: [this.#toDateTimeLocal(new Date()), Validators.required],
+    registeredAt: [toDateTimeLocal(new Date()), Validators.required],
   });
 
+  constructor() {
+    super();
+    this.store.load();
+  }
+
   protected submit(): void {
+    if (this.store.loading()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -53,9 +61,11 @@ export class ProductionBatchForm extends BaseForm {
       registeredAt: new Date(value.registeredAt),
     });
 
-    this.store.addProductionBatch(productionBatch);
-
-    this.navigateToList();
+    // The failure is shown from the store, and the form keeps the entered values.
+    this.store.createBatch(productionBatch).subscribe({
+      next: () => this.navigateToList(),
+      error: () => undefined,
+    });
   }
 
   protected navigateToList(): void {
@@ -64,11 +74,6 @@ export class ProductionBatchForm extends BaseForm {
 
   protected measurementUnitSymbol(unit: string): string {
     return unit === 'METRIC_TON' ? 't' : 'kg';
-  }
-
-  #toDateTimeLocal(date: Date): string {
-    const timezoneOffsetInMilliseconds = date.getTimezoneOffset() * MILLISECONDS_PER_MINUTE;
-    return new Date(date.getTime() - timezoneOffsetInMilliseconds).toISOString().slice(0, 16);
   }
 
   #requestedReceptionId(): number {

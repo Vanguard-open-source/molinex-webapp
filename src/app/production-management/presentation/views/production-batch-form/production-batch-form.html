@@ -4,11 +4,10 @@
     <h1>{{ 'production-batch.new-title' | translate }}</h1>
   </header>
 
-  @if (store.error()) {
-    <p class="form-error" role="alert">
-      {{ 'production-batches.errors.' + store.error() | translate }}
-    </p>
-  }
+  <app-async-state
+    [error]="store.failed('create-batch', 'load-receptions', 'load-batches')"
+    [retryable]="false"
+  />
 
   <form [formGroup]="form" (ngSubmit)="submit()">
     <mat-form-field appearance="outline">

@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -9,12 +9,15 @@ import { MatSort, MatSortHeader } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
+import { LocalDatePipe } from '../../../../shared/presentation/pipes/local-date.pipe';
 import { ProductionManagementStore } from '../../../application/production-management.store';
 
 @Component({
   imports: [
-    DatePipe,
+    AsyncState,
     DecimalPipe,
+    LocalDatePipe,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -88,6 +91,10 @@ export class ProductionBatchList {
 
     return source;
   });
+
+  constructor() {
+    this.store.load();
+  }
 
   protected navigateToNew(): void {
     this.#router.navigate(['/production/batches/new']).then();
