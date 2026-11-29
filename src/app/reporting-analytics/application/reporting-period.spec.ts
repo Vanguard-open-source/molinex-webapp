@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, provideRouter } from '@angular/router';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { ReportingApi } from '../infrastructure/reporting-api';
@@ -30,5 +31,33 @@ describe('reporting period isolation', () => {
     expect(getSummary).toHaveBeenCalledExactlyOnceWith(period);
     expect(getReport).toHaveBeenCalledExactlyOnceWith('maintenance', period);
     expect(store.period()).toEqual(period);
+  });
+});
+
+describe('an empty operational summary', () => {
+  it('shows the empty state and renders no metric cards', async () => {
+    TestBed.configureTestingModule({
+      imports: [OperationalSummaryReport],
+      providers: [
+        provideRouter([]),
+        provideTranslateService({ lang: 'en' }),
+        { provide: ReportingApi, useValue: { getSummary: () => of({ ...period, metrics: [] }) } },
+      ],
+    });
+    TestBed.inject(TranslateService).setTranslation('en', {
+      reports: { empty: 'There is no data for this period.' },
+    });
+    TestBed.inject(ReportingStore).setPeriod(period);
+
+    const fixture = TestBed.createComponent(OperationalSummaryReport);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('[role="status"]')?.textContent).toContain(
+      'There is no data for this period.',
+    );
+    expect(element.querySelector('.card-grid')).toBeNull();
   });
 });
