@@ -16,6 +16,7 @@ export function setupAssetForm<T>(create: () => T, query: Record<string, string>
   const principal = signal<SessionPrincipal | null>({ id: 4, displayName: 'Technician' });
   const store = {
     loading: signal(false),
+    loadMachines: vi.fn(),
     error: signal(null),
     machines: signal([]),
     codeExists: vi.fn(() => false),

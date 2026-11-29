@@ -52,6 +52,11 @@ export class PreventiveMaintenanceForm extends BaseForm {
     description: ['', [Validators.required, notBlank, Validators.maxLength(2000)]],
   });
 
+  constructor() {
+    super();
+    this.store.loadMachines();
+  }
+
   protected submit(): void {
     if (this.store.loading()) return;
     if (this.form.invalid) {

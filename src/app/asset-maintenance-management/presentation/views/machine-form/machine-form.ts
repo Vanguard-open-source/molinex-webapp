@@ -52,6 +52,11 @@ export class MachineForm extends BaseForm {
     ],
   });
 
+  constructor() {
+    super();
+    this.store.loadMachines();
+  }
+
   protected submit(): void {
     if (this.store.loading()) return;
     if (this.form.invalid) {
