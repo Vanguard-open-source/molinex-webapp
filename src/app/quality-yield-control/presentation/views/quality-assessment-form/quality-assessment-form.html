@@ -5,8 +5,8 @@
     <p>{{ 'quality-assessment.description' | translate }}</p>
   </header>
 
-  @if (store.error() === 'create-assessment') {
-    <p class="form-error" role="alert">{{ 'quality-assessment.errors.create' | translate }}</p>
+  @if (store.failed('create-assessment','load-processes')) {
+    <p class="form-error" role="alert">{{ (store.failed('load-processes') ? 'quality-assessment.errors.production-process' : 'quality-assessment.errors.create') | translate }}</p>
   }
 
   <form [formGroup]="form" (ngSubmit)="submit()">

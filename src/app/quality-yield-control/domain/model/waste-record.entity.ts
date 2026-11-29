@@ -61,7 +61,7 @@ export class WasteRecord implements BaseEntity<number> {
   }
 
   #calculatePercentage(quantity: Weight, baseWeight: Weight | null): Percentage | null {
-    if (!baseWeight) return null;
+    if (!baseWeight || baseWeight.value === 0) return null;
 
     const quantityInKilograms = this.#toKilograms(quantity.value, quantity.unit);
     const baseWeightInKilograms = this.#toKilograms(baseWeight.value, baseWeight.unit);

@@ -10,6 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { MeasurementUnit } from '../../../../production-quality-shared-kernel/domain/model/measurement-unit';
 import { Weight } from '../../../../production-quality-shared-kernel/domain/model/weight';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
+import { maxDecimals } from '../../../../shared/presentation/validators/numeric-validators';
 import { QualityControlStore } from '../../../application/quality-control.store';
 import { WasteRecord } from '../../../domain/model/waste-record.entity';
 
@@ -37,10 +38,17 @@ export class WasteRecordForm extends BaseForm {
   readonly #router = inject(Router);
   protected readonly form = this.#formBuilder.nonNullable.group({
     productionRecordId: [0, [Validators.required, Validators.min(1)]],
-    quantityValue: [0, [Validators.required, Validators.min(0.01)]],
+    quantityValue: [0, [Validators.required, Validators.min(0), maxDecimals(4)]],
     quantityUnit: ['KILOGRAM' as MeasurementUnit, Validators.required],
-    recordedAt: [this.#toDateTimeLocal(new Date()), Validators.required],
+    recordedAt: [this.#toDateTimeLocal(new Date()), [Validators.required, (control) =>
+      Number.isFinite(new Date(control.value).getTime()) ? null : { invalidDate: true },
+    ]],
   });
+
+  constructor() {
+    super();
+    this.store.loadProductionRecords();
+  }
 
   protected selectedProductionRecord() {
     return this.store.productionRecordMap().get(this.form.controls.productionRecordId.value);
@@ -49,7 +57,7 @@ export class WasteRecordForm extends BaseForm {
   protected previewPercentage(): number | null {
     const productionRecord = this.selectedProductionRecord();
     const quantityValue = Number(this.form.controls.quantityValue.value);
-    if (!productionRecord || quantityValue <= 0) return null;
+    if (!productionRecord || productionRecord.processedWeightValue <= 0 || this.form.controls.quantityValue.invalid) return null;
 
     return (
       (this.#toKilograms(quantityValue, this.form.controls.quantityUnit.value) /
@@ -62,8 +70,9 @@ export class WasteRecordForm extends BaseForm {
   }
 
   protected submit(): void {
+    if (this.store.loading()) return;
     const productionRecord = this.selectedProductionRecord();
-    if (this.form.invalid || !productionRecord) {
+    if (this.form.invalid || !productionRecord || productionRecord.processedWeightValue <= 0) {
       this.form.markAllAsTouched();
       return;
     }
@@ -75,7 +84,7 @@ export class WasteRecordForm extends BaseForm {
       productionRecord.processedWeightUnit,
     );
     if (quantityInKilograms > baseWeightInKilograms) {
-      this.form.controls.quantityValue.setErrors({ exceedsProcessedWeight: true });
+      this.form.setErrors({ exceedsProcessedWeight: true });
       this.form.controls.quantityValue.markAsTouched();
       return;
     }
@@ -91,8 +100,8 @@ export class WasteRecordForm extends BaseForm {
         ),
         recordedAt: new Date(value.recordedAt),
       }),
+      () => this.navigateToWasteOverview(),
     );
-    this.navigateToWasteOverview();
   }
 
   protected navigateToWasteOverview(): void {
