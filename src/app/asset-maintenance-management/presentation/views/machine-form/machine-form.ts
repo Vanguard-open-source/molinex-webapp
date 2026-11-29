@@ -6,6 +6,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
 import { toDateTimeLocal } from '../../../../shared/presentation/utils/date-time';
 import { notBlank } from '../../../../shared/presentation/validators/numeric-validators';
@@ -16,6 +17,7 @@ import { MachineStatus } from '../../../domain/model/machine-status';
 
 @Component({
   imports: [
+    AsyncState,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -51,6 +53,11 @@ export class MachineForm extends BaseForm {
       ],
     ],
   });
+
+  constructor() {
+    super();
+    this.store.loadMachines();
+  }
 
   protected submit(): void {
     if (this.store.loading()) return;

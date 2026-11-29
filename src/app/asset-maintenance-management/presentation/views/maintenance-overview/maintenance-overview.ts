@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,11 +7,14 @@ import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
+import { LocalDatePipe } from '../../../../shared/presentation/pipes/local-date.pipe';
 import { AssetMaintenanceStore } from '../../../application/asset-maintenance.store';
 
 @Component({
   imports: [
-    DatePipe,
+    AsyncState,
+    LocalDatePipe,
     MatButtonModule,
     MatFormFieldModule,
     MatProgressSpinner,
@@ -57,6 +59,10 @@ export class MaintenanceOverview {
   protected readonly coveredMachineCount = computed(
     () => new Set(this.maintenanceRecords().map((record) => record.machineId)).size,
   );
+
+  constructor() {
+    this.store.load();
+  }
 
   protected isUpcoming(date: Date): boolean {
     return date.getTime() > Date.now();
