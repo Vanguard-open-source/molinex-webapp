@@ -34,6 +34,11 @@ testem.log
 /typings
 __screenshots__/
 
+# Local environment files
+.env
+.env.*
+!.env.example
+
 # System files
 .DS_Store
 Thumbs.db
