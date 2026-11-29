@@ -1,13 +1,14 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LocalDatePipe } from '../../../../shared/presentation/pipes/local-date.pipe';
 import { ProductionBatch } from '../../../domain/model/production-batch.entity';
 import { ProductionRecord } from '../../../domain/model/production-record.entity';
 
 @Component({
-  imports: [DatePipe, DecimalPipe, MatButtonModule, RouterLink, TranslatePipe],
+  imports: [DecimalPipe, LocalDatePipe, MatButtonModule, RouterLink, TranslatePipe],
   selector: 'app-production-process-flow',
   styleUrl: './production-process-flow.css',
   templateUrl: './production-process-flow.html',

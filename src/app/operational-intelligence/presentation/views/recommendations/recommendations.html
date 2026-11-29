@@ -1,0 +1,43 @@
+<section class="view" aria-labelledby="recommendations-title">
+  <header class="page-header">
+    <span class="eyebrow">{{ 'intelligence.eyebrow' | translate }}</span>
+    <h1 id="recommendations-title">{{ 'intelligence.recommendations.title' | translate }}</h1>
+    <p>{{ 'intelligence.recommendations.description' | translate }}</p>
+  </header>
+
+  <div class="toolbar">
+    <app-machine-filter [selected]="machineId()" (selectedChange)="filterByMachine($event)" />
+  </div>
+
+  @if (store.failed('load-recommendations'); as failure) {
+    <app-async-state [error]="failure" (retry)="load()" />
+  } @else if (store.loading() && !store.recommendations().length) {
+    <app-async-state [loading]="true" />
+  } @else if (!store.recommendations().length) {
+    <app-async-state [empty]="true" emptyKey="intelligence.recommendations.empty" />
+  } @else {
+    <ul class="card-grid">
+      @for (item of store.recommendations(); track item.anomalyId) {
+        <li class="panel">
+          <span [class]="priorityBadge(item.priority)">
+            {{ 'alert-priority.' + item.priority | translate }}
+          </span>
+          <h2>{{ item.suggestedAction }}</h2>
+          <p>{{ store.machineLabel(item.machineId) }}</p>
+          <p>
+            {{ item.variableName }} · {{ 'intelligence.anomaly' | translate }} #{{ item.anomalyId }}
+          </p>
+          @if (offersMaintenance()) {
+            <a
+              mat-stroked-button
+              routerLink="/assets/maintenance/corrective/new"
+              [queryParams]="{ machineId: item.machineId, anomalyId: item.anomalyId }"
+            >
+              {{ 'intelligence.recommendations.register' | translate }}
+            </a>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

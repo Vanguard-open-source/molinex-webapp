@@ -15,7 +15,8 @@ export class MachineAssembler implements BaseAssembler<Machine, MachineResource,
       name: resource.name,
       model: resource.model,
       status: resource.status,
-      statusChangedAt: new Date(resource.statusChangedAt),
+      statusChangedAt:
+        resource.statusChangedAt === null ? null : new Date(resource.statusChangedAt),
     });
   }
 
@@ -26,7 +27,7 @@ export class MachineAssembler implements BaseAssembler<Machine, MachineResource,
       name: entity.name,
       model: entity.model,
       status: entity.status,
-      statusChangedAt: entity.statusChangedAt.toISOString(),
+      statusChangedAt: entity.statusChangedAt?.toISOString() ?? null,
     };
   }
 }

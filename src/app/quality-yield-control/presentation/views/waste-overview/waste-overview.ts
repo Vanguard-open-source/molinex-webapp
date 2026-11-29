@@ -63,6 +63,15 @@ export class WasteOverview {
       : percentages.reduce((total, value) => total + value, 0) / percentages.length;
   });
 
+  constructor() {
+    this.load();
+  }
+
+  protected load(): void {
+    this.store.loadWasteRecords();
+    this.store.loadProductionRecords();
+  }
+
   protected updateBatchFilter(value: number | null): void {
     this.batchFilter.set(value);
   }

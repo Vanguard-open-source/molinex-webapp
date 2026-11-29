@@ -5,8 +5,8 @@ export class Weight {
   readonly #unit: MeasurementUnit;
 
   constructor(value: number, unit: MeasurementUnit) {
-    if (value <= 0) {
-      throw new Error('Weight must be greater than zero.');
+    if (!Number.isFinite(value) || value < 0) {
+      throw new Error('Weight must be a finite, nonnegative amount.');
     }
 
     this.#value = value;

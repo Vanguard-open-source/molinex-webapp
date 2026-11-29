@@ -75,17 +75,14 @@
       }
     </div>
 
-    @if (store.loading() && store.maintenanceRecords().length === 0) {
+    @if (
+      store.pending('load-maintenance', 'load-machines') && store.maintenanceRecords().length === 0
+    ) {
       <div class="state-panel">
         <mat-spinner diameter="36" />{{ 'maintenance.loading' | translate }}
       </div>
-    } @else if (store.error() === 'load-maintenance') {
-      <div class="state-panel state-panel--error" role="alert">
-        {{ 'maintenance.errors.load' | translate }}
-        <button mat-button type="button" (click)="store.reloadMaintenance()">
-          {{ 'maintenance.retry' | translate }}
-        </button>
-      </div>
+    } @else if (store.failed('load-maintenance', 'load-machines'); as failure) {
+      <app-async-state [error]="failure" (retry)="store.load()" />
     } @else if (maintenanceRecords().length === 0) {
       <div class="state-panel">
         <span class="material-symbols-outlined" aria-hidden="true">event_available</span
@@ -131,7 +128,7 @@
                   </div>
                   <div>
                     <dt>{{ 'maintenance.corrective.cause' | translate }}</dt>
-                    <dd>{{ details.cause }}</dd>
+                    <dd>{{ details.cause ?? '—' }}</dd>
                   </div>
                   <div>
                     <dt>{{ 'maintenance.corrective.action' | translate }}</dt>
@@ -139,7 +136,11 @@
                   </div>
                   <div>
                     <dt>{{ 'maintenance.corrective.downtime' | translate }}</dt>
-                    <dd>{{ details.downtimeMinutes }} min</dd>
+                    <dd>
+                      {{
+                        details.downtimeMinutes === null ? '—' : details.downtimeMinutes + ' min'
+                      }}
+                    </dd>
                   </div>
                 </dl>
               } @else {
@@ -148,7 +149,7 @@
               <footer>
                 <span
                   ><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span
-                  >{{ record.performedAt | date: 'MMM d, yyyy · HH:mm' }}</span
+                  >{{ record.performedAt | localDate }}</span
                 >
                 <span
                   ><span class="material-symbols-outlined" aria-hidden="true">engineering</span

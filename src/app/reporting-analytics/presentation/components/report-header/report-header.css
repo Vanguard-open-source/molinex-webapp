@@ -1,0 +1,24 @@
+:host {
+  display: grid;
+  gap: var(--molinex-space-m);
+}
+
+.report-header h1,
+.report-header p {
+  margin: 0.35rem 0 0;
+}
+
+.report-header p,
+.report-hint {
+  color: var(--molinex-text-secondary);
+}
+
+.report-hint {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.report-tabs__active {
+  background: var(--molinex-blue-light);
+  font-weight: 700;
+}

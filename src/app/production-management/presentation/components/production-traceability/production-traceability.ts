@@ -1,8 +1,9 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LocalDatePipe } from '../../../../shared/presentation/pipes/local-date.pipe';
 import { ProductionBatch } from '../../../domain/model/production-batch.entity';
 import { ProductionRecord } from '../../../domain/model/production-record.entity';
 import { RawMaterialReception } from '../../../domain/model/raw-material-reception.entity';
@@ -10,8 +11,8 @@ import { ProductionProcessFlow } from '../production-process-flow/production-pro
 
 @Component({
   imports: [
-    DatePipe,
     DecimalPipe,
+    LocalDatePipe,
     MatButtonModule,
     ProductionProcessFlow,
     RouterLink,

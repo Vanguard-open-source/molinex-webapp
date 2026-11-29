@@ -1,0 +1,20 @@
+@if (failure(); as failure) {
+  <div class="state state--error" role="alert">
+    <p class="state__title">{{ errorKey(failure) | translate }}</p>
+    @if (failure.explanation) {
+      <p>{{ failure.explanation }}</p>
+    }
+    @if (retryable()) {
+      <button mat-stroked-button type="button" (click)="retry.emit()">
+        {{ 'common.retry' | translate }}
+      </button>
+    }
+  </div>
+} @else if (loading()) {
+  <div class="state" role="status">
+    <mat-progress-spinner mode="indeterminate" diameter="32" aria-hidden="true" />
+    <span>{{ 'common.loading' | translate }}</span>
+  </div>
+} @else if (empty()) {
+  <p class="state" role="status">{{ emptyKey() | translate }}</p>
+}

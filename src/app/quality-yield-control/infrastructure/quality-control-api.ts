@@ -1,3 +1,10 @@
+import { HttpParams } from '@angular/common/http';
+import { ProductionBatchReference } from '../domain/model/production-batch-reference';
+import { RiceComposition } from '../domain/model/rice-composition';
+import { YieldIndicator, YieldIndicatorQuery } from '../domain/model/yield-indicator';
+import { toRiceComposition, toYieldIndicators } from './quality-insights-assembler';
+import { IndicatorSetResource, RiceCompositionResource } from './quality-insights.response';
+
 import { Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -44,5 +51,30 @@ export class QualityControlApi extends BaseApi {
         })),
       ),
     );
+  }
+
+  getProductionBatchReferences(): Observable<ProductionBatchReference[]> {
+    const endpoint = `${environment.apiBaseUrl}${environment.productionBatchesEndpointPath}`;
+    return this.http.get<ProductionBatchReference[]>(endpoint).pipe(
+      map((batches) => batches.map(({ id, code }) => ({ id, code }))),
+    );
+  }
+
+  getRiceComposition(batchId: number): Observable<RiceComposition> {
+    const endpoint = `${environment.apiBaseUrl}${environment.riceCompositionEndpointPath}`;
+    return this.http
+      .get<RiceCompositionResource>(endpoint, { params: new HttpParams().set('batchId', batchId) })
+      .pipe(map(toRiceComposition));
+  }
+
+  getYieldIndicators(query: YieldIndicatorQuery): Observable<YieldIndicator[]> {
+    const endpoint = `${environment.apiBaseUrl}${environment.yieldIndicatorsEndpointPath}`;
+    let params = new HttpParams();
+    if (query.from !== null) params = params.set('from', query.from);
+    if (query.to !== null) params = params.set('to', query.to);
+    if (query.productionRecordId !== null) {
+      params = params.set('productionRecordId', query.productionRecordId);
+    }
+    return this.http.get<IndicatorSetResource>(endpoint, { params }).pipe(map(toYieldIndicators));
   }
 }

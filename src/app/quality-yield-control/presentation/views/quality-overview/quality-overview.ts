@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { IamStore } from '../../../../identity-access-management/application/iam.store';
 import { QualityControlStore } from '../../../application/quality-control.store';
 import { QualityIndicator } from '../../../domain/model/quality-indicator';
 
@@ -14,6 +15,7 @@ import { QualityIndicator } from '../../../domain/model/quality-indicator';
   templateUrl: './quality-overview.html',
 })
 export class QualityOverview {
+  protected readonly iam = inject(IamStore);
   protected readonly store = inject(QualityControlStore);
   protected readonly recentAssessments = computed(() =>
     [...this.store.assessments()]
@@ -27,6 +29,14 @@ export class QualityOverview {
     this.#averageMeasurement('BROKEN_GRAIN_PERCENTAGE'),
   );
   protected readonly averageYield = computed(() => this.#averageMeasurement('YIELD_PERCENTAGE'));
+
+  constructor() {
+    this.load();
+  }
+
+  protected load(): void {
+    this.store.loadAssessments();
+  }
 
   protected measurementValue(assessmentId: number, indicator: QualityIndicator): number {
     return (

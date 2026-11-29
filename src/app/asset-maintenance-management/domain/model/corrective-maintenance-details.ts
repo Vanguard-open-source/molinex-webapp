@@ -1,32 +1,34 @@
+/** The API requires failure and action; cause and downtime may be unknown. */
 export class CorrectiveMaintenanceDetails {
   readonly #failure: string;
-  readonly #cause: string;
+  readonly #cause: string | null;
   readonly #actionTaken: string;
-  readonly #downtimeMinutes: number;
+  readonly #downtimeMinutes: number | null;
 
   constructor(props: {
     failure: string;
-    cause: string;
+    cause: string | null;
     actionTaken: string;
-    downtimeMinutes: number;
+    downtimeMinutes: number | null;
   }) {
-    if (!props.failure.trim() || !props.cause.trim() || !props.actionTaken.trim()) {
-      throw new Error('Failure, cause, and corrective action are required.');
+    if (!props.failure.trim() || !props.actionTaken.trim()) {
+      throw new Error('Failure and corrective action are required.');
     }
-    if (!Number.isFinite(props.downtimeMinutes) || props.downtimeMinutes < 0) {
-      throw new Error('Downtime must be zero or greater.');
+    const downtime = props.downtimeMinutes;
+    if (downtime !== null && (!Number.isInteger(downtime) || downtime < 0)) {
+      throw new Error('Downtime must be a nonnegative integer when provided.');
     }
     this.#failure = props.failure.trim();
-    this.#cause = props.cause.trim();
+    this.#cause = props.cause?.trim() || null;
     this.#actionTaken = props.actionTaken.trim();
-    this.#downtimeMinutes = props.downtimeMinutes;
+    this.#downtimeMinutes = downtime;
   }
 
   get failure(): string {
     return this.#failure;
   }
 
-  get cause(): string {
+  get cause(): string | null {
     return this.#cause;
   }
 
@@ -34,7 +36,7 @@ export class CorrectiveMaintenanceDetails {
     return this.#actionTaken;
   }
 
-  get downtimeMinutes(): number {
+  get downtimeMinutes(): number | null {
     return this.#downtimeMinutes;
   }
 }

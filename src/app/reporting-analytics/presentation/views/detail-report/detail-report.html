@@ -1,0 +1,51 @@
+<section class="view">
+  <app-report-header
+    [titleKey]="'reports.' + category + '.title'"
+    [descriptionKey]="'reports.' + category + '.description'"
+    (periodChange)="load()"
+  />
+
+  <app-async-state [loading]="store.loading()" [error]="store.failed('load-report')" (retry)="load()" />
+  @if (store.loading()) {
+    <p class="report-state" role="status">{{ 'quality-insights.loading' | translate }}</p>
+  } @else if (store.report()) {
+    @if (rows().length === 0) {
+      <app-async-state [empty]="true" emptyKey="reports.empty" />
+    } @else {
+      <div class="panel table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'reports.source' | translate }}</th>
+              <th scope="col">{{ 'reports.metrics' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track $index) {
+              <tr>
+                <td>
+                  @for (dimension of row.dimensions; track dimension.label) {
+                    <div>
+                      <small>{{ dimension.label | translate }}:</small>
+                      {{ dimension.value | translate }}
+                    </div>
+                  }
+                </td>
+                <td>
+                  @for (metric of row.metrics; track metric.name + metric.unit) {
+                    <div>
+                      {{ metricKey(metric.name) | translate }}:
+                      <strong>
+                        {{ metric.value | number: '1.0-2' }} {{ unitSymbol(metric.unit) }}
+                      </strong>
+                    </div>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</section>

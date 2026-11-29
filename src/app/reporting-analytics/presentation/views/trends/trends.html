@@ -1,0 +1,66 @@
+<section class="view">
+  <app-report-header
+    titleKey="reports.trends.title"
+    descriptionKey="reports.trends.description"
+    (periodChange)="reload()"
+  />
+
+  <div class="toolbar">
+    <mat-form-field class="toolbar__wide" appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ 'reports.indicator' | translate }}</mat-label>
+      <mat-select [value]="selectedId()" (valueChange)="select($event)">
+        @for (item of options(); track item.id) {
+          <mat-option [value]="item.id">
+            {{ metricKey(item.indicator) | translate }}
+            {{ item.unit && unitSymbol(item.unit) ? '(' + unitSymbol(item.unit) + ')' : '' }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <app-async-state [loading]="store.loading()" [error]="store.failed('load-trend')" (retry)="loadTrend()" />
+  @if (store.loading()) {
+    <p class="report-state" role="status">{{ 'quality-insights.loading' | translate }}</p>
+  } @else if (store.trend(); as trend) {
+    @if (trend.points.length === 0) {
+      <app-async-state [empty]="true" emptyKey="reports.empty" />
+    } @else {
+      <figure class="panel">
+        <h2>
+          {{ metricKey(trend.indicator) | translate }}
+          {{ unitSymbol(trend.unit) ? '(' + unitSymbol(trend.unit) + ')' : '' }}
+        </h2>
+        <app-trend-chart
+          [points]="trend.points"
+          [unit]="unitSymbol(trend.unit)"
+          [label]="chartLabel()"
+        />
+      </figure>
+
+      <details class="panel">
+        <summary>{{ 'reports.trends.table' | translate }}</summary>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">{{ 'reports.trends.date' | translate }}</th>
+                <th scope="col">{{ 'reports.trends.value' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of trend.points; track $index) {
+                <tr>
+                  <td>{{ item.recordedAt | localDate }}</td>
+                  <td>{{ item.value | number: '1.0-4' }} {{ unitSymbol(trend.unit) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </details>
+    }
+  } @else if (!selected()) {
+    <p class="report-state" role="status">{{ 'reports.trends.choose' | translate }}</p>
+  }
+</section>

@@ -30,7 +30,7 @@
                   #{{ reception.id }}
                 </span>
                 <time [attr.datetime]="reception.receivedAt.toISOString()">
-                  {{ reception.receivedAt | date: 'MMM d, yyyy · HH:mm' }}
+                  {{ reception.receivedAt | localDate }}
                 </time>
               </div>
               <strong>{{ reception.supplierName }}</strong>

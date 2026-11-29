@@ -9,72 +9,124 @@
     <a routerLink="/commercial/value-proposition">{{ 'commercial.value-title' | translate }}</a>
     <a routerLink="/commercial/inquiries/new">{{ 'commercial.request' | translate }}</a>
   </nav>
-  <div class="plan-grid">
-    @for (plan of store.plans(); track plan.key) {
-      <mat-card appearance="outlined"
-        ><mat-card-header
-          ><mat-card-title>{{
-            'commercial.plans.' + plan.key + '.name' | translate
-          }}</mat-card-title></mat-card-header
-        >
-        <mat-card-content
-          ><h2>{{ 'commercial.plans.' + plan.key + '.headline' | translate }}</h2>
-          <p>{{ 'commercial.plans.' + plan.key + '.description' | translate }}</p>
-          <strong>{{ 'commercial.quote' | translate }}</strong>
-          <ul>
-            @for (feature of plan.features; track feature) {
-              <li>{{ 'commercial.features.' + feature | translate }}</li>
+  @if (catalog.isLoading()) {
+    <p role="status">{{ 'quality-insights.loading' | translate }}</p>
+  }
+  @if (catalog.hasValue() && catalog.value().length) {
+    <div class="plan-grid">
+      @for (plan of catalog.value(); track plan.code) {
+        <mat-card appearance="outlined">
+          <mat-card-header
+            ><mat-card-title>{{ plan.name }}</mat-card-title></mat-card-header
+          >
+          <mat-card-content>
+            <p>{{ plan.description }}</p>
+            @if (plan.quotationRequired ? null : plan.price; as price) {
+              <strong>{{ price.amount | currency: price.currency }}</strong>
+              {{ 'commercial-live.billing.' + price.billingPeriod | translate }}
+            } @else {
+              <strong>{{ plan.quotationMessage || ('commercial.quote' | translate) }}</strong>
             }
-          </ul></mat-card-content
-        >
-        <mat-card-actions
-          ><a mat-flat-button routerLink="/commercial/inquiries/new">{{
-            'commercial.request' | translate
-          }}</a></mat-card-actions
-        >
-      </mat-card>
+            <ul>
+              @for (feature of plan.features; track feature.code) {
+                @if (feature.included) {
+                  <li>{{ feature.label }}</li>
+                }
+              }
+            </ul>
+          </mat-card-content>
+          <mat-card-actions>
+            @if (iam.isSignedIn()) {
+              <a mat-flat-button routerLink="/commercial/subscription">{{
+                'commercial-live.subscription' | translate
+              }}</a>
+            } @else if (!plan.quotationRequired && plan.price) {
+              <a
+                mat-flat-button
+                routerLink="/commercial/purchase"
+                [queryParams]="{ plan: plan.code }"
+                >{{ 'purchase.choose' | translate }}</a
+              >
+            } @else {
+              <a mat-flat-button routerLink="/commercial/inquiries/new">{{
+                'commercial.request' | translate
+              }}</a>
+            }
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  } @else if (!catalog.isLoading()) {
+    @if (catalog.error()) {
+      <p role="status">{{ 'commercial-live.catalog-fallback' | translate }}</p>
     }
-  </div>
-  <h2>{{ 'commercial.compare' | translate }}</h2>
-  <p id="comparison-note">{{ 'commercial.publication-note' | translate }}</p>
-  <div
-    class="comparison"
-    role="region"
-    tabindex="0"
-    [attr.aria-label]="'commercial.compare' | translate"
-    aria-describedby="comparison-note"
-  >
-    <table>
-      <caption>
-        {{
-          'commercial.compare' | translate
-        }}
-      </caption>
-      <thead>
-        <tr>
-          <th scope="col">{{ 'commercial.feature' | translate }}</th>
-          @for (plan of store.plans(); track plan.key) {
-            <th scope="col">{{ 'commercial.plans.' + plan.key + '.name' | translate }}</th>
-          }
-        </tr>
-      </thead>
-      <tbody>
-        @for (feature of features; track feature) {
+    <div class="plan-grid">
+      @for (plan of store.plans(); track plan.key) {
+        <mat-card appearance="outlined"
+          ><mat-card-header
+            ><mat-card-title>{{
+              'commercial.plans.' + plan.key + '.name' | translate
+            }}</mat-card-title></mat-card-header
+          >
+          <mat-card-content
+            ><h2>{{ 'commercial.plans.' + plan.key + '.headline' | translate }}</h2>
+            <p>{{ 'commercial.plans.' + plan.key + '.description' | translate }}</p>
+            <strong>{{ 'commercial.quote' | translate }}</strong>
+            <ul>
+              @for (feature of plan.features; track feature) {
+                <li>{{ 'commercial.features.' + feature | translate }}</li>
+              }
+            </ul></mat-card-content
+          >
+          <mat-card-actions
+            ><a mat-flat-button routerLink="/commercial/inquiries/new">{{
+              'commercial.request' | translate
+            }}</a></mat-card-actions
+          >
+        </mat-card>
+      }
+    </div>
+    <h2>{{ 'commercial.compare' | translate }}</h2>
+    <p id="comparison-note">{{ 'commercial.publication-note' | translate }}</p>
+    <div
+      class="comparison"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="'commercial.compare' | translate"
+      aria-describedby="comparison-note"
+    >
+      <table>
+        <caption>
+          {{
+            'commercial.compare' | translate
+          }}
+        </caption>
+        <thead>
           <tr>
-            <th scope="row">{{ 'commercial.features.' + feature | translate }}</th>
+            <th scope="col">{{ 'commercial.feature' | translate }}</th>
             @for (plan of store.plans(); track plan.key) {
-              <td>
-                {{
-                  (plan.features.includes(feature)
-                    ? 'commercial.included'
-                    : 'commercial.not-published'
-                  ) | translate
-                }}
-              </td>
+              <th scope="col">{{ 'commercial.plans.' + plan.key + '.name' | translate }}</th>
             }
           </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+        </thead>
+        <tbody>
+          @for (feature of features; track feature) {
+            <tr>
+              <th scope="row">{{ 'commercial.features.' + feature | translate }}</th>
+              @for (plan of store.plans(); track plan.key) {
+                <td>
+                  {{
+                    (plan.features.includes(feature)
+                      ? 'commercial.included'
+                      : 'commercial.not-published'
+                    ) | translate
+                  }}
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 </section>

@@ -8,7 +8,7 @@ export class Machine implements BaseEntity<number> {
   readonly #name: string;
   readonly #model: string;
   readonly #status: MachineStatus;
-  readonly #statusChangedAt: Date;
+  readonly #statusChangedAt: Date | null;
 
   constructor(props: {
     id: number;
@@ -16,7 +16,7 @@ export class Machine implements BaseEntity<number> {
     name: string;
     model: string;
     status: MachineStatus;
-    statusChangedAt: Date;
+    statusChangedAt: Date | null;
   }) {
     if (!props.name.trim() || !props.model.trim()) {
       throw new Error('Machine name and model are required.');
@@ -53,7 +53,7 @@ export class Machine implements BaseEntity<number> {
     return this.#status;
   }
 
-  get statusChangedAt(): Date {
+  get statusChangedAt(): Date | null {
     return this.#statusChangedAt;
   }
 }

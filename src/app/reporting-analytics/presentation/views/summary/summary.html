@@ -1,0 +1,25 @@
+<section class="view">
+  <app-report-header
+    titleKey="reports.summary.title"
+    descriptionKey="reports.summary.description"
+    (periodChange)="load()"
+  />
+
+  <app-async-state [loading]="store.loading()" [error]="store.failed('load-summary')" (retry)="load()" />
+  @if (store.loading()) {
+    <p class="report-state" role="status">{{ 'quality-insights.loading' | translate }}</p>
+  } @else if (store.summary(); as summary) {
+    @if (summary.metrics.length === 0) {
+      <app-async-state [empty]="true" emptyKey="reports.empty" />
+    } @else {
+      <ul class="card-grid">
+        @for (metric of summary.metrics; track metric.name + metric.unit) {
+          <li class="stat">
+            <span>{{ metricKey(metric.name) | translate }}</span>
+            <strong>{{ metric.value | number: '1.0-2' }} {{ unitSymbol(metric.unit) }}</strong>
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>

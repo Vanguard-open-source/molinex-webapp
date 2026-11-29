@@ -53,19 +53,13 @@
       </label>
     </div>
 
-    @if (store.loading() && store.machineCount() === 0) {
+    @if (store.pending('load-machines') && store.machineCount() === 0) {
       <div class="state-panel">
         <mat-spinner diameter="36" />
         <span>{{ 'machinery.loading' | translate }}</span>
       </div>
-    } @else if (store.error() === 'load-machines') {
-      <div class="state-panel state-panel--error" role="alert">
-        <span class="material-symbols-outlined" aria-hidden="true">error</span>
-        <span>{{ 'machinery.errors.load' | translate }}</span>
-        <button mat-button type="button" (click)="store.reloadMachines()">
-          {{ 'machinery.retry' | translate }}
-        </button>
-      </div>
+    } @else if (store.failed('load-machines'); as failure) {
+      <app-async-state [error]="failure" (retry)="store.loadMachines()" />
     } @else if (filteredMachines().length === 0) {
       <div class="state-panel">
         <span class="material-symbols-outlined" aria-hidden="true">precision_manufacturing</span>
@@ -99,7 +93,7 @@
               </div>
               <div>
                 <dt>{{ 'machinery.status-changed-at' | translate }}</dt>
-                <dd>{{ machine.statusChangedAt | date: 'MMM d, yyyy · HH:mm' }}</dd>
+                <dd>{{ machine.statusChangedAt | localDate }}</dd>
               </div>
             </dl>
             <a

@@ -1,0 +1,156 @@
+@if (iam.hasRole('administrator')) {
+  <section class="view" aria-labelledby="users-title">
+    <header class="page-header">
+      <span class="eyebrow">{{ 'iam.eyebrow' | translate }}</span>
+      <h1 id="users-title">{{ 'iam.users-title' | translate }}</h1>
+      <p>{{ 'iam.users-description' | translate }}</p>
+    </header>
+
+    @if (message(); as info) {
+      <p class="notice notice--success" role="status">
+        {{ info.key | translate: { name: info.name } }}
+      </p>
+    }
+
+    <div class="panel">
+      <app-async-state
+        [loading]="store.state.loading() && !store.loaded()"
+        [error]="store.state.failed('load')"
+        [empty]="store.loaded() && store.count() === 0"
+        (retry)="store.load()"
+      />
+      <app-async-state [error]="store.state.failed('change-role', 'revoke')" [retryable]="false" />
+      @if (store.count()) {
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">{{ 'iam.fields.fullName' | translate }}</th>
+                <th scope="col">{{ 'iam.email' | translate }}</th>
+                <th scope="col">{{ 'iam.status' | translate }}</th>
+                <th scope="col">{{ 'iam.role' | translate }}</th>
+                <th scope="col">{{ 'common.actions' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of store.users(); track user.id) {
+                <tr>
+                  <td>{{ user.fullName }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>{{ 'iam.account-status.' + user.status | translate }}</td>
+                  <td>
+                    <mat-select
+                      [value]="user.role"
+                      [disabled]="store.state.loading()"
+                      [attr.aria-label]="'iam.change-role-of' | translate: { name: user.fullName }"
+                      (valueChange)="changeRole(user, $event)"
+                    >
+                      @for (role of roles; track role) {
+                        <mat-option [value]="role">{{
+                          'iam.roles.' + role | translate
+                        }}</mat-option>
+                      }
+                    </mat-select>
+                  </td>
+                  <td>
+                    @if (user.id !== iam.currentUser()?.id) {
+                      <button
+                        mat-button
+                        type="button"
+                        [disabled]="store.state.loading()"
+                        (click)="revoke(user)"
+                      >
+                        {{ 'iam.revoke' | translate }}
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+
+    <form
+      class="panel"
+      [formGroup]="registerForm"
+      #registerView="ngForm"
+      (ngSubmit)="register(registerView)"
+    >
+      <h2>{{ 'iam.create-account' | translate }}</h2>
+      <app-async-state [error]="store.state.failed('register')" [retryable]="false" />
+      <div class="field-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.fields.fullName' | translate }}</mat-label>
+          <input matInput formControlName="fullName" maxlength="150" autocomplete="off" required />
+          <mat-error>{{ 'iam.errors.field.fullName' | translate }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.email' | translate }}</mat-label>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            maxlength="254"
+            autocomplete="off"
+            required
+          />
+          <mat-error>{{ 'iam.errors.field.email' | translate }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.password' | translate }}</mat-label>
+          <input
+            matInput
+            type="password"
+            formControlName="password"
+            autocomplete="new-password"
+            required
+          />
+          <mat-error>{{ 'iam.errors.field.password' | translate }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.role' | translate }}</mat-label>
+          <mat-select formControlName="role" required>
+            @for (role of roles; track role) {
+              <mat-option [value]="role">{{ 'iam.roles.' + role | translate }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="button-row button-row--end">
+        <button mat-flat-button type="submit" [disabled]="store.state.loading()">
+          {{ 'iam.create-account' | translate }}
+        </button>
+      </div>
+    </form>
+
+    <form class="panel" [formGroup]="grantForm" #grantView="ngForm" (ngSubmit)="grant(grantView)">
+      <h2>{{ 'iam.grant-title' | translate }}</h2>
+      <p>{{ 'iam.grant-description' | translate }}</p>
+      <app-async-state [error]="store.state.failed('grant')" [retryable]="false" />
+      <div class="field-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.email' | translate }}</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="off" required />
+          <mat-error>{{ 'iam.errors.field.email' | translate }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'iam.role' | translate }}</mat-label>
+          <mat-select formControlName="role" required>
+            @for (role of roles; track role) {
+              <mat-option [value]="role">{{ 'iam.roles.' + role | translate }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="button-row button-row--end">
+        <button mat-stroked-button type="submit" [disabled]="store.state.loading()">
+          {{ 'iam.grant-action' | translate }}
+        </button>
+      </div>
+    </form>
+  </section>
+} @else {
+  <p role="alert">{{ 'iam.errors.forbidden' | translate }}</p>
+}

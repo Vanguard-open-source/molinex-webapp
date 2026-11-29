@@ -25,11 +25,24 @@ export class SessionStorage {
         typeof user.email !== 'string' ||
         !('roles' in user) ||
         !Array.isArray(user.roles) ||
-        user.roles.length !== 1 ||
+        user.roles.length > 1 ||
         !user.roles.every(isRole)
       )
         return null;
-      return { token: value.token, user: new User(user.id, user.email, '', user.roles) };
+      const millId = 'millId' in value ? value.millId : null;
+      if (
+        millId !== null &&
+        (typeof millId !== 'number' ||
+          !Number.isSafeInteger(millId) ||
+          millId <= 0 ||
+          user.roles.length !== 1)
+      )
+        return null;
+      return {
+        token: value.token,
+        user: new User(user.id, user.email, '', user.roles),
+        ...(millId === null ? {} : { millId }),
+      };
     } catch {
       return null;
     }
@@ -41,6 +54,7 @@ export class SessionStorage {
         SESSION_KEY,
         JSON.stringify({
           token: session.token,
+          ...(session.millId == null ? {} : { millId: session.millId }),
           user: { id: session.user.id, email: session.user.email, roles: session.user.roles },
         }),
       );

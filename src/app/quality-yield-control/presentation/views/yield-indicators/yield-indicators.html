@@ -1,0 +1,81 @@
+<section class="view">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'yield-indicators.title' | translate }}</h1>
+      <p>{{ 'yield-indicators.description' | translate }}</p>
+    </div>
+    <a mat-button routerLink="/quality">{{ 'yield-indicators.back' | translate }}</a>
+  </header>
+
+  <form class="toolbar" (submit)="$event.preventDefault(); apply()">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'yield-indicators.from' | translate }}</mat-label>
+      <input #fromInput matInput type="date" (input)="from.set(fromInput.value)" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'yield-indicators.to' | translate }}</mat-label>
+      <input #toInput matInput type="date" (input)="to.set(toInput.value)" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'yield-indicators.process' | translate }}</mat-label>
+      <mat-select [value]="productionRecordId()" (valueChange)="productionRecordId.set($event ?? null)">
+        <mat-option>{{ 'yield-indicators.all-processes' | translate }}</mat-option>
+        @for (record of store.productionRecords(); track record.id) {
+          <mat-option [value]="record.id">{{ record.processName }} · #{{ record.id }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button mat-flat-button type="submit" [disabled]="invalidPeriod()">
+      {{ 'yield-indicators.apply' | translate }}
+    </button>
+  </form>
+
+  @if (invalidPeriod()) {
+    <p role="alert">{{ 'yield-indicators.invalid-period' | translate }}</p>
+  }
+  @if (store.failed('load-processes')) {
+    <p role="alert">{{ 'quality-insights.process-load-error' | translate }}</p>
+    <button mat-button type="button" (click)="store.loadProductionRecords()">{{ 'quality-insights.retry' | translate }}</button>
+  }
+  @if (indicators.error()) {
+    <p role="alert">{{ 'quality-overview.load-error' | translate }}</p>
+    <button mat-button type="button" (click)="indicators.reload()">{{ 'quality-insights.retry' | translate }}</button>
+  } @else if (indicators.isLoading()) {
+    <p role="status">{{ 'quality-insights.loading' | translate }}</p>
+  } @else if (indicators.hasValue()) {
+    @if (indicators.value().length === 0) {
+      <p role="status">{{ 'yield-indicators.empty' | translate }}</p>
+    } @else {
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'yield-indicators.indicator' | translate }}</th>
+              <th scope="col">{{ 'yield-indicators.value' | translate }}</th>
+              <th scope="col">{{ 'yield-indicators.source' | translate }}</th>
+              <th scope="col">{{ 'yield-indicators.process' | translate }}</th>
+              <th scope="col">{{ 'yield-indicators.observed-at' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of indicators.value(); track $index) {
+              <tr>
+                <td>{{ 'indicator-names.' + item.indicator | translate }}</td>
+                <td>
+                  @if (item.available) {
+                    <strong>{{ item.value | number: '1.0-2' }} {{ item.unit }}</strong>
+                  } @else {
+                    {{ reasonKey(item.reason) | translate }}
+                  }
+                </td>
+                <td>{{ 'indicator-sources.' + item.source | translate }}</td>
+                <td>{{ item.productionRecordId === null ? '—' : (store.productionRecordMap().get(item.productionRecordId)?.processName ?? '#' + item.productionRecordId) }}</td>
+                <td>{{ (item.observedAt | date: 'medium') ?? '—' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</section>

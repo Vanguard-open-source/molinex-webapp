@@ -6,7 +6,9 @@
       "plant": "Planta",
       "assets": "Activos",
       "analysis": "Análisis",
-      "administration": "Administración"
+      "administration": "Administración",
+      "intelligence": "Inteligencia operativa",
+      "account": "Mi cuenta"
     },
     "items": {
       "overview": "Resumen",
@@ -17,7 +19,15 @@
       "maintenance": "Mantenimiento",
       "intelligence": "Inteligencia",
       "reports": "Reportes",
-      "users": "Usuarios y permisos"
+      "users": "Usuarios y permisos",
+      "readings": "Lecturas",
+      "anomalies": "Anomalías",
+      "alerts": "Alertas",
+      "recommendations": "Recomendaciones",
+      "subscription": "Suscripción",
+      "mills": "Mis molinos",
+      "profile": "Mi perfil",
+      "plans": "Planes"
     }
   },
   "shell": {
@@ -167,13 +177,14 @@
     },
     "errors": {
       "batch": "Selecciona un lote de producción.",
-      "process-name": "Ingresa un nombre de proceso de hasta 100 caracteres.",
-      "processed-weight": "Ingresa un peso procesado mayor que cero.",
+      "process-name": "Ingresa un nombre de proceso de hasta 120 caracteres.",
+      "processed-weight": "Ingresa un peso mayor que cero, con hasta cuatro decimales.",
       "started-at": "Ingresa la fecha y hora de inicio del proceso.",
       "finished-at": "La finalización no puede ser anterior al inicio.",
       "create": "No se pudo registrar el proceso productivo.",
       "update": "No se pudo actualizar el proceso productivo.",
-      "not-found": "No se encontró el proceso productivo solicitado."
+      "not-found": "No se encontró el proceso productivo solicitado.",
+      "finish-required": "Un proceso completado necesita su fecha y hora de fin."
     }
   },
   "production-history": {
@@ -252,12 +263,13 @@
     },
     "errors": {
       "received-at": "Ingresa la fecha y hora de recepción.",
-      "supplier": "Ingresa un proveedor de hasta 100 caracteres.",
-      "origin": "Ingresa una procedencia de hasta 150 caracteres.",
-      "quantity": "Ingresa una cantidad mayor que cero."
+      "supplier": "Ingresa un proveedor de hasta 150 caracteres.",
+      "origin": "Ingresa una procedencia de hasta 255 caracteres.",
+      "quantity": "Ingresa una cantidad mayor que cero, con hasta cuatro decimales."
     }
   },
   "quality-overview": {
+    "outside-range": "Fuera de rango",
     "eyebrow": "Rendimiento del grano",
     "title": "Resultados de calidad",
     "description": "Consulta la composición del grano y el rendimiento de cada proceso productivo.",
@@ -409,10 +421,10 @@
     "create": "Registrar maquinaria",
     "cancel": "Cancelar",
     "errors": {
-      "code": "Ingresa un código de hasta 30 caracteres.",
+      "code": "Ingresa un código de máquina de hasta 50 caracteres.",
       "duplicate-code": "Ya existe una máquina registrada con este código.",
-      "name": "Ingresa un nombre de hasta 100 caracteres.",
-      "model": "Ingresa un fabricante y modelo de hasta 100 caracteres.",
+      "name": "Ingresa un nombre de máquina de hasta 120 caracteres.",
+      "model": "Ingresa fabricante y modelo en hasta 120 caracteres.",
       "status-changed-at": "Ingresa la fecha y hora del estado.",
       "create": "No se pudo registrar la maquinaria."
     }
@@ -477,7 +489,7 @@
       "no-machines": "Registra una máquina antes de programar su mantenimiento.",
       "scheduled-at": "Ingresa la fecha y hora programada.",
       "responsible": "Ingresa el nombre del técnico responsable.",
-      "observations": "Describe la actividad preventiva en un máximo de 500 caracteres.",
+      "observations": "Describe la actividad preventiva en hasta 2000 caracteres.",
       "create": "No se pudo programar el mantenimiento preventivo."
     }
   },
@@ -504,7 +516,7 @@
       "failure": "Describe la falla detectada.",
       "cause": "Describe la causa identificada.",
       "action": "Describe la acción correctiva realizada.",
-      "downtime": "Ingresa un tiempo de parada igual o mayor a cero minutos.",
+      "downtime": "Ingresa minutos enteros, cero o más.",
       "create": "No se pudo registrar el mantenimiento correctivo.",
       "anomaly": "Introduce una referencia numérica entera positiva."
     }
@@ -578,8 +590,62 @@
       "duplicate": "Este correo electrónico ya está registrado.",
       "forbidden": "Tu rol no permite realizar esta acción.",
       "expired": "Tu sesión ya no es válida. Inicia sesión de nuevo.",
-      "service": "El servicio no pudo confirmar la solicitud. Inténtalo de nuevo."
-    }
+      "service": "El servicio no pudo confirmar la solicitud. Inténtalo de nuevo.",
+      "field": {
+        "fullName": "Ingresa un nombre de hasta 150 caracteres.",
+        "email": "Introduce un correo electrónico válido.",
+        "password": "Ingresa una contraseña dentro de los límites (hasta 72 bytes).",
+        "millName": "Ingresa un nombre de molino de hasta 150 caracteres.",
+        "companyName": "Ingresa un nombre de empresa de hasta 150 caracteres."
+      }
+    },
+    "status": "Estado de la cuenta",
+    "mills-title": "Mis molinos",
+    "mills-description": "Molinos a los que tienes acceso y tu rol en cada uno.",
+    "select-mill-first": "Elige un molino para abrir sus módulos operativos.",
+    "current-mill": "Molino actual",
+    "work-here": "Trabajar en este molino",
+    "switch-to": "Cambiar a {{ name }}",
+    "switch-explanation": "Confirma tu contraseña. La aplicación se reinicia para que no queden datos del molino anterior.",
+    "create-mill": "Agregar molino",
+    "mill-created": "Se creó {{ name }}.",
+    "profile-title": "Mi perfil",
+    "profile-description": "Tu cuenta en el molino seleccionado.",
+    "profile-saved": "Tu nombre se actualizó.",
+    "no-mill": "Sin molino seleccionado",
+    "users-description": "Personas con acceso al molino seleccionado.",
+    "create-account": "Crear cuenta",
+    "account-created": "Se creó la cuenta de {{ name }}.",
+    "change-role-of": "Cambiar el rol de {{ name }}",
+    "role-changed": "Se actualizó el rol de {{ name }}.",
+    "revoke": "Revocar acceso",
+    "confirm-revoke": "¿Revocar el acceso de {{ name }} a este molino?",
+    "access-revoked": "Se revocó el acceso de {{ name }}.",
+    "grant-title": "Dar acceso a una cuenta existente",
+    "grant-description": "Úsalo para alguien que ya tiene una cuenta de Molinex en otro molino.",
+    "grant-action": "Dar acceso",
+    "access-granted": "Se dio acceso a {{ name }}.",
+    "account-status": {
+      "ACTIVE": "Activa",
+      "INACTIVE": "Inactiva",
+      "LOCKED": "Bloqueada"
+    },
+    "mill-status": {
+      "ACTIVE": "Activo",
+      "INACTIVE": "Inactivo"
+    },
+    "fields": {
+      "fullName": "Nombre completo",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "millName": "Nombre del molino",
+      "companyName": "Nombre de la empresa"
+    },
+    "register-title": "Registra tu molino",
+    "register-description": "Crea la cuenta de administrador y tu primer molino.",
+    "register-action": "Registrar molino",
+    "have-account": "Ya tengo una cuenta",
+    "registered": "Cuenta y molino registrados. Inicia sesión para continuar."
   },
   "commercial": {
     "navigation": "Información comercial",
@@ -662,5 +728,276 @@
     "terms": "Términos y condiciones",
     "privacy": "Política de privacidad",
     "legal-navigation": "Información legal"
+  },
+  "rice-composition": {
+    "eyebrow": "Control de Calidad y Rendimiento",
+    "title": "Composición del arroz por lote",
+    "description": "Resultados de grano entero y partido registrados para un lote, sin promediarlos.",
+    "back": "Volver a calidad",
+    "batch": "Lote de producción",
+    "choose-batch": "Elige un lote para ver su composición.",
+    "assessed-at": "Evaluado",
+    "process": "Proceso productivo",
+    "expected": "Esperado {{ minimum }}–{{ maximum }}%",
+    "no-batches": "No hay lotes de producción disponibles."
+  },
+  "yield-indicators": {
+    "eyebrow": "Control de Calidad y Rendimiento",
+    "title": "Indicadores de rendimiento",
+    "description": "Resultados de calidad registrados y merma calculada. Los indicadores faltantes muestran por qué no están disponibles.",
+    "back": "Volver a calidad",
+    "from": "Desde",
+    "to": "Hasta",
+    "process": "Proceso productivo",
+    "all-processes": "Todos los procesos",
+    "apply": "Aplicar",
+    "invalid-period": "La fecha inicial no puede ser posterior a la final.",
+    "indicator": "Indicador",
+    "value": "Valor",
+    "source": "Origen",
+    "observed-at": "Observado",
+    "unavailable": "Indicadores no disponibles",
+    "empty": "No hay indicadores para los filtros seleccionados."
+  },
+  "indicator-names": {
+    "WHOLE_GRAIN_PERCENTAGE": "Grano entero",
+    "BROKEN_GRAIN_PERCENTAGE": "Grano partido",
+    "YIELD_PERCENTAGE": "Rendimiento",
+    "WASTE_PERCENTAGE": "Porcentaje de merma",
+    "RECORDED_INDICATORS": "Indicadores registrados",
+    "CALCULATED_RICE_YIELD": "Rendimiento de arroz calculado"
+  },
+  "indicator-sources": {
+    "RECORDED_ASSESSMENT": "Evaluación de calidad",
+    "CALCULATED_WASTE": "Calculado a partir de la merma",
+    "NONE": "Sin origen"
+  },
+  "quality-reasons": {
+    "no-observations": "No hay observaciones para los datos seleccionados.",
+    "missing-base-weight": "Falta un peso base positivo.",
+    "missing-yield-weights": "No se registran por separado el peso del arroz pilado y el del arroz en cáscara de entrada.",
+    "no-batch-results": "Este lote no tiene resultados de calidad.",
+    "unknown": "La información no está disponible."
+  },
+  "quality-insights": {
+    "retry": "Reintentar",
+    "loading": "Cargando datos…",
+    "process-load-error": "No se pudo cargar la lista de procesos."
+  },
+  "reports": {
+    "eyebrow": "Reportes y Analítica",
+    "from": "Desde",
+    "to": "Hasta",
+    "apply": "Aplicar",
+    "invalid-period": "Elige ambas fechas; la inicial no puede ser posterior a la final.",
+    "utc-hint": "El servidor agrupa los datos por día calendario en UTC.",
+    "empty": "No hay datos para este periodo.",
+    "source": "Origen",
+    "metrics": "Métricas",
+    "indicator": "Indicador",
+    "tabs": {
+      "label": "Tipos de reporte",
+      "summary": "Resumen",
+      "production": "Producción",
+      "maintenance": "Mantenimiento",
+      "trends": "Tendencias"
+    },
+    "summary": {
+      "title": "Resumen operativo",
+      "description": "Cifras principales del periodo seleccionado."
+    },
+    "production": {
+      "title": "Producción, calidad y merma",
+      "description": "Métricas de cada registro de producción y calidad."
+    },
+    "maintenance": {
+      "title": "Mantenimiento y paradas",
+      "description": "Actividad de mantenimiento y tiempo detenido del periodo."
+    },
+    "trends": {
+      "title": "Tendencias operativas",
+      "description": "Observaciones de un indicador a lo largo del tiempo.",
+      "choose": "Elige un indicador para ver su tendencia.",
+      "table": "Ver los datos en una tabla",
+      "date": "Fecha",
+      "value": "Valor"
+    },
+    "load-error": "No se pudo cargar el reporte."
+  },
+  "metric-names": {
+    "production-record-count": "Registros de producción",
+    "processed-weight": "Peso procesado",
+    "quality": {
+      "whole-grain-percentage": "Grano entero",
+      "broken-grain-percentage": "Grano partido",
+      "yield-percentage": "Rendimiento registrado"
+    },
+    "quality-deviation-count": "Desviaciones de calidad",
+    "waste-weight": "Peso de merma",
+    "waste-base-weight": "Peso base de merma",
+    "waste-percentage": "Porcentaje de merma",
+    "maintenance-count": "Mantenimientos",
+    "downtime-minutes": "Tiempo detenido",
+    "operational-reading-count": "Lecturas operativas",
+    "anomaly-count": "Anomalías",
+    "unresolved-anomaly-count": "Anomalías sin resolver",
+    "alert-count": "Alertas",
+    "open-alert-count": "Alertas abiertas"
+  },
+  "report-dimensions": {
+    "machineId": "ID de máquina",
+    "maintenanceType": "Tipo de mantenimiento",
+    "description": "Descripción",
+    "priority": "Prioridad",
+    "status": "Estado",
+    "anomalyId": "ID de anomalía",
+    "readingId": "ID de lectura",
+    "batchId": "ID de lote",
+    "processName": "Proceso",
+    "productionRecordId": "ID de proceso productivo"
+  },
+  "commercial-live": {
+    "subscription": "Suscripción",
+    "catalog-fallback": "Catálogo de referencia. No se pudo cargar la oferta actual.",
+    "load-error": "No se pudo consultar la suscripción.",
+    "period-end": "Fin del período",
+    "benefits": "Beneficios incluidos",
+    "no-subscription": "No hay una suscripción vigente.",
+    "billing": {
+      "MONTHLY": "al mes",
+      "YEARLY": "al año"
+    },
+    "plans": {
+      "BASIC": "Básico",
+      "PROFESSIONAL": "Profesional",
+      "ENTERPRISE": "Empresarial"
+    },
+    "status": {
+      "PENDING_PAYMENT": "Pendiente de pago",
+      "ACTIVE": "Activa",
+      "PAST_DUE": "Pago vencido",
+      "CANCELED": "Cancelada",
+      "EXPIRED": "Expirada"
+    }
+  },
+  "common": {
+    "retry": "Reintentar",
+    "loading": "Cargando…",
+    "empty": "Todavía no hay nada que mostrar.",
+    "actions": "Acciones",
+    "cancel": "Cancelar",
+    "dismiss": "Cerrar aviso",
+    "refresh": "Actualizar",
+    "save": "Guardar",
+    "status": "Estado"
+  },
+  "errors": {
+    "network": "No se pudo conectar con la API. Verifica que el backend esté en ejecución.",
+    "invalid": "El servidor rechazó los datos.",
+    "unauthorized": "Tu sesión ya no es válida. Inicia sesión de nuevo.",
+    "forbidden": "Tu rol o tu plan no permiten esta acción.",
+    "not-found": "No se encontró la información solicitada.",
+    "conflict": "La operación entra en conflicto con información existente.",
+    "business-rule": "La operación no cumple una regla del negocio.",
+    "unavailable": "Este servicio no está disponible en este momento.",
+    "service": "No se pudo completar la solicitud.",
+    "plan": "El plan de tu molino no incluye esa sección."
+  },
+  "intelligence": {
+    "eyebrow": "Inteligencia Operativa",
+    "machine": "Máquina",
+    "all-machines": "Todas las máquinas",
+    "status": "Estado",
+    "all-statuses": "Todos los estados",
+    "priority": "Prioridad",
+    "variable": "Variable",
+    "value": "Valor",
+    "unit": "Símbolo de unidad",
+    "recorded-at": "Registrado",
+    "detected-at": "Detectada",
+    "generated-at": "Generada",
+    "measurement": "Medición",
+    "expected-range": "Esperado de {{ minimum }} a {{ maximum }} {{ unit }}",
+    "recommendation": "Recomendación",
+    "anomaly": "Anomalía",
+    "acknowledge": "Reconocer",
+    "resolve": "Resolver",
+    "close": "Cerrar",
+    "readings": {
+      "title": "Lecturas operativas",
+      "description": "Registra y consulta mediciones de las máquinas. El servidor detecta anomalías con sus reglas configuradas.",
+      "record": "Registrar una lectura",
+      "save": "Guardar lectura",
+      "saved": "La lectura quedó registrada.",
+      "history": "Historial de lecturas",
+      "empty": "Todavía no hay lecturas.",
+      "machine-id-hint": "No se pueden leer los nombres de las máquinas. Ingresa el identificador.",
+      "errors": {
+        "machine": "Selecciona una máquina.",
+        "variable": "Ingresa una variable de hasta 100 caracteres.",
+        "value": "Ingresa un número con hasta cuatro decimales.",
+        "unit": "Ingresa una unidad de hasta 30 caracteres.",
+        "recorded-at": "Ingresa la fecha y hora de la lectura."
+      }
+    },
+    "anomalies": {
+      "title": "Anomalías operativas",
+      "description": "Reconoce cada anomalía antes de marcarla como resuelta.",
+      "empty": "No hay anomalías con estos filtros."
+    },
+    "alerts": {
+      "title": "Alertas",
+      "description": "Reconoce cada alerta antes de cerrarla.",
+      "empty": "No hay alertas con estos filtros."
+    },
+    "recommendations": {
+      "title": "Recomendaciones de mantenimiento",
+      "description": "Acciones que el servidor sugiere para las anomalías sin resolver.",
+      "empty": "No hay recomendaciones en este momento.",
+      "register": "Registrar mantenimiento correctivo"
+    }
+  },
+  "anomaly-status": {
+    "DETECTED": "Detectada",
+    "ACKNOWLEDGED": "Reconocida",
+    "RESOLVED": "Resuelta"
+  },
+  "alert-status": {
+    "OPEN": "Abierta",
+    "ACKNOWLEDGED": "Reconocida",
+    "CLOSED": "Cerrada"
+  },
+  "alert-priority": {
+    "LOW": "Baja",
+    "MEDIUM": "Media",
+    "HIGH": "Alta",
+    "CRITICAL": "Crítica"
+  },
+  "purchase": {
+    "title": "Empieza con Molinex",
+    "steps": "Elige tu plan, completa el pago y después registra tu cuenta y tu molino.",
+    "error": "No pudimos continuar. Comprueba tu compra y vuelve a intentar. Si ya tienes cuenta, inicia sesión.",
+    "canceled": "Volviste del checkout. Puedes retomarlo; regresar a esta página no confirma un pago.",
+    "webhook": "Esperaremos la confirmación segura de Stripe. No vuelvas a pagar si acabas de completar el checkout.",
+    "pay": "Abrir o retomar el pago de prueba",
+    "refresh": "Comprobar pago",
+    "register": "Crear mi cuenta y registrar mi molino",
+    "new": "Preparar otra compra",
+    "private": "Guarda tu archivo de recuperación antes de pagar. Permite continuar en otro navegador: es privado, no lo compartas ni lo subas a GitHub.",
+    "download": "Guardar recuperación privada",
+    "restore-option": "¿Ya habías iniciado una compra? Recuperarla",
+    "restore": "Continuar con mi archivo de recuperación",
+    "email-help": "Usaremos este correo para tu futura cuenta de administrador. Si ya tienes cuenta, inicia sesión para gestionar tu suscripción.",
+    "continue": "Preparar compra",
+    "plans": "Ver planes",
+    "resume": "Continuar mi compra",
+    "state": {
+      "PENDING_PAYMENT": "Pago pendiente de confirmación",
+      "PAID": "Pago confirmado. Ya puedes registrar tu molino.",
+      "REGISTERED": "Registro completado. Inicia sesión.",
+      "EXPIRED": "Checkout vencido. Puedes preparar una nueva compra."
+    },
+    "cancel": "Cancelar compra sin pagar",
+    "choose": "Elegir plan"
   }
 }

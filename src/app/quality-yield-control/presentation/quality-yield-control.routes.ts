@@ -11,6 +11,10 @@ const wasteOverview = () =>
   import('./views/waste-overview/waste-overview').then((module) => module.WasteOverview);
 const wasteRecordForm = () =>
   import('./views/waste-record-form/waste-record-form').then((module) => module.WasteRecordForm);
+const riceComposition = () =>
+  import('./views/rice-composition/rice-composition').then((module) => module.RiceCompositionView);
+const yieldIndicators = () =>
+  import('./views/yield-indicators/yield-indicators').then((module) => module.YieldIndicators);
 
 export const qualityYieldControlRoutes: Routes = [
   {
@@ -34,5 +38,17 @@ export const qualityYieldControlRoutes: Routes = [
     path: 'waste/new',
     loadComponent: wasteRecordForm,
     title: applicationTitle('Record production waste'),
+  },
+  {
+    path: 'composition',
+    loadComponent: riceComposition,
+    title: applicationTitle('Rice composition'),
+    data: { roles: ['administrator', 'operator'] },
+  },
+  {
+    path: 'indicators',
+    loadComponent: yieldIndicators,
+    title: applicationTitle('Yield indicators'),
+    data: { roles: ['administrator'] },
   },
 ];

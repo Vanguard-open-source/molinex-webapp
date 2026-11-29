@@ -1,0 +1,102 @@
+<section class="view" aria-labelledby="readings-title">
+  <header class="page-header">
+    <span class="eyebrow">{{ 'intelligence.eyebrow' | translate }}</span>
+    <h1 id="readings-title">{{ 'intelligence.readings.title' | translate }}</h1>
+    <p>{{ 'intelligence.readings.description' | translate }}</p>
+  </header>
+
+  <form class="panel" [formGroup]="form" (ngSubmit)="submit()">
+    <h2>{{ 'intelligence.readings.record' | translate }}</h2>
+    <app-async-state [error]="store.failed('ingest-reading')" [retryable]="false" />
+    @if (saved()) {
+      <p class="notice notice--success" role="status">
+        {{ 'intelligence.readings.saved' | translate }}
+      </p>
+    }
+    <div class="field-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'intelligence.machine' | translate }}</mat-label>
+        @if (store.machinesUnavailable()) {
+          <input matInput type="number" min="1" step="1" formControlName="machineId" required />
+        } @else {
+          <mat-select formControlName="machineId" required>
+            @for (machine of store.machines(); track machine.id) {
+              <mat-option [value]="machine.id">{{ machine.code }} · {{ machine.name }}</mat-option>
+            }
+          </mat-select>
+        }
+        @if (store.machinesUnavailable()) {
+          <mat-hint>{{ 'intelligence.readings.machine-id-hint' | translate }}</mat-hint>
+        }
+        <mat-error>{{ 'intelligence.readings.errors.machine' | translate }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'intelligence.variable' | translate }}</mat-label>
+        <input matInput formControlName="variableName" maxlength="100" required />
+        <mat-error>{{ 'intelligence.readings.errors.variable' | translate }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'intelligence.value' | translate }}</mat-label>
+        <input matInput type="number" step="any" formControlName="value" required />
+        <mat-error>{{ 'intelligence.readings.errors.value' | translate }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'intelligence.unit' | translate }}</mat-label>
+        <input matInput formControlName="unitSymbol" maxlength="30" required />
+        <mat-error>{{ 'intelligence.readings.errors.unit' | translate }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'intelligence.recorded-at' | translate }}</mat-label>
+        <input matInput type="datetime-local" formControlName="recordedAt" required />
+        <mat-error>{{ 'intelligence.readings.errors.recorded-at' | translate }}</mat-error>
+      </mat-form-field>
+    </div>
+    <div class="button-row button-row--end">
+      <button mat-flat-button type="submit" [disabled]="store.loading()">
+        {{ 'intelligence.readings.save' | translate }}
+      </button>
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <app-machine-filter [selected]="machineId()" (selectedChange)="filterByMachine($event)" />
+  </div>
+
+  <div class="panel">
+    <h2>{{ 'intelligence.readings.history' | translate }}</h2>
+    @if (store.failed('load-readings'); as failure) {
+      <app-async-state [error]="failure" (retry)="load()" />
+    } @else if (store.loading() && !store.readings().length) {
+      <app-async-state [loading]="true" />
+    } @else if (!store.readings().length) {
+      <app-async-state [empty]="true" emptyKey="intelligence.readings.empty" />
+    } @else {
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'intelligence.recorded-at' | translate }}</th>
+              <th scope="col">{{ 'intelligence.machine' | translate }}</th>
+              <th scope="col">{{ 'intelligence.variable' | translate }}</th>
+              <th scope="col">{{ 'intelligence.value' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (reading of store.readings(); track reading.id) {
+              <tr>
+                <td>{{ reading.recordedAt | localDate }}</td>
+                <td>{{ store.machineLabel(reading.machineId) }}</td>
+                <td>{{ reading.variableName }}</td>
+                <td>{{ reading.value | number: '1.0-4' }} {{ reading.unitSymbol }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

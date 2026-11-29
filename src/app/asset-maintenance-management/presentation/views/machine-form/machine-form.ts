@@ -6,16 +6,18 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
 import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
+import { toDateTimeLocal } from '../../../../shared/presentation/utils/date-time';
+import { notBlank } from '../../../../shared/presentation/validators/numeric-validators';
 import { AssetMaintenanceStore } from '../../../application/asset-maintenance.store';
 import { MachineCode } from '../../../domain/model/machine-code';
 import { Machine } from '../../../domain/model/machine.entity';
 import { MachineStatus } from '../../../domain/model/machine-status';
 
-const MILLISECONDS_PER_MINUTE = 60_000;
-
 @Component({
   imports: [
+    AsyncState,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -38,14 +40,27 @@ export class MachineForm extends BaseForm {
   readonly #formBuilder = inject(FormBuilder);
   readonly #router = inject(Router);
   protected readonly form = this.#formBuilder.nonNullable.group({
-    code: ['', [Validators.required, Validators.maxLength(30)]],
-    name: ['', [Validators.required, Validators.maxLength(100)]],
-    model: ['', [Validators.required, Validators.maxLength(100)]],
+    code: ['', [Validators.required, notBlank, Validators.maxLength(50)]],
+    name: ['', [Validators.required, notBlank, Validators.maxLength(120)]],
+    model: ['', [Validators.required, notBlank, Validators.maxLength(120)]],
     status: ['OPERATIONAL' as MachineStatus, Validators.required],
-    statusChangedAt: [this.#toDateTimeLocal(new Date()), Validators.required],
+    statusChangedAt: [
+      toDateTimeLocal(new Date()),
+      [
+        Validators.required,
+        (control) =>
+          Number.isFinite(new Date(control.value).getTime()) ? null : { invalidDate: true },
+      ],
+    ],
   });
 
+  constructor() {
+    super();
+    this.store.loadMachines();
+  }
+
   protected submit(): void {
+    if (this.store.loading()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -67,16 +82,11 @@ export class MachineForm extends BaseForm {
         status: value.status,
         statusChangedAt: new Date(value.statusChangedAt),
       }),
+      () => this.navigateToMachinery(),
     );
-    this.navigateToMachinery();
   }
 
   protected navigateToMachinery(): void {
     this.#router.navigate(['/assets/machinery']).then();
-  }
-
-  #toDateTimeLocal(date: Date): string {
-    const timezoneOffsetInMilliseconds = date.getTimezoneOffset() * MILLISECONDS_PER_MINUTE;
-    return new Date(date.getTime() - timezoneOffsetInMilliseconds).toISOString().slice(0, 16);
   }
 }

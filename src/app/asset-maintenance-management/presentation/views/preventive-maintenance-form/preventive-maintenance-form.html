@@ -5,11 +5,10 @@
     <p>{{ 'preventive-maintenance-form.description' | translate }}</p>
   </header>
 
-  @if (store.error() === 'create-maintenance') {
-    <p class="form-error" role="alert">
-      {{ 'preventive-maintenance-form.errors.create' | translate }}
-    </p>
-  }
+  <app-async-state
+    [error]="store.failed('create-maintenance', 'load-machines')"
+    [retryable]="false"
+  />
 
   <form [formGroup]="form" (ngSubmit)="submit()">
     <mat-form-field appearance="outline">
@@ -41,7 +40,7 @@
 
       <mat-form-field appearance="outline">
         <mat-label>{{ 'preventive-maintenance-form.responsible' | translate }}</mat-label>
-        <input matInput formControlName="responsibleDisplayName" maxlength="100" required />
+        <input matInput formControlName="responsibleDisplayName" maxlength="150" required />
         @if (isInvalidControl(form, 'responsibleDisplayName')) {
           <mat-error>{{ 'preventive-maintenance-form.errors.responsible' | translate }}</mat-error>
         }
@@ -50,8 +49,14 @@
 
     <mat-form-field appearance="outline">
       <mat-label>{{ 'preventive-maintenance-form.observations' | translate }}</mat-label>
-      <textarea matInput formControlName="description" maxlength="500" rows="5" required></textarea>
-      <mat-hint align="end">{{ form.controls.description.value.length }}/500</mat-hint>
+      <textarea
+        matInput
+        formControlName="description"
+        maxlength="2000"
+        rows="5"
+        required
+      ></textarea>
+      <mat-hint align="end">{{ form.controls.description.value.length }}/2000</mat-hint>
       @if (isInvalidControl(form, 'description')) {
         <mat-error>{{ 'preventive-maintenance-form.errors.observations' | translate }}</mat-error>
       }

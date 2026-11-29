@@ -6,7 +6,9 @@
       "plant": "Mill floor",
       "assets": "Assets",
       "analysis": "Analysis",
-      "administration": "Administration"
+      "administration": "Administration",
+      "intelligence": "Operational intelligence",
+      "account": "My account"
     },
     "items": {
       "overview": "Overview",
@@ -17,7 +19,15 @@
       "maintenance": "Maintenance",
       "intelligence": "Intelligence",
       "reports": "Reports",
-      "users": "Users and permissions"
+      "users": "Users and permissions",
+      "readings": "Readings",
+      "anomalies": "Anomalies",
+      "alerts": "Alerts",
+      "recommendations": "Recommendations",
+      "subscription": "Subscription",
+      "mills": "My mills",
+      "profile": "My profile",
+      "plans": "Plans"
     }
   },
   "shell": {
@@ -167,13 +177,14 @@
     },
     "errors": {
       "batch": "Select a production batch.",
-      "process-name": "Enter a process name of up to 100 characters.",
-      "processed-weight": "Enter a processed weight greater than zero.",
+      "process-name": "Enter a process name of up to 120 characters.",
+      "processed-weight": "Enter a weight greater than zero, with up to four decimals.",
       "started-at": "Enter the process start date and time.",
       "finished-at": "The finish time cannot precede the start time.",
       "create": "The production process could not be recorded.",
       "update": "The production process could not be updated.",
-      "not-found": "The requested production process was not found."
+      "not-found": "The requested production process was not found.",
+      "finish-required": "A completed process needs its finish date and time."
     }
   },
   "production-history": {
@@ -252,12 +263,13 @@
     },
     "errors": {
       "received-at": "Enter the reception date and time.",
-      "supplier": "Enter a supplier of up to 100 characters.",
-      "origin": "Enter an origin of up to 150 characters.",
-      "quantity": "Enter a quantity greater than zero."
+      "supplier": "Enter a supplier of up to 150 characters.",
+      "origin": "Enter an origin of up to 255 characters.",
+      "quantity": "Enter a quantity greater than zero, with up to four decimals."
     }
   },
   "quality-overview": {
+    "outside-range": "Outside expected range",
     "eyebrow": "Grain performance",
     "title": "Quality results",
     "description": "Review grain composition and yield for each production process.",
@@ -409,10 +421,10 @@
     "create": "Register machinery",
     "cancel": "Cancel",
     "errors": {
-      "code": "Enter a machine code of up to 30 characters.",
+      "code": "Enter a machine code of up to 50 characters.",
       "duplicate-code": "A machine with this code is already registered.",
-      "name": "Enter a machine name of up to 100 characters.",
-      "model": "Enter a manufacturer and model of up to 100 characters.",
+      "name": "Enter a machine name of up to 120 characters.",
+      "model": "Enter a manufacturer and model of up to 120 characters.",
       "status-changed-at": "Enter the status date and time.",
       "create": "The machinery could not be registered."
     }
@@ -477,7 +489,7 @@
       "no-machines": "Register a machine before scheduling maintenance.",
       "scheduled-at": "Enter the scheduled date and time.",
       "responsible": "Enter the responsible technician's name.",
-      "observations": "Describe the preventive activity in up to 500 characters.",
+      "observations": "Describe the preventive activity in up to 2000 characters.",
       "create": "Preventive maintenance could not be scheduled."
     }
   },
@@ -504,7 +516,7 @@
       "failure": "Describe the detected failure.",
       "cause": "Describe the identified cause.",
       "action": "Describe the corrective action taken.",
-      "downtime": "Enter a downtime of zero minutes or greater.",
+      "downtime": "Enter whole minutes, zero or greater.",
       "create": "Corrective maintenance could not be recorded.",
       "anomaly": "Enter a positive whole-number reference."
     }
@@ -578,8 +590,62 @@
       "duplicate": "This email address is already registered.",
       "forbidden": "Your role does not permit this action.",
       "expired": "Your session is no longer valid. Please sign in again.",
-      "service": "The service could not confirm the request. Please retry."
-    }
+      "service": "The service could not confirm the request. Please retry.",
+      "field": {
+        "fullName": "Enter a name of up to 150 characters.",
+        "email": "Enter a valid email address.",
+        "password": "Enter a password that meets the length limits (up to 72 bytes).",
+        "millName": "Enter a mill name of up to 150 characters.",
+        "companyName": "Enter a company name of up to 150 characters."
+      }
+    },
+    "status": "Account status",
+    "mills-title": "My mills",
+    "mills-description": "Mills you have access to and your role in each one.",
+    "select-mill-first": "Choose a mill to open its operational modules.",
+    "current-mill": "Current mill",
+    "work-here": "Work on this mill",
+    "switch-to": "Switch to {{ name }}",
+    "switch-explanation": "Confirm your password. The application restarts so no data from the previous mill remains.",
+    "create-mill": "Add a mill",
+    "mill-created": "{{ name }} was created.",
+    "profile-title": "My profile",
+    "profile-description": "Your account in the selected mill.",
+    "profile-saved": "Your name was updated.",
+    "no-mill": "No mill selected",
+    "users-description": "People with access to the selected mill.",
+    "create-account": "Create account",
+    "account-created": "Account created for {{ name }}.",
+    "change-role-of": "Change the role of {{ name }}",
+    "role-changed": "The role of {{ name }} was updated.",
+    "revoke": "Revoke access",
+    "confirm-revoke": "Revoke the access of {{ name }} to this mill?",
+    "access-revoked": "Access revoked for {{ name }}.",
+    "grant-title": "Give access to an existing account",
+    "grant-description": "Use it for someone who already has a Molinex account in another mill.",
+    "grant-action": "Give access",
+    "access-granted": "Access granted to {{ name }}.",
+    "account-status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "LOCKED": "Locked"
+    },
+    "mill-status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email address",
+      "password": "Password",
+      "millName": "Mill name",
+      "companyName": "Company name"
+    },
+    "register-title": "Register your mill",
+    "register-description": "Create the administrator account and your first mill.",
+    "register-action": "Register mill",
+    "have-account": "I already have an account",
+    "registered": "Account and mill registered. Sign in to continue."
   },
   "commercial": {
     "navigation": "Commercial information",
@@ -662,5 +728,276 @@
     "terms": "Terms and conditions",
     "privacy": "Privacy policy",
     "legal-navigation": "Legal information"
+  },
+  "rice-composition": {
+    "eyebrow": "Quality & Yield Control",
+    "title": "Rice composition by batch",
+    "description": "Whole and broken grain results recorded for a batch, without averaging them.",
+    "back": "Back to quality",
+    "batch": "Production batch",
+    "choose-batch": "Choose a batch to see its composition.",
+    "assessed-at": "Assessed",
+    "process": "Production process",
+    "expected": "Expected {{ minimum }}–{{ maximum }}%",
+    "no-batches": "No production batches are available."
+  },
+  "yield-indicators": {
+    "eyebrow": "Quality & Yield Control",
+    "title": "Yield indicators",
+    "description": "Recorded quality results and calculated waste. Missing indicators show why they are unavailable.",
+    "back": "Back to quality",
+    "from": "From",
+    "to": "To",
+    "process": "Production process",
+    "all-processes": "All processes",
+    "apply": "Apply",
+    "invalid-period": "The start date cannot be after the end date.",
+    "indicator": "Indicator",
+    "value": "Value",
+    "source": "Source",
+    "observed-at": "Observed",
+    "unavailable": "Unavailable indicators",
+    "empty": "No indicators match the selected filters."
+  },
+  "indicator-names": {
+    "WHOLE_GRAIN_PERCENTAGE": "Whole grain",
+    "BROKEN_GRAIN_PERCENTAGE": "Broken grain",
+    "YIELD_PERCENTAGE": "Yield",
+    "WASTE_PERCENTAGE": "Waste percentage",
+    "RECORDED_INDICATORS": "Recorded indicators",
+    "CALCULATED_RICE_YIELD": "Calculated rice yield"
+  },
+  "indicator-sources": {
+    "RECORDED_ASSESSMENT": "Quality assessment",
+    "CALCULATED_WASTE": "Calculated from waste",
+    "NONE": "No source"
+  },
+  "quality-reasons": {
+    "no-observations": "There are no observations for the selected data.",
+    "missing-base-weight": "A positive base weight is missing.",
+    "missing-yield-weights": "The weights of milled output and paddy input are not recorded separately.",
+    "no-batch-results": "This batch has no quality results.",
+    "unknown": "The information is not available."
+  },
+  "quality-insights": {
+    "retry": "Retry",
+    "loading": "Loading data…",
+    "process-load-error": "Could not load the process list."
+  },
+  "reports": {
+    "eyebrow": "Reporting & Analytics",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply",
+    "invalid-period": "Choose both dates; the start cannot be after the end.",
+    "utc-hint": "The server groups data by calendar day in UTC.",
+    "empty": "There is no data for this period.",
+    "source": "Source",
+    "metrics": "Metrics",
+    "indicator": "Indicator",
+    "tabs": {
+      "label": "Report types",
+      "summary": "Summary",
+      "production": "Production",
+      "maintenance": "Maintenance",
+      "trends": "Trends"
+    },
+    "summary": {
+      "title": "Operational summary",
+      "description": "Key figures of the selected period."
+    },
+    "production": {
+      "title": "Production, quality and waste",
+      "description": "Metrics of each production and quality source."
+    },
+    "maintenance": {
+      "title": "Maintenance and downtime",
+      "description": "Maintenance activity and downtime of the period."
+    },
+    "trends": {
+      "title": "Operational trends",
+      "description": "Observations of one indicator over time.",
+      "choose": "Choose an indicator to see its trend.",
+      "table": "Show the data as a table",
+      "date": "Date",
+      "value": "Value"
+    },
+    "load-error": "Could not load the report."
+  },
+  "metric-names": {
+    "production-record-count": "Production records",
+    "processed-weight": "Processed weight",
+    "quality": {
+      "whole-grain-percentage": "Whole grain",
+      "broken-grain-percentage": "Broken grain",
+      "yield-percentage": "Recorded yield"
+    },
+    "quality-deviation-count": "Quality deviations",
+    "waste-weight": "Waste weight",
+    "waste-base-weight": "Waste base weight",
+    "waste-percentage": "Waste percentage",
+    "maintenance-count": "Maintenance records",
+    "downtime-minutes": "Downtime",
+    "operational-reading-count": "Operational readings",
+    "anomaly-count": "Anomalies",
+    "unresolved-anomaly-count": "Unresolved anomalies",
+    "alert-count": "Alerts",
+    "open-alert-count": "Open alerts"
+  },
+  "report-dimensions": {
+    "machineId": "Machine ID",
+    "maintenanceType": "Maintenance type",
+    "description": "Description",
+    "priority": "Priority",
+    "status": "Status",
+    "anomalyId": "Anomaly ID",
+    "readingId": "Reading ID",
+    "batchId": "Batch ID",
+    "processName": "Process",
+    "productionRecordId": "Production record ID"
+  },
+  "commercial-live": {
+    "subscription": "Subscription",
+    "catalog-fallback": "Reference catalog. The current offer could not be loaded.",
+    "load-error": "Could not load the subscription.",
+    "period-end": "Period ends",
+    "benefits": "Included benefits",
+    "no-subscription": "There is no current subscription.",
+    "billing": {
+      "MONTHLY": "per month",
+      "YEARLY": "per year"
+    },
+    "plans": {
+      "BASIC": "Basic",
+      "PROFESSIONAL": "Professional",
+      "ENTERPRISE": "Enterprise"
+    },
+    "status": {
+      "PENDING_PAYMENT": "Pending payment",
+      "ACTIVE": "Active",
+      "PAST_DUE": "Payment overdue",
+      "CANCELED": "Canceled",
+      "EXPIRED": "Expired"
+    }
+  },
+  "common": {
+    "retry": "Retry",
+    "loading": "Loading…",
+    "empty": "There is nothing to show yet.",
+    "actions": "Actions",
+    "cancel": "Cancel",
+    "dismiss": "Dismiss",
+    "refresh": "Refresh",
+    "save": "Save",
+    "status": "Status"
+  },
+  "errors": {
+    "network": "The API could not be reached. Check that the backend is running.",
+    "invalid": "The server rejected the data.",
+    "unauthorized": "Your session is no longer valid. Please sign in again.",
+    "forbidden": "Your role or your plan does not permit this action.",
+    "not-found": "The requested information was not found.",
+    "conflict": "The operation conflicts with existing information.",
+    "business-rule": "The operation does not meet a business rule.",
+    "unavailable": "This service is not available right now.",
+    "service": "The request could not be completed.",
+    "plan": "Your mill’s plan does not include that section."
+  },
+  "intelligence": {
+    "eyebrow": "Operational Intelligence",
+    "machine": "Machine",
+    "all-machines": "All machines",
+    "status": "Status",
+    "all-statuses": "All statuses",
+    "priority": "Priority",
+    "variable": "Variable",
+    "value": "Value",
+    "unit": "Unit symbol",
+    "recorded-at": "Recorded at",
+    "detected-at": "Detected",
+    "generated-at": "Generated",
+    "measurement": "Measurement",
+    "expected-range": "Expected {{ minimum }} to {{ maximum }} {{ unit }}",
+    "recommendation": "Recommendation",
+    "anomaly": "Anomaly",
+    "acknowledge": "Acknowledge",
+    "resolve": "Resolve",
+    "close": "Close",
+    "readings": {
+      "title": "Operational readings",
+      "description": "Record and review machine measurements. The server detects anomalies with its configured rules.",
+      "record": "Record a reading",
+      "save": "Save reading",
+      "saved": "The reading was recorded.",
+      "history": "Reading history",
+      "empty": "There are no readings yet.",
+      "machine-id-hint": "Machine names are unavailable. Enter the machine identifier.",
+      "errors": {
+        "machine": "Select a machine.",
+        "variable": "Enter a variable of up to 100 characters.",
+        "value": "Enter a number with up to four decimals.",
+        "unit": "Enter a unit of up to 30 characters.",
+        "recorded-at": "Enter the reading date and time."
+      }
+    },
+    "anomalies": {
+      "title": "Operational anomalies",
+      "description": "Acknowledge each anomaly before marking it as resolved.",
+      "empty": "There are no anomalies for these filters."
+    },
+    "alerts": {
+      "title": "Alerts",
+      "description": "Acknowledge each alert before closing it.",
+      "empty": "There are no alerts for these filters."
+    },
+    "recommendations": {
+      "title": "Maintenance recommendations",
+      "description": "Actions suggested by the server for unresolved anomalies.",
+      "empty": "There are no recommendations right now.",
+      "register": "Record corrective maintenance"
+    }
+  },
+  "anomaly-status": {
+    "DETECTED": "Detected",
+    "ACKNOWLEDGED": "Acknowledged",
+    "RESOLVED": "Resolved"
+  },
+  "alert-status": {
+    "OPEN": "Open",
+    "ACKNOWLEDGED": "Acknowledged",
+    "CLOSED": "Closed"
+  },
+  "alert-priority": {
+    "LOW": "Low",
+    "MEDIUM": "Medium",
+    "HIGH": "High",
+    "CRITICAL": "Critical"
+  },
+  "purchase": {
+    "title": "Get started with Molinex",
+    "steps": "Choose your plan, complete payment, then register your account and mill.",
+    "error": "Unable to continue. Check your purchase and try again. If you already have an account, sign in.",
+    "canceled": "You returned from checkout. You can resume it; returning here does not confirm payment.",
+    "webhook": "Waiting for secure confirmation from Stripe. Do not pay again if you just completed checkout.",
+    "pay": "Open or resume sandbox checkout",
+    "refresh": "Check payment",
+    "register": "Create my account and register my mill",
+    "new": "Prepare another purchase",
+    "private": "Save your recovery file before paying. It lets you continue in another browser: keep it private and never share or commit it.",
+    "download": "Save private recovery file",
+    "restore-option": "Already started a purchase? Recover it",
+    "restore": "Continue with my recovery file",
+    "email-help": "This email will belong to your administrator account. Existing customers should sign in to manage their subscription.",
+    "continue": "Prepare purchase",
+    "plans": "View plans",
+    "resume": "Resume my purchase",
+    "state": {
+      "PENDING_PAYMENT": "Payment awaiting confirmation",
+      "PAID": "Payment confirmed. Register your mill.",
+      "REGISTERED": "Registration completed. Sign in.",
+      "EXPIRED": "Checkout expired. You can prepare another purchase."
+    },
+    "cancel": "Cancel unpaid purchase",
+    "choose": "Choose plan"
   }
 }

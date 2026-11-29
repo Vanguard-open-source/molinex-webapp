@@ -1,0 +1,67 @@
+<section class="purchase-view" aria-labelledby="purchase-title">
+  <p class="eyebrow">Molinex</p>
+  <h1 id="purchase-title">{{ 'purchase.title' | translate }}</h1>
+  <p>{{ 'purchase.steps' | translate }}</p>
+  @if (error()) {
+    <p role="alert" class="feedback">{{ 'purchase.error' | translate }}</p>
+  }
+  @if (canceled) {
+    <p role="status">{{ 'purchase.canceled' | translate }}</p>
+  }
+  @if (store.purchase(); as purchase) {
+    <h2>{{ purchase.planCode }}</h2>
+    <p>{{ purchase.email }}</p>
+    <p aria-live="polite">{{ 'purchase.state.' + purchase.state | translate }}</p>
+    @if (purchase.state === 'PENDING_PAYMENT') {
+      <p>{{ 'purchase.webhook' | translate }}</p>
+      <button mat-flat-button (click)="pay()" [disabled]="busy()">
+        {{ 'purchase.pay' | translate }}
+      </button>
+      <button mat-button (click)="cancel()" [disabled]="busy()">
+        {{ 'purchase.cancel' | translate }}
+      </button>
+      <button mat-button (click)="refresh()" [disabled]="busy()">
+        {{ 'purchase.refresh' | translate }}
+      </button>
+    }
+    @if (purchase.state === 'PAID') {
+      <a mat-flat-button routerLink="/iam/register">{{ 'purchase.register' | translate }}</a>
+    }
+    @if (purchase.state === 'REGISTERED') {
+      <a mat-flat-button routerLink="/iam/sign-in">{{ 'iam.sign-in' | translate }}</a>
+    }
+    @if (purchase.state === 'REGISTERED' || purchase.state === 'EXPIRED') {
+      <button mat-button (click)="store.forgetCompleted()">{{ 'purchase.new' | translate }}</button>
+    }
+    <hr />
+    <p>{{ 'purchase.private' | translate }}</p>
+    <button mat-stroked-button (click)="downloadRecovery()">
+      {{ 'purchase.download' | translate }}
+    </button>
+  } @else {
+    @if (plan) {
+      <h2>{{ plan }}</h2>
+      <form [formGroup]="form" (ngSubmit)="start()">
+        <mat-form-field appearance="outline"
+          ><mat-label>{{ 'iam.fields.email' | translate }}</mat-label
+          ><input matInput type="email" formControlName="email" autocomplete="email" required
+        /></mat-form-field>
+        <p>{{ 'purchase.email-help' | translate }}</p>
+        <button mat-flat-button type="submit" [disabled]="busy()">
+          {{ 'purchase.continue' | translate }}
+        </button>
+      </form>
+    }
+    <details class="recovery">
+      <summary>{{ 'purchase.restore-option' | translate }}</summary>
+      <label
+        >{{ 'purchase.restore' | translate
+        }}<input type="file" accept="application/json,.json" (change)="restore($event)"
+      /></label>
+    </details>
+  }
+  <nav>
+    <a routerLink="/commercial/plans">{{ 'purchase.plans' | translate }}</a
+    ><a routerLink="/iam/sign-in">{{ 'iam.have-account' | translate }}</a>
+  </nav>
+</section>

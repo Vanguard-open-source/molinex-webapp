@@ -10,5 +10,5 @@ export interface MachineResource extends BaseResource<number> {
   name: string;
   model: string;
   status: MachineStatus;
-  statusChangedAt: string;
+  statusChangedAt: string | null;
 }

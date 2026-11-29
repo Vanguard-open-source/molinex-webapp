@@ -1,0 +1,98 @@
+<section class="view" aria-labelledby="mills-title">
+  <header class="page-header">
+    <span class="eyebrow">{{ 'iam.eyebrow' | translate }}</span>
+    <h1 id="mills-title">{{ 'iam.mills-title' | translate }}</h1>
+    <p>{{ 'iam.mills-description' | translate }}</p>
+  </header>
+
+  @if (!iam.hasMill()) {
+    <p class="notice notice--warning" role="status">{{ 'iam.select-mill-first' | translate }}</p>
+  }
+
+  <app-async-state
+    [loading]="store.state.loading() && store.mills().length === 0"
+    [error]="store.state.failed('load')"
+    [empty]="!store.state.loading() && store.mills().length === 0"
+    (retry)="store.load()"
+  />
+
+  <ul class="card-grid">
+    @for (mill of store.mills(); track mill.id) {
+      <li class="panel">
+        <h2>{{ mill.name }}</h2>
+        <p>{{ mill.companyName }}</p>
+        <p>
+          <span class="badge badge--info">{{ 'iam.roles.' + mill.role | translate }}</span>
+          <span class="badge">{{ 'iam.mill-status.' + mill.status | translate }}</span>
+        </p>
+        @if (mill.id === iam.millId()) {
+          <p class="badge badge--success">{{ 'iam.current-mill' | translate }}</p>
+        } @else {
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="choose(mill)"
+            [disabled]="switching() || mill.status !== 'ACTIVE'"
+          >
+            {{ 'iam.work-here' | translate }}
+          </button>
+        }
+      </li>
+    }
+  </ul>
+
+  @if (selected(); as mill) {
+    <form class="panel" [formGroup]="passwordForm" (ngSubmit)="switchMill()">
+      <h2>{{ 'iam.switch-to' | translate: { name: mill.name } }}</h2>
+      <p>{{ 'iam.switch-explanation' | translate }}</p>
+      @if (switchError(); as failure) {
+        <p class="notice notice--warning" role="alert">{{ errorKey(failure) | translate }}</p>
+      }
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'iam.password' | translate }}</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          required
+        />
+      </mat-form-field>
+      <div class="button-row">
+        <button mat-flat-button type="submit" [disabled]="switching() || passwordForm.invalid">
+          {{ 'iam.work-here' | translate }}
+        </button>
+        <button mat-button type="button" (click)="cancelSelection()">
+          {{ 'common.cancel' | translate }}
+        </button>
+      </div>
+    </form>
+  }
+
+  <form class="panel" [formGroup]="millForm" #millView="ngForm" (ngSubmit)="createMill(millView)">
+    <h2>{{ 'iam.create-mill' | translate }}</h2>
+    @if (created(); as name) {
+      <p class="notice notice--success" role="status">
+        {{ 'iam.mill-created' | translate: { name } }}
+      </p>
+    }
+    <app-async-state [error]="store.state.failed('create')" [retryable]="false" />
+    <div class="field-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'iam.fields.millName' | translate }}</mat-label>
+        <input matInput formControlName="name" maxlength="150" required />
+        <mat-error>{{ 'iam.errors.field.millName' | translate }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'iam.fields.companyName' | translate }}</mat-label>
+        <input matInput formControlName="companyName" maxlength="150" required />
+        <mat-error>{{ 'iam.errors.field.companyName' | translate }}</mat-error>
+      </mat-form-field>
+    </div>
+    <div class="button-row button-row--end">
+      <button mat-flat-button type="submit" [disabled]="store.state.loading()">
+        {{ 'iam.create-mill' | translate }}
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,13 +1,21 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AsyncState } from '../../../../shared/presentation/components/async-state/async-state';
+import { LocalDatePipe } from '../../../../shared/presentation/pipes/local-date.pipe';
 import { AssetMaintenanceStore } from '../../../application/asset-maintenance.store';
 
 @Component({
-  imports: [DatePipe, MatButtonModule, MatProgressSpinner, RouterLink, TranslatePipe],
+  imports: [
+    AsyncState,
+    LocalDatePipe,
+    MatButtonModule,
+    MatProgressSpinner,
+    RouterLink,
+    TranslatePipe,
+  ],
   selector: 'app-machinery-overview',
   styleUrl: './machinery-overview.css',
   templateUrl: './machinery-overview.html',
@@ -27,6 +35,10 @@ export class MachineryOverview {
         ),
       );
   });
+
+  constructor() {
+    this.store.loadMachines();
+  }
 
   protected updateSearch(event: Event): void {
     this.searchTerm.set((event.target as HTMLInputElement).value);
