@@ -6,7 +6,9 @@
       "plant": "Mill floor",
       "assets": "Assets",
       "analysis": "Analysis",
-      "administration": "Administration"
+      "administration": "Administration",
+      "intelligence": "Operational intelligence",
+      "account": "My account"
     },
     "items": {
       "overview": "Overview",
@@ -17,7 +19,15 @@
       "maintenance": "Maintenance",
       "intelligence": "Intelligence",
       "reports": "Reports",
-      "users": "Users and permissions"
+      "users": "Users and permissions",
+      "readings": "Readings",
+      "anomalies": "Anomalies",
+      "alerts": "Alerts",
+      "recommendations": "Recommendations",
+      "subscription": "Subscription",
+      "mills": "My mills",
+      "profile": "My profile",
+      "plans": "Plans"
     }
   },
   "shell": {
@@ -579,7 +589,56 @@
       "duplicate": "This email address is already registered.",
       "forbidden": "Your role does not permit this action.",
       "expired": "Your session is no longer valid. Please sign in again.",
-      "service": "The service could not confirm the request. Please retry."
+      "service": "The service could not confirm the request. Please retry.",
+      "field": {
+        "fullName": "Enter a name of up to 150 characters.",
+        "email": "Enter a valid email address.",
+        "password": "Enter a password that meets the length limits (up to 72 bytes).",
+        "millName": "Enter a mill name of up to 150 characters.",
+        "companyName": "Enter a company name of up to 150 characters."
+      }
+    },
+    "status": "Account status",
+    "mills-title": "My mills",
+    "mills-description": "Mills you have access to and your role in each one.",
+    "select-mill-first": "Choose a mill to open its operational modules.",
+    "current-mill": "Current mill",
+    "work-here": "Work on this mill",
+    "switch-to": "Switch to {{ name }}",
+    "switch-explanation": "Confirm your password. The application restarts so no data from the previous mill remains.",
+    "create-mill": "Add a mill",
+    "mill-created": "{{ name }} was created.",
+    "profile-title": "My profile",
+    "profile-description": "Your account in the selected mill.",
+    "profile-saved": "Your name was updated.",
+    "no-mill": "No mill selected",
+    "users-description": "People with access to the selected mill.",
+    "create-account": "Create account",
+    "account-created": "Account created for {{ name }}.",
+    "change-role-of": "Change the role of {{ name }}",
+    "role-changed": "The role of {{ name }} was updated.",
+    "revoke": "Revoke access",
+    "confirm-revoke": "Revoke the access of {{ name }} to this mill?",
+    "access-revoked": "Access revoked for {{ name }}.",
+    "grant-title": "Give access to an existing account",
+    "grant-description": "Use it for someone who already has a Molinex account in another mill.",
+    "grant-action": "Give access",
+    "access-granted": "Access granted to {{ name }}.",
+    "account-status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "LOCKED": "Locked"
+    },
+    "mill-status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email address",
+      "password": "Password",
+      "millName": "Mill name",
+      "companyName": "Company name"
     }
   },
   "commercial": {

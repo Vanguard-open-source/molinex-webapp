@@ -24,14 +24,18 @@ export class TeamMillsApi {
       catchError(fail),
     );
   }
-  registerUser(command: RegisterUserCommand) {
+  registerUser(command: RegisterUserCommand, token: string) {
     return this.#http
-      .post<UserResource>(iamUrl('/users'), {
-        ...command,
-        email: command.email.trim(),
-        fullName: command.fullName.trim(),
-        role: writeRole(command.role),
-      })
+      .post<UserResource>(
+        iamUrl('/users'),
+        {
+          ...command,
+          email: command.email.trim(),
+          fullName: command.fullName.trim(),
+          role: writeRole(command.role),
+        },
+        { headers: { Authorization: 'Bearer ' + token } },
+      )
       .pipe(
         map((row) => this.#users.toEntityFromResource(row)),
         catchError(fail),

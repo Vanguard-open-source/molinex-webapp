@@ -30,7 +30,7 @@ export class TeamStore {
   register(command: RegisterUserCommand) {
     return this.state.track(
       'register',
-      this.#authorized(() => this.#api.registerUser(command)),
+      this.#authorized(() => this.#api.registerUser(command, this.#iam.token() ?? '')),
       () => this.load(),
     );
   }
