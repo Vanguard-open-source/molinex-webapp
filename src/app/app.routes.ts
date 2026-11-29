@@ -50,6 +50,16 @@ export const routes: Routes = [
     loadChildren: qualityYieldControlRoutes,
   },
   {
+    path: 'reports',
+    canActivate: [iamGuard, roleGuard],
+    canActivateChild: [iamGuard, roleGuard],
+    data: { roles: ['administrator'] },
+    loadChildren: () =>
+      import('./reporting-analytics/presentation/reporting-analytics.routes').then(
+        (module) => module.reportingAnalyticsRoutes,
+      ),
+  },
+  {
     path: 'assets',
     canActivate: [iamGuard, roleGuard],
     canActivateChild: [iamGuard, roleGuard],

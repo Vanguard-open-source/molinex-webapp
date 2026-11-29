@@ -719,5 +719,78 @@
     "retry": "Reintentar",
     "loading": "Cargando datos…",
     "process-load-error": "No se pudo cargar la lista de procesos."
+  },
+
+  "reports": {
+    "eyebrow": "Reportes y Analítica",
+    "from": "Desde",
+    "to": "Hasta",
+    "apply": "Aplicar",
+    "invalid-period": "Elige ambas fechas; la inicial no puede ser posterior a la final.",
+    "utc-hint": "El servidor agrupa los datos por día calendario en UTC.",
+    "empty": "No hay datos para este periodo.",
+    "source": "Origen",
+    "metrics": "Métricas",
+    "indicator": "Indicador",
+    "tabs": {
+      "label": "Tipos de reporte",
+      "summary": "Resumen",
+      "production": "Producción",
+      "maintenance": "Mantenimiento",
+      "trends": "Tendencias"
+    },
+    "summary": {
+      "title": "Resumen operativo",
+      "description": "Cifras principales del periodo seleccionado."
+    },
+    "production": {
+      "title": "Producción, calidad y merma",
+      "description": "Métricas de cada registro de producción y calidad."
+    },
+    "maintenance": {
+      "title": "Mantenimiento y paradas",
+      "description": "Actividad de mantenimiento y tiempo detenido del periodo."
+    },
+    "trends": {
+      "title": "Tendencias operativas",
+      "description": "Observaciones de un indicador a lo largo del tiempo.",
+      "choose": "Elige un indicador para ver su tendencia.",
+      "table": "Ver los datos en una tabla",
+      "date": "Fecha",
+      "value": "Valor"
+    },
+    "load-error": "No se pudo cargar el reporte."
+  },
+  "metric-names": {
+    "production-record-count": "Registros de producción",
+    "processed-weight": "Peso procesado",
+    "quality": {
+      "whole-grain-percentage": "Grano entero",
+      "broken-grain-percentage": "Grano partido",
+      "yield-percentage": "Rendimiento registrado"
+    },
+    "quality-deviation-count": "Desviaciones de calidad",
+    "waste-weight": "Peso de merma",
+    "waste-base-weight": "Peso base de merma",
+    "waste-percentage": "Porcentaje de merma",
+    "maintenance-count": "Mantenimientos",
+    "downtime-minutes": "Tiempo detenido",
+    "operational-reading-count": "Lecturas operativas",
+    "anomaly-count": "Anomalías",
+    "unresolved-anomaly-count": "Anomalías sin resolver",
+    "alert-count": "Alertas",
+    "open-alert-count": "Alertas abiertas"
+  },
+  "report-dimensions": {
+    "machineId": "ID de máquina",
+    "maintenanceType": "Tipo de mantenimiento",
+    "description": "Descripción",
+    "priority": "Prioridad",
+    "status": "Estado",
+    "anomalyId": "ID de anomalía",
+    "readingId": "ID de lectura",
+    "batchId": "ID de lote",
+    "processName": "Proceso",
+    "productionRecordId": "ID de proceso productivo"
   }
 }
